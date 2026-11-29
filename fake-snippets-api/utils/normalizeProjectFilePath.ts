@@ -25,7 +25,7 @@ const RESTRICTED_DIRS = ["/node_modules/", "/dist/", "/.git/"]
 export const normalizeProjectFilePathAndValidate = (rawPath: string) => {
   const normalizedPath = normalizeProjectFilePath(rawPath)
 
-  if (normalizedPath.includes("../")) {
+  if (normalizedPath.split("/").includes("..")) {
     throw new Error(
       "Invalid project file path. Parent directories are not allowed.",
     )
@@ -44,11 +44,10 @@ export const normalizeProjectFilePathAndValidate = (rawPath: string) => {
 
 export const normalizeProjectFilePath = (rawPath: string) => {
   let normalizedPath = rawPath.trim() // Remove leading/trailing whitespace
-  normalizedPath = normalizedPath.replace(/\/+/g, "/") // Replace multiple consecutive slashes with a single slash
-  normalizedPath = normalizedPath.replace(/^\.\//, "") // Remove leading "./"
-  normalizedPath = normalizedPath.replace(/\/$/, "") // Remove trailing slash
   normalizedPath = normalizedPath.replace(/\\/g, "/") // Replace backslashes with forward slashes
-  normalizedPath = normalizedPath.replace(/^\//, "") // Remove leading "/"
+  normalizedPath = normalizedPath.replace(/\/+/g, "/") // Replace multiple consecutive slashes with a single slash
+  normalizedPath = normalizedPath.replace(/^(?:\.?\/)+/, "") // Remove leading "/" and "./"
+  normalizedPath = normalizedPath.replace(/\/+$/, "") // Remove trailing slash
 
   return normalizedPath
 }
