@@ -76,6 +76,11 @@
   position: relative;
 }
 
+/* Lift the header's stacking context above the 3D viewer while a menu is open. */
+.site-header:has(.header-nav-dropdown[open]) {
+  z-index: 115;
+}
+
 .header-nav-panel {
   position: absolute;
   top: calc(100% + 10px);
