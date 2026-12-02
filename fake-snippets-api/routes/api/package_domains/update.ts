@@ -1,5 +1,7 @@
 import { publicPackageDomainSchema } from "fake-snippets-api/lib/db/schema"
 import { withRouteSpec } from "fake-snippets-api/lib/middleware/with-winter-spec"
+import { canManagePackageDomains } from "fake-snippets-api/lib/package_domain/can-manage-package-domains"
+import { resolvePackageDomainPackageId } from "fake-snippets-api/lib/package_domain/resolve-package-domain-package-id"
 import { publicMapPackageDomain } from "fake-snippets-api/lib/public-mapping/public-map-package-domain"
 import { z } from "zod"
 
@@ -48,42 +50,29 @@ export default withRouteSpec({
     })
   }
 
-  let resolvedPackageId = existingDomain.package_id ?? null
-
-  if (!resolvedPackageId && existingDomain.package_release_id) {
-    const release = ctx.db.getPackageReleaseById(
-      existingDomain.package_release_id,
-    )
-    resolvedPackageId = release?.package_id ?? null
-  }
-
-  if (!resolvedPackageId && existingDomain.package_build_id) {
-    const build = ctx.db.getPackageBuildById(existingDomain.package_build_id)
-    if (build) {
-      const release = ctx.db.getPackageReleaseById(build.package_release_id)
-      resolvedPackageId = release?.package_id ?? null
-    }
-  }
+  const resolvedPackageId = resolvePackageDomainPackageId({
+    db: ctx.db,
+    packageId: existingDomain.package_id,
+    packageReleaseId: existingDomain.package_release_id,
+    packageBuildId: existingDomain.package_build_id,
+  })
 
   if (resolvedPackageId) {
-    const pkg = ctx.db.packages.find((p) => p.package_id === resolvedPackageId)
-    if (pkg) {
-      const hasPermission =
-        pkg.creator_account_id === ctx.auth.account_id ||
-        ctx.db
-          .getState()
-          .orgAccounts.some(
-            (oa) =>
-              oa.account_id === ctx.auth.account_id &&
-              oa.org_id === pkg.owner_org_id,
-          )
-      if (!hasPermission) {
-        return ctx.error(403, {
-          error_code: "forbidden",
-          message:
-            "You do not have permission to manage this package's domains",
-        })
-      }
+    const existingPackage = ctx.db.packages.find(
+      (p) => p.package_id === resolvedPackageId,
+    )
+    if (
+      existingPackage &&
+      !canManagePackageDomains({
+        db: ctx.db,
+        accountId: ctx.auth.account_id,
+        targetPackage: existingPackage,
+      })
+    ) {
+      return ctx.error(403, {
+        error_code: "forbidden",
+        message: "You do not have permission to manage this package's domains",
+      })
     }
   }
 
@@ -167,6 +156,41 @@ export default withRouteSpec({
             "package_release_id, package_build_id, and tag must not be provided when points_to is 'package'",
         })
       }
+    }
+
+    const targetPackageId = resolvePackageDomainPackageId({
+      db: ctx.db,
+      packageId: package_id,
+      packageReleaseId: package_release_id,
+      packageBuildId: package_build_id,
+    })
+
+    if (!targetPackageId) {
+      return ctx.error(400, {
+        error_code: "missing_package_reference",
+        message: "Unable to determine the package for permission check",
+      })
+    }
+
+    const targetPackage = ctx.db.getPackageById(targetPackageId)
+    if (!targetPackage) {
+      return ctx.error(404, {
+        error_code: "package_not_found",
+        message: "Package not found",
+      })
+    }
+
+    if (
+      !canManagePackageDomains({
+        db: ctx.db,
+        accountId: ctx.auth.account_id,
+        targetPackage,
+      })
+    ) {
+      return ctx.error(403, {
+        error_code: "forbidden",
+        message: "You do not have permission to manage this package's domains",
+      })
     }
   }
 

@@ -162,3 +162,69 @@ test("update package domain - duplicate FQDN", async () => {
     expect(error.data.error.error_code).toBe("domain_fqdn_exists")
   }
 })
+
+test("update package domain - repoint owned domain and reject missing target", async () => {
+  const { axios } = await getTestServer()
+
+  const pkg1Res = await axios.post("/api/packages/create", {
+    name: "testuser/test-repoint-pkg-1",
+    description: "Test 1",
+  })
+  const pkg1 = pkg1Res.data.package
+
+  const pkg2Res = await axios.post("/api/packages/create", {
+    name: "testuser/test-repoint-pkg-2",
+    description: "Test 2",
+  })
+  const pkg2 = pkg2Res.data.package
+
+  const release2Res = await axios.post("/api/package_releases/create", {
+    package_id: pkg2.package_id,
+    version: "1.0.0",
+    is_latest: true,
+  })
+  const release2 = release2Res.data.package_release
+
+  const createRes = await axios.post("/api/package_domains/create", {
+    points_to: "package",
+    package_id: pkg1.package_id,
+    fully_qualified_domain_name: "repoint-owned.example.com",
+  })
+  const domain = createRes.data.package_domain
+
+  const repointRes = await axios.post("/api/package_domains/update", {
+    package_domain_id: domain.package_domain_id,
+    points_to: "package_release",
+    package_release_id: release2.package_release_id,
+  })
+  expect(repointRes.status).toBe(200)
+  expect(repointRes.data.package_domain.points_to).toBe("package_release")
+  expect(repointRes.data.package_domain.package_release_id).toBe(
+    release2.package_release_id,
+  )
+  expect(repointRes.data.package_domain.package_id).toBeNull()
+
+  try {
+    await axios.post("/api/package_domains/update", {
+      package_domain_id: domain.package_domain_id,
+      points_to: "package_release",
+      package_release_id: "non-existent-release-id",
+    })
+    throw new Error("Expected request to fail")
+  } catch (error: any) {
+    expect(error.status).toBe(400)
+    expect(error.data.error.error_code).toBe("missing_package_reference")
+  }
+
+  try {
+    await axios.post("/api/package_domains/update", {
+      package_domain_id: domain.package_domain_id,
+      points_to: "package",
+      package_id: "non-existent-package-id",
+    })
+    throw new Error("Expected request to fail")
+  } catch (error: any) {
+    expect(error.status).toBe(404)
+    expect(error.data.error.error_code).toBe("package_not_found")
+  }
+})
