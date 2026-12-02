@@ -59,6 +59,7 @@ for (const design of powerDesigns) {
     context,
     request,
   }) => {
+    test.setTimeout(60000)
     const packageRequests: string[] = []
     page.on("request", (request) => {
       if (/\/(?:packages|package_releases|package_files)\//.test(request.url()))
@@ -114,7 +115,7 @@ for (const design of powerDesigns) {
     await page.reload()
     await expect(
       preview.getByRole("button", { name: "Search schematic" }),
-    ).toBeVisible()
+    ).toBeVisible({ timeout: 30000 })
   })
 }
 

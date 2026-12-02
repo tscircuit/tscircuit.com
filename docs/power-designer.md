@@ -74,3 +74,13 @@ No hardware, fabrication, simulation, efficiency, cost, availability or EMC/ther
 The browser suite starts at `/power-designer` and covers matching, no-match, inclusive boundaries, invalid and edited inputs, all five circuit previews, direct-link reloads, exact TSX clipboard/download contents, Source and Design notes, failed artifact retry, single-list filtering, explicit mismatch reasons, expanded-view Escape/focus restoration, mobile overflow and noindex headers. The two existing reference-design browser tests protect the reused path. Circuit rebuilds reject errors and verify every pin-to-net contract; unit tests check source hashes, pin maps and chip pad geometry.
 
 The previous preview was verified anonymously on 2026-12-02. The workspace redesign is verified on the replacement deployment recorded in the PR. These are demo-only checked-in artifacts; none are registered on production.
+
+## Deployed workspace verification (2026-12-02)
+
+[Open the redesigned preview](https://tscircuit-8geyczgss-tscircuit.vercel.app/power-designer). Vercel deployment `BR337oS3JKwuYopjLuwPRnvHVycP` / GitHub deployment `8225998347` built application commit `195c1afe96352a78c5821b61f88284f71e8a8ab9`. The follow-up changes only test waits and verification documentation; the deployed application and artifacts remain identical.
+
+Anonymous HTTP 200 and `X-Robots-Tag: noindex, nofollow` were verified. All 20 deployed TSX, Circuit JSON, SVG and provenance files matched the checked-in files byte for byte. Desktop and mobile screenshots were visually reviewed. All nine deployed browser tests passed with retries disabled after giving cold detail reloads the same 30-second preview wait as initial loads. The test run used a loopback-only forwarder that validated upstream TLS with the environment's provided CA; fresh headless Chromium could not directly trust the Cloud HTTPS proxy certificate. External fonts, analytics, chat and Vercel feedback scripts were unavailable in that headless environment.
+
+One initial deployed TPS62160 attempt reached the site's application error boundary. It passed on retry and did not recur in five targeted attempts or the final complete run; the cause was not established. A separate reload trace showed only a preview still loading after the old five-second assertion, which prompted the test wait adjustment.
+
+Local production build, Biome, all 448 Bun tests (5 skipped), all nine demo browser tests, both existing reference-design browser tests and the 94-connection artifact rebuild passed. GitHub type, format and unit checks passed on the application commit. No production publish or merge was performed.
