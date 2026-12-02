@@ -103,6 +103,19 @@ for (const design of powerDesigns) {
     expect(expectedSource.ok()).toBe(true)
     expect(copied).toBe(await expectedSource.text())
     expect(copied).toContain("export default function PowerSupply")
+    const circuit = await (
+      await request.get(`${baseUrl}/power-designer/${design.id}/circuit.json`)
+    ).json()
+    const components = circuit.filter(
+      (element: { type: string }) => element.type === "source_component",
+    )
+    const schematic = preview.locator("svg").filter({ hasText: design.chip })
+    for (const component of components)
+      await expect(
+        schematic
+          .getByText(component.name, { exact: true })
+          .and(schematic.locator("text:not(.sch-pin-label)")),
+      ).toBeVisible()
     await preview.getByRole("button", { name: "BOM", exact: true }).click()
     const bom = preview.getByRole("table")
     await expect(bom).toBeVisible({ timeout: 30000 })
@@ -114,12 +127,7 @@ for (const design of powerDesigns) {
     )
     // Embedded BOMs must retain the native table layout without an editor mounting its styles first.
     expect(tableWidth).toBeGreaterThan(previewWidth * 0.8)
-    const circuit = await (
-      await request.get(`${baseUrl}/power-designer/${design.id}/circuit.json`)
-    ).json()
-    for (const component of circuit.filter(
-      (element: { type: string }) => element.type === "source_component",
-    )) {
+    for (const component of components) {
       await expect(
         bom
           .getByRole("cell", {

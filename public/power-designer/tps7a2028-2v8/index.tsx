@@ -182,6 +182,7 @@ export default function PowerSupply() {
         }
       />
       <capacitor
+        schSheetName="Power"
         name="C1"
         cadModel={getBodyModel({
           width: 1.6,
@@ -210,6 +211,7 @@ export default function PowerSupply() {
         schRotation={270}
       />
       <capacitor
+        schSheetName="Power"
         name="C2"
         cadModel={getBodyModel({
           width: 1.6,

@@ -14,8 +14,8 @@
     "sheet_width": 297,
     "sheet_height": 210,
     "center": {
-      "x": 0.07025000000000003,
-      "y": 0.07500000000000007
+      "x": 0.375,
+      "y": 0.04999999999999982
     }
   },
   {
@@ -832,6 +832,7 @@
     "source_component_id": "source_component_1",
     "is_box_with_pins": true,
     "symbol_name": "capacitor_down",
+    "schematic_sheet_id": "schematic_sheet_0",
     "symbol_display_value": "4.7uF",
     "schematic_group_id": "schematic_group_0"
   },
@@ -849,6 +850,7 @@
     "source_component_id": "source_component_2",
     "is_box_with_pins": true,
     "symbol_name": "capacitor_down",
+    "schematic_sheet_id": "schematic_sheet_0",
     "symbol_display_value": "4.7uF",
     "schematic_group_id": "schematic_group_0"
   },
@@ -866,6 +868,7 @@
     "source_component_id": "source_component_3",
     "is_box_with_pins": true,
     "symbol_name": "capacitor_down",
+    "schematic_sheet_id": "schematic_sheet_0",
     "symbol_display_value": "10nF",
     "schematic_group_id": "schematic_group_0"
   },
@@ -883,6 +886,7 @@
     "source_component_id": "source_component_4",
     "is_box_with_pins": true,
     "symbol_name": "inductor_right",
+    "schematic_sheet_id": "schematic_sheet_0",
     "symbol_display_value": "22µH",
     "schematic_group_id": "schematic_group_0"
   },
@@ -900,6 +904,7 @@
     "source_component_id": "source_component_5",
     "is_box_with_pins": true,
     "symbol_name": "schottky_diode_up",
+    "schematic_sheet_id": "schematic_sheet_0",
     "schematic_group_id": "schematic_group_0"
   },
   {
@@ -916,6 +921,7 @@
     "source_component_id": "source_component_6",
     "is_box_with_pins": true,
     "symbol_name": "capacitor_polarized_down",
+    "schematic_sheet_id": "schematic_sheet_0",
     "symbol_display_value": "220uF",
     "schematic_group_id": "schematic_group_0"
   },
@@ -933,6 +939,7 @@
     "source_component_id": "source_component_7",
     "is_box_with_pins": true,
     "symbol_name": "boxresistor_down",
+    "schematic_sheet_id": "schematic_sheet_0",
     "symbol_display_value": "10kΩ",
     "schematic_group_id": "schematic_group_0"
   },
@@ -950,6 +957,7 @@
     "source_component_id": "source_component_8",
     "is_box_with_pins": true,
     "symbol_name": "boxresistor_down",
+    "schematic_sheet_id": "schematic_sheet_0",
     "symbol_display_value": "3.24kΩ",
     "schematic_group_id": "schematic_group_0"
   },
@@ -1111,7 +1119,7 @@
     "pin_number": 8,
     "true_ccw_index": 7,
     "display_pin_label": "PH",
-    "is_connected": true,
+    "is_connected": false,
     "schematic_sheet_id": "schematic_sheet_0"
   },
   {
@@ -1144,7 +1152,8 @@
     "facing_direction": "up",
     "distance_from_component_edge": 0.4,
     "pin_number": 1,
-    "is_connected": false
+    "is_connected": true,
+    "schematic_sheet_id": "schematic_sheet_0"
   },
   {
     "type": "schematic_port",
@@ -1158,7 +1167,8 @@
     "facing_direction": "down",
     "distance_from_component_edge": 0.4,
     "pin_number": 2,
-    "is_connected": false
+    "is_connected": true,
+    "schematic_sheet_id": "schematic_sheet_0"
   },
   {
     "type": "schematic_port",
@@ -1172,7 +1182,8 @@
     "facing_direction": "up",
     "distance_from_component_edge": 0.4,
     "pin_number": 1,
-    "is_connected": false
+    "is_connected": true,
+    "schematic_sheet_id": "schematic_sheet_0"
   },
   {
     "type": "schematic_port",
@@ -1186,7 +1197,8 @@
     "facing_direction": "down",
     "distance_from_component_edge": 0.4,
     "pin_number": 2,
-    "is_connected": false
+    "is_connected": true,
+    "schematic_sheet_id": "schematic_sheet_0"
   },
   {
     "type": "schematic_port",
@@ -1200,7 +1212,8 @@
     "facing_direction": "up",
     "distance_from_component_edge": 0.4,
     "pin_number": 1,
-    "is_connected": false
+    "is_connected": true,
+    "schematic_sheet_id": "schematic_sheet_0"
   },
   {
     "type": "schematic_port",
@@ -1214,7 +1227,8 @@
     "facing_direction": "down",
     "distance_from_component_edge": 0.4,
     "pin_number": 2,
-    "is_connected": false
+    "is_connected": true,
+    "schematic_sheet_id": "schematic_sheet_0"
   },
   {
     "type": "schematic_port",
@@ -1229,7 +1243,8 @@
     "distance_from_component_edge": 0.4,
     "pin_number": 1,
     "display_pin_label": "anode",
-    "is_connected": false
+    "is_connected": true,
+    "schematic_sheet_id": "schematic_sheet_0"
   },
   {
     "type": "schematic_port",
@@ -1244,7 +1259,8 @@
     "distance_from_component_edge": 0.4,
     "pin_number": 2,
     "display_pin_label": "cathode",
-    "is_connected": false
+    "is_connected": true,
+    "schematic_sheet_id": "schematic_sheet_0"
   },
   {
     "type": "schematic_port",
@@ -1259,7 +1275,8 @@
     "distance_from_component_edge": 0.4,
     "pin_number": 1,
     "display_pin_label": "pos",
-    "is_connected": false
+    "is_connected": true,
+    "schematic_sheet_id": "schematic_sheet_0"
   },
   {
     "type": "schematic_port",
@@ -1274,7 +1291,8 @@
     "distance_from_component_edge": 0.4,
     "pin_number": 2,
     "display_pin_label": "neg",
-    "is_connected": false
+    "is_connected": true,
+    "schematic_sheet_id": "schematic_sheet_0"
   },
   {
     "type": "schematic_port",
@@ -1289,7 +1307,8 @@
     "distance_from_component_edge": 0.4,
     "pin_number": 2,
     "display_pin_label": "neg",
-    "is_connected": false
+    "is_connected": true,
+    "schematic_sheet_id": "schematic_sheet_0"
   },
   {
     "type": "schematic_port",
@@ -1304,7 +1323,8 @@
     "distance_from_component_edge": 0.4,
     "pin_number": 1,
     "display_pin_label": "pos",
-    "is_connected": false
+    "is_connected": true,
+    "schematic_sheet_id": "schematic_sheet_0"
   },
   {
     "type": "schematic_port",
@@ -1319,7 +1339,8 @@
     "distance_from_component_edge": 0.4,
     "pin_number": 1,
     "display_pin_label": "anode",
-    "is_connected": false
+    "is_connected": false,
+    "schematic_sheet_id": "schematic_sheet_0"
   },
   {
     "type": "schematic_port",
@@ -1334,7 +1355,8 @@
     "distance_from_component_edge": 0.4,
     "pin_number": 2,
     "display_pin_label": "cathode",
-    "is_connected": false
+    "is_connected": true,
+    "schematic_sheet_id": "schematic_sheet_0"
   },
   {
     "type": "schematic_port",
@@ -1349,7 +1371,8 @@
     "distance_from_component_edge": 0.4,
     "pin_number": 1,
     "display_pin_label": "anode",
-    "is_connected": false
+    "is_connected": true,
+    "schematic_sheet_id": "schematic_sheet_0"
   },
   {
     "type": "schematic_port",
@@ -1364,41 +1387,62 @@
     "distance_from_component_edge": 0.4,
     "pin_number": 2,
     "display_pin_label": "cathode",
-    "is_connected": false
+    "is_connected": true,
+    "schematic_sheet_id": "schematic_sheet_0"
   },
   {
     "type": "schematic_trace",
     "schematic_trace_id": "schematic_trace_0",
-    "source_trace_id": "schematic_port_5-schematic_port_8",
+    "source_trace_id": "schematic_port_12-schematic_port_10",
     "edges": [
       {
         "from": {
-          "x": -0.1,
-          "y": -1.4
+          "x": -5.85,
+          "y": 1.7
         },
         "to": {
-          "x": -0.1,
-          "y": -1.5999999999999999
+          "x": -5.85,
+          "y": 1.6199999999999997
         }
       },
       {
         "from": {
-          "x": -0.1,
-          "y": -1.5999999999999999
+          "x": -5.85,
+          "y": 1.6199999999999997
         },
         "to": {
-          "x": 0.09999999999999995,
-          "y": -1.5999999999999999
+          "x": -5.85,
+          "y": 1.4199999999999995
         }
       },
       {
         "from": {
-          "x": 0.09999999999999995,
-          "y": -1.5999999999999999
+          "x": -5.85,
+          "y": 1.4199999999999995
         },
         "to": {
-          "x": 0.09999999999999995,
-          "y": -1.4
+          "x": -3.9,
+          "y": 1.4199999999999995
+        }
+      },
+      {
+        "from": {
+          "x": -3.9,
+          "y": 1.4199999999999995
+        },
+        "to": {
+          "x": -3.9,
+          "y": 1.6199999999999997
+        }
+      },
+      {
+        "from": {
+          "x": -3.9,
+          "y": 1.6199999999999997
+        },
+        "to": {
+          "x": -3.9,
+          "y": 1.7
         }
       }
     ],
@@ -1409,7 +1453,377 @@
   {
     "type": "schematic_trace",
     "schematic_trace_id": "schematic_trace_1",
-    "source_trace_id": "available-net-orientation-3-VIN",
+    "source_trace_id": "schematic_port_8-schematic_port_5",
+    "edges": [
+      {
+        "from": {
+          "x": 0.09999999999999995,
+          "y": -1.5999999999999999
+        },
+        "to": {
+          "x": -0.1,
+          "y": -1.5999999999999999
+        }
+      },
+      {
+        "from": {
+          "x": -0.1,
+          "y": -1.5999999999999999
+        },
+        "to": {
+          "x": -0.1,
+          "y": -1.4
+        }
+      }
+    ],
+    "junctions": [
+      {
+        "x": 0.09999999999999995,
+        "y": -1.5999999999999999
+      }
+    ],
+    "subcircuit_connectivity_map_key": "unnamedsubcircuitsubcircuit_source_group_0_connectivity_net2",
+    "schematic_sheet_id": "schematic_sheet_0"
+  },
+  {
+    "type": "schematic_trace",
+    "schematic_trace_id": "schematic_trace_2",
+    "source_trace_id": "schematic_port_9-schematic_port_11",
+    "edges": [
+      {
+        "from": {
+          "x": -3.9,
+          "y": 2.3
+        },
+        "to": {
+          "x": -3.9,
+          "y": 2.3800000000000003
+        }
+      },
+      {
+        "from": {
+          "x": -3.9,
+          "y": 2.3800000000000003
+        },
+        "to": {
+          "x": -3.9,
+          "y": 2.5800000000000005
+        }
+      },
+      {
+        "from": {
+          "x": -3.9,
+          "y": 2.5800000000000005
+        },
+        "to": {
+          "x": -5.85,
+          "y": 2.5800000000000005
+        }
+      },
+      {
+        "from": {
+          "x": -5.85,
+          "y": 2.5800000000000005
+        },
+        "to": {
+          "x": -5.85,
+          "y": 2.3800000000000003
+        }
+      },
+      {
+        "from": {
+          "x": -5.85,
+          "y": 2.3800000000000003
+        },
+        "to": {
+          "x": -5.85,
+          "y": 2.3
+        }
+      }
+    ],
+    "junctions": [],
+    "subcircuit_connectivity_map_key": "unnamedsubcircuitsubcircuit_source_group_0_connectivity_net3",
+    "schematic_sheet_id": "schematic_sheet_0"
+  },
+  {
+    "type": "schematic_trace",
+    "schematic_trace_id": "schematic_trace_3",
+    "source_trace_id": "schematic_port_15-schematic_port_14",
+    "edges": [
+      {
+        "from": {
+          "x": 4.0220875,
+          "y": 4.002624549999999
+        },
+        "to": {
+          "x": 3.3750000000000004,
+          "y": 4.002624549999999
+        }
+      },
+      {
+        "from": {
+          "x": 3.3750000000000004,
+          "y": 4.002624549999999
+        },
+        "to": {
+          "x": 3.3750000000000004,
+          "y": 3.419999999999999
+        }
+      },
+      {
+        "from": {
+          "x": 3.3750000000000004,
+          "y": 3.419999999999999
+        },
+        "to": {
+          "x": 2.6,
+          "y": 3.419999999999999
+        }
+      },
+      {
+        "from": {
+          "x": 2.6,
+          "y": 3.419999999999999
+        },
+        "to": {
+          "x": 2.6,
+          "y": 3.7
+        }
+      }
+    ],
+    "junctions": [
+      {
+        "x": 2.6,
+        "y": 3.419999999999999
+      }
+    ],
+    "subcircuit_connectivity_map_key": "unnamedsubcircuitsubcircuit_source_group_0_connectivity_net4",
+    "schematic_sheet_id": "schematic_sheet_0"
+  },
+  {
+    "type": "schematic_trace",
+    "schematic_trace_id": "schematic_trace_4",
+    "source_trace_id": "schematic_port_18-schematic_port_14",
+    "edges": [
+      {
+        "from": {
+          "x": 2.6,
+          "y": 3.7
+        },
+        "to": {
+          "x": 2.6,
+          "y": 3.619999999999999
+        }
+      },
+      {
+        "from": {
+          "x": 2.6,
+          "y": 3.619999999999999
+        },
+        "to": {
+          "x": 2.6,
+          "y": 1.52
+        }
+      }
+    ],
+    "junctions": [
+      {
+        "x": 2.6,
+        "y": 3.419999999999999
+      }
+    ],
+    "subcircuit_connectivity_map_key": "unnamedsubcircuitsubcircuit_source_group_0_connectivity_net4",
+    "schematic_sheet_id": "schematic_sheet_0"
+  },
+  {
+    "type": "schematic_trace",
+    "schematic_trace_id": "schematic_trace_5",
+    "source_trace_id": "schematic_port_3-schematic_port_22",
+    "edges": [
+      {
+        "from": {
+          "x": 1.6,
+          "y": -0.2
+        },
+        "to": {
+          "x": 2.75,
+          "y": -0.2
+        }
+      },
+      {
+        "from": {
+          "x": 2.75,
+          "y": -0.2
+        },
+        "to": {
+          "x": 2.75,
+          "y": -1.5
+        }
+      },
+      {
+        "from": {
+          "x": 2.75,
+          "y": -1.5
+        },
+        "to": {
+          "x": 3.9,
+          "y": -1.5
+        }
+      },
+      {
+        "from": {
+          "x": 3.9,
+          "y": -1.5
+        },
+        "to": {
+          "x": 3.9,
+          "y": -1.3
+        }
+      }
+    ],
+    "junctions": [],
+    "subcircuit_connectivity_map_key": "unnamedsubcircuitsubcircuit_source_group_0_connectivity_net1",
+    "schematic_sheet_id": "schematic_sheet_0"
+  },
+  {
+    "type": "schematic_trace",
+    "schematic_trace_id": "schematic_trace_6",
+    "source_trace_id": "schematic_port_17-schematic_port_19",
+    "edges": [
+      {
+        "from": {
+          "x": 2.6,
+          "y": 0.4799999999999999
+        },
+        "to": {
+          "x": 2.6,
+          "y": 0.2799999999999997
+        }
+      },
+      {
+        "from": {
+          "x": 2.6,
+          "y": 0.2799999999999997
+        },
+        "to": {
+          "x": 6.5,
+          "y": 0.2799999999999997
+        }
+      },
+      {
+        "from": {
+          "x": 6.5,
+          "y": 0.2799999999999997
+        },
+        "to": {
+          "x": 6.5,
+          "y": 0.6099999999999999
+        }
+      },
+      {
+        "from": {
+          "x": 6.5,
+          "y": 0.6099999999999999
+        },
+        "to": {
+          "x": 6.5,
+          "y": 0.7
+        }
+      }
+    ],
+    "junctions": [],
+    "subcircuit_connectivity_map_key": "unnamedsubcircuitsubcircuit_source_group_0_connectivity_net2",
+    "schematic_sheet_id": "schematic_sheet_0"
+  },
+  {
+    "type": "schematic_trace",
+    "schematic_trace_id": "schematic_trace_7",
+    "source_trace_id": "schematic_port_24-schematic_port_8",
+    "edges": [
+      {
+        "from": {
+          "x": 3.8999999999999995,
+          "y": -4.3
+        },
+        "to": {
+          "x": 3.8999999999999995,
+          "y": -4.5
+        }
+      },
+      {
+        "from": {
+          "x": 3.8999999999999995,
+          "y": -4.5
+        },
+        "to": {
+          "x": 0.1,
+          "y": -4.5
+        }
+      },
+      {
+        "from": {
+          "x": 0.1,
+          "y": -4.5
+        },
+        "to": {
+          "x": 0.1,
+          "y": -1.4
+        }
+      }
+    ],
+    "junctions": [
+      {
+        "x": 0.09999999999999995,
+        "y": -1.5999999999999999
+      }
+    ],
+    "subcircuit_connectivity_map_key": "unnamedsubcircuitsubcircuit_source_group_0_connectivity_net2",
+    "schematic_sheet_id": "schematic_sheet_0"
+  },
+  {
+    "type": "schematic_trace",
+    "schematic_trace_id": "schematic_trace_8",
+    "source_trace_id": "schematic_port_16-schematic_port_20",
+    "edges": [
+      {
+        "from": {
+          "x": 5.0779125,
+          "y": 3.99737545
+        },
+        "to": {
+          "x": 6.5,
+          "y": 3.99737545
+        }
+      },
+      {
+        "from": {
+          "x": 6.5,
+          "y": 3.99737545
+        },
+        "to": {
+          "x": 6.5,
+          "y": 1.3900000000000001
+        }
+      },
+      {
+        "from": {
+          "x": 6.5,
+          "y": 1.3900000000000001
+        },
+        "to": {
+          "x": 6.5,
+          "y": 1.3
+        }
+      }
+    ],
+    "junctions": [],
+    "subcircuit_connectivity_map_key": "unnamedsubcircuitsubcircuit_source_group_0_connectivity_net5",
+    "schematic_sheet_id": "schematic_sheet_0"
+  },
+  {
+    "type": "schematic_trace",
+    "schematic_trace_id": "schematic_trace_9",
+    "source_trace_id": "available-net-orientation-7-VIN",
     "edges": [
       {
         "from": {
@@ -1437,47 +1851,17 @@
     "schematic_sheet_id": "schematic_sheet_0"
   },
   {
-    "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_2",
-    "source_trace_id": "available-net-orientation-4-SW",
-    "edges": [
-      {
-        "from": {
-          "x": 1.6,
-          "y": 0
-        },
-        "to": {
-          "x": 2.231,
-          "y": 0
-        }
-      },
-      {
-        "from": {
-          "x": 2.231,
-          "y": 0
-        },
-        "to": {
-          "x": 2.231,
-          "y": 0.41999999999999993
-        }
-      }
-    ],
-    "junctions": [],
-    "subcircuit_connectivity_map_key": "unnamedsubcircuitsubcircuit_source_group_0_connectivity_net4",
-    "schematic_sheet_id": "schematic_sheet_0"
-  },
-  {
     "type": "schematic_net_label",
     "schematic_net_label_id": "schematic_net_label_0",
     "text": "GND",
     "source_net_id": "source_net_2",
     "anchor_position": {
-      "x": -0.1,
-      "y": -1.5999999999999999
+      "x": 3.8999999999999995,
+      "y": -4.5
     },
     "center": {
-      "x": -0.1,
-      "y": -1.69
+      "x": 3.8999999999999995,
+      "y": -4.59
     },
     "anchor_side": "top",
     "schematic_sheet_id": "schematic_sheet_0",
@@ -1486,6 +1870,40 @@
   {
     "type": "schematic_net_label",
     "schematic_net_label_id": "schematic_net_label_1",
+    "text": "GND",
+    "source_net_id": "source_net_2",
+    "anchor_position": {
+      "x": -5.85,
+      "y": 1.4199999999999995
+    },
+    "center": {
+      "x": -5.85,
+      "y": 1.3299999999999994
+    },
+    "anchor_side": "top",
+    "schematic_sheet_id": "schematic_sheet_0",
+    "symbol_name": "rail_down"
+  },
+  {
+    "type": "schematic_net_label",
+    "schematic_net_label_id": "schematic_net_label_2",
+    "text": "GND",
+    "source_net_id": "source_net_2",
+    "anchor_position": {
+      "x": 6.5,
+      "y": 0.2799999999999997
+    },
+    "center": {
+      "x": 6.5,
+      "y": 0.1899999999999997
+    },
+    "anchor_side": "top",
+    "schematic_sheet_id": "schematic_sheet_0",
+    "symbol_name": "rail_down"
+  },
+  {
+    "type": "schematic_net_label",
+    "schematic_net_label_id": "schematic_net_label_3",
     "text": "VIN",
     "source_net_id": "source_net_0",
     "anchor_position": {
@@ -1502,16 +1920,83 @@
   },
   {
     "type": "schematic_net_label",
-    "schematic_net_label_id": "schematic_net_label_2",
+    "schematic_net_label_id": "schematic_net_label_4",
+    "text": "VIN",
+    "source_net_id": "source_net_0",
+    "anchor_position": {
+      "x": -3.9,
+      "y": 2.5800000000000005
+    },
+    "center": {
+      "x": -3.9,
+      "y": 2.6700000000000004
+    },
+    "anchor_side": "bottom",
+    "schematic_sheet_id": "schematic_sheet_0",
+    "symbol_name": "rail_up"
+  },
+  {
+    "type": "schematic_net_label",
+    "schematic_net_label_id": "schematic_net_label_5",
     "text": "SW",
     "source_net_id": "source_net_3",
     "anchor_position": {
-      "x": 2.231,
-      "y": 0.41999999999999993
+      "x": 1.6,
+      "y": 0
     },
     "center": {
-      "x": 2.231,
-      "y": 0.5099999999999999
+      "x": 1.78,
+      "y": 0
+    },
+    "anchor_side": "left",
+    "schematic_sheet_id": "schematic_sheet_0"
+  },
+  {
+    "type": "schematic_net_label",
+    "schematic_net_label_id": "schematic_net_label_6",
+    "text": "SW",
+    "source_net_id": "source_net_3",
+    "anchor_position": {
+      "x": 3.3750000000000004,
+      "y": 4.002624549999999
+    },
+    "center": {
+      "x": 3.3750000000000004,
+      "y": 4.092624549999999
+    },
+    "anchor_side": "bottom",
+    "schematic_sheet_id": "schematic_sheet_0",
+    "symbol_name": "rail_up"
+  },
+  {
+    "type": "schematic_net_label",
+    "schematic_net_label_id": "schematic_net_label_7",
+    "text": "VOUT",
+    "source_net_id": "source_net_1",
+    "anchor_position": {
+      "x": 6.5,
+      "y": 3.99737545
+    },
+    "center": {
+      "x": 6.5,
+      "y": 4.08737545
+    },
+    "anchor_side": "bottom",
+    "schematic_sheet_id": "schematic_sheet_0",
+    "symbol_name": "rail_up"
+  },
+  {
+    "type": "schematic_net_label",
+    "schematic_net_label_id": "schematic_net_label_8",
+    "text": "VOUT",
+    "source_net_id": "source_net_1",
+    "anchor_position": {
+      "x": 3.9,
+      "y": -0.7
+    },
+    "center": {
+      "x": 3.9,
+      "y": -0.61
     },
     "anchor_side": "bottom",
     "schematic_sheet_id": "schematic_sheet_0",
@@ -1519,7 +2004,7 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_3",
+    "schematic_trace_id": "schematic_trace_10",
     "source_trace_id": "source_trace_0",
     "edges": [
       {
@@ -1528,7 +2013,7 @@
           "y": 0.2
         },
         "to": {
-          "x": 2.181,
+          "x": 2.2,
           "y": 0.2
         }
       }
@@ -1544,7 +2029,7 @@
     "source_trace_id": "source_trace_0",
     "anchor": "bottom_left",
     "position": {
-      "x": 1.6905000000000001,
+      "x": 1.7000000000000002,
       "y": 0.2
     },
     "rotation": 0,
@@ -1554,17 +2039,67 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_4",
-    "source_trace_id": "source_trace_1",
+    "schematic_trace_id": "schematic_trace_11",
+    "source_trace_id": "source_trace_10",
     "edges": [
       {
         "from": {
-          "x": 1.6,
-          "y": -0.2
+          "x": 2.6,
+          "y": 4.3
         },
         "to": {
-          "x": 2.2,
-          "y": -0.2
+          "x": 2.6,
+          "y": 4.8999999999999995
+        }
+      }
+    ],
+    "junctions": [],
+    "subcircuit_connectivity_map_key": "unnamedsubcircuitsubcircuit_source_group_0_connectivity_net0",
+    "schematic_sheet_id": "schematic_sheet_0"
+  },
+  {
+    "type": "schematic_text",
+    "schematic_text_id": "schematic_text_3",
+    "text": "BOOT",
+    "source_trace_id": "source_trace_10",
+    "anchor": "bottom_left",
+    "position": {
+      "x": 2.6,
+      "y": 4.3999999999999995
+    },
+    "rotation": -90,
+    "font_size": 0.12,
+    "color": "rgb(132, 0, 0)",
+    "schematic_sheet_id": "schematic_sheet_0"
+  },
+  {
+    "type": "schematic_text",
+    "schematic_text_id": "schematic_text_4",
+    "text": "FB",
+    "source_trace_id": "source_trace_1",
+    "anchor": "bottom_center",
+    "position": {
+      "x": 2.75,
+      "y": -0.8499999999999999
+    },
+    "rotation": -90,
+    "font_size": 0.12,
+    "color": "rgb(132, 0, 0)",
+    "schematic_sheet_id": "schematic_sheet_0"
+  },
+  {
+    "type": "schematic_trace",
+    "schematic_trace_id": "schematic_trace_12",
+    "source_trace_id": "source_trace_20",
+    "edges": [
+      {
+        "from": {
+          "x": 3.9,
+          "y": -3.7
+        },
+        "to": {
+          "x": 3.9,
+          "y": -3.1
         }
       }
     ],
@@ -1574,15 +2109,15 @@
   },
   {
     "type": "schematic_text",
-    "schematic_text_id": "schematic_text_3",
+    "schematic_text_id": "schematic_text_5",
     "text": "FB",
-    "source_trace_id": "source_trace_1",
+    "source_trace_id": "source_trace_20",
     "anchor": "bottom_left",
     "position": {
-      "x": 1.7800000000000002,
-      "y": -0.2
+      "x": 3.9,
+      "y": -3.5200000000000005
     },
-    "rotation": 0,
+    "rotation": -90,
     "font_size": 0.12,
     "color": "rgb(132, 0, 0)",
     "schematic_sheet_id": "schematic_sheet_0"

@@ -32,6 +32,20 @@ for (const design of powerDesigns) {
   if (drcIssues.length)
     throw new Error(`${design.id}: ${JSON.stringify(drcIssues)}`)
   const modelsChecked = verifyPowerDesignModels(circuitJson)
+  const sheetIds = new Set(
+    circuitJson
+      .filter((element) => element.type === "schematic_sheet")
+      .map((sheet) => sheet.schematic_sheet_id),
+  )
+  for (const element of circuitJson) {
+    if (
+      element.type === "schematic_component" &&
+      (!element.schematic_sheet_id || !sheetIds.has(element.schematic_sheet_id))
+    )
+      throw new Error(
+        `${design.id}: ${element.schematic_component_id} has no visible schematic sheet`,
+      )
+  }
   await Bun.write(
     `${directory}/circuit.json`,
     `${JSON.stringify(circuitJson, null, 2)}\n`,

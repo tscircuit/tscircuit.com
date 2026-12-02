@@ -196,6 +196,7 @@ export default function PowerSupply() {
         }
       />
       <capacitor
+        schSheetName="Power"
         name="C1"
         cadModel={getBodyModel({
           width: 2,
@@ -224,6 +225,7 @@ export default function PowerSupply() {
         schRotation={270}
       />
       <inductor
+        schSheetName="Power"
         name="L1"
         cadModel={getBodyModel({ width: 4, length: 4, height: 3.1 })}
         pcbX={1}
@@ -247,6 +249,7 @@ export default function PowerSupply() {
         schRotation={0}
       />
       <capacitor
+        schSheetName="Power"
         name="C2"
         cadModel={getBodyModel({
           width: 2,
@@ -275,6 +278,7 @@ export default function PowerSupply() {
         schRotation={270}
       />
       <capacitor
+        schSheetName="Power"
         name="C3"
         cadModel={getBodyModel({
           width: 2,
@@ -303,6 +307,7 @@ export default function PowerSupply() {
         schRotation={270}
       />
       <resistor
+        schSheetName="Power"
         name="R1"
         cadModel={getBodyModel({ width: 1.55, length: 0.85, height: 0.45 })}
         pcbX={0}
@@ -326,6 +331,7 @@ export default function PowerSupply() {
         schRotation={270}
       />
       <resistor
+        schSheetName="Power"
         name="R2"
         cadModel={getBodyModel({ width: 1.55, length: 0.85, height: 0.45 })}
         pcbX={-3}
