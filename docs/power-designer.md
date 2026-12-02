@@ -10,7 +10,7 @@ The workbench uses the site's Geist typography and blue accent. Requirements and
 
 The page uses the existing `PackagePreviewToolbar` and `PackageCircuitPreview`. Viewer choices are derived from Circuit JSON: schematic components enable Schematic; a board with PCB components enables PCB; a board with CAD components enables 3D. Source components enable BOM, which uses the existing package-page `BOMView` and released `BomTable` directly. Simulation requires a simulation experiment and an associated supported analysis result, and uses the released `AnalogSimulationViewer`. Existing schematic, PCB and 3D viewer implementations, palettes and controls are unchanged. The shared toolbar's default views are unchanged for other callers.
 
-All five checked-in artifacts currently contain schematic, PCB and CAD elements. None contains simulation experiments or results. The simulation browser regression supplies explicitly labelled test-only waveform data; it does not add simulated performance to any demo design.
+All five checked-in artifacts contain schematic, PCB and CAD elements. TPS62160 and TPS7A2028 also include accepted recorded nominal simulations. The experiment titles state the ideal-passive nominal scope and the configured TPS7A20 family-model scope. The other three designs have no simulation results. See [simulation provenance and reproduction](./power-designer-simulations.md). A separate conditional-view regression still uses explicitly labeled synthetic test data.
 
 The preset/custom dropdown is removed; all four requirement fields remain editable. Source/Details tabs, mismatch notices, the citation footer, TSX/SVG download links and descriptive catalog prose are absent. Matching still uses the same reviewed limits; unsupported requirements produce no-match. Copy TSX preserves the editable source. Download datasheet links directly to each reviewed official manufacturer PDF. Cross-origin PDF saving/opening is controlled by the vendor/browser; no vendor PDF is redistributed or proxied by the application.
 
@@ -54,7 +54,7 @@ The updated sources define pin electrical roles, an explicit schematic sheet, co
 
 The original placeholder passive footprints are replaced with explicit copper geometry and courtyards for the selected packages. Parts carry manufacturer numbers, capacitor voltage ratings, inductor RMS-current ratings and resistor tolerances. The BOM is generated from those rendered components; it is not a second handwritten UI catalog. An independent manufacturer-specification audit rejects missing/unreviewed parts and mismatched nominal values or ratings. See [the electrical review](./power-designer-electrical-review.md) for substitutions, sources and remaining validation.
 
-PCB sources now specify component positions, power-net nominal widths, top/bottom ground copper and thermal/ground vias. Released routing checks pass, but these remain layout drafts requiring power-loop, current-density, thermal and manufacturing review. The 3D preview uses original dimensional body envelopes, not licensed vendor CAD or detailed lead models. No physical validation, simulation or fabrication readiness is implied by a successful render or DRC pass.
+PCB sources now specify component positions, power-net nominal widths, top/bottom ground copper and thermal/ground vias. Released routing checks pass, but these remain layout drafts requiring power-loop, current-density, thermal and manufacturing review. The 3D preview uses original dimensional body envelopes, not licensed vendor CAD or detailed lead models. No physical validation or fabrication readiness is implied by a successful render or DRC pass. Recorded simulations have the limited scopes documented separately.
 
 ## Artifacts and existing viewer integration
 
@@ -83,7 +83,7 @@ POWER_DESIGNER_BASE_URL=https://YOUR-PR-PREVIEW.vercel.app \
 bunx playwright test playwright-tests/power-designer.spec.ts playwright-tests/power-designer-layout.spec.ts
 ```
 
-The schematic/BOM, pin mapping, nominal component ratings and released DRC have been checked. No hardware, fabrication, simulation, efficiency, cost, availability or EMC/thermal validation is claimed. An engineer must review real component ratings/derating, land patterns, layout, startup, compensation and thermal behavior before building hardware.
+The schematic/BOM, pin mapping, nominal component ratings and released DRC have been checked. No hardware, fabrication, efficiency, cost, availability or EMC/thermal validation is claimed. Only the two recorded nominal simulation cases are accepted, with their documented model limitations. An engineer must review real component ratings/derating, land patterns, layout, startup, compensation and thermal behavior before building hardware.
 
 ## Verification
 
@@ -101,4 +101,4 @@ The layout suite removes Playwright’s default `--hide-scrollbars` flag. Its ge
 
 The layout checks also switch through all five titles and compare the export controls’ position relative to the preview. They reproduced a 38 px toolbar-row jump for TPS63001 with Geist loaded before the responsive toolbar fix. `POWER_DESIGNER_FONT_PROXY_URL` optionally supplies a TLS-validating font forwarder for Cloud test runs; normal runs load the site’s fonts directly.
 
-3D browser checks in Cloud use `POWER_DESIGNER_ASSET_PROXY_URL` with a test-only forwarder for the viewer’s normal CDN dependencies and fonts. Upstream TLS is validated with the environment CA. The application itself uses the released viewer’s normal asset pipeline. The positive simulation test uses a synthetic labelled regression fixture only.
+3D browser checks in Cloud use `POWER_DESIGNER_ASSET_PROXY_URL` with a test-only forwarder for the viewer’s normal CDN dependencies and fonts. Upstream TLS is validated with the environment CA. The application itself uses the released viewer’s normal asset pipeline. Simulation browser checks cover both recorded results through the catalog entry point, plus the synthetic conditional-view regression.

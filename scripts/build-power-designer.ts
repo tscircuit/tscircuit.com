@@ -8,6 +8,7 @@ import { powerDesigns } from "../src/lib/power-designer/catalog"
 import { verifyPowerDesignConnections } from "./lib/verify-power-design-connections"
 import { verifyPowerDesignComponents } from "./lib/verify-power-design-components"
 import { verifyPowerDesignModels } from "./lib/verify-power-design-models"
+import { validatePowerDesignSimulation } from "./lib/power-design-simulation-artifact"
 
 for (const design of powerDesigns) {
   const directory = resolve(`public/power-designer/${design.id}`)
@@ -47,14 +48,23 @@ for (const design of powerDesigns) {
       )
   }
   await Bun.write(
-    `${directory}/circuit.json`,
-    `${JSON.stringify(circuitJson, null, 2)}\n`,
-  )
-  await Bun.write(
     `${directory}/schematic.svg`,
     convertCircuitJsonToSchematicSvg(circuitJson).replace(/[ \t]+$/gm, ""),
   )
   const source = await Bun.file(sourcePath).text()
+  const simulationFile = Bun.file(`${directory}/simulation.json`)
+  const simulation = (await simulationFile.exists())
+    ? validatePowerDesignSimulation({
+        artifact: await simulationFile.json(),
+        source,
+        designId: design.id,
+      })
+    : undefined
+  if (simulation) circuitJson.push(...simulation.records)
+  await Bun.write(
+    `${directory}/circuit.json`,
+    `${JSON.stringify(circuitJson, null, 2)}\n`,
+  )
   await Bun.write(
     `${directory}/build.json`,
     `${JSON.stringify(
@@ -69,6 +79,14 @@ for (const design of powerDesigns) {
         componentsChecked,
         drcIssueCount: drcIssues.length,
         modelsChecked,
+        simulation: simulation
+          ? {
+              artifactSha256: new Bun.CryptoHasher("sha256")
+                .update(await simulationFile.text())
+                .digest("hex"),
+              modelScope: simulation.model.scope,
+            }
+          : undefined,
       },
       null,
       2,

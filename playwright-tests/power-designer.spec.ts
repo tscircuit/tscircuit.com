@@ -88,7 +88,7 @@ for (const design of powerDesigns) {
     ).toHaveAttribute("href", design.datasheetUrl)
     await expect(
       preview.getByRole("button", { name: "Simulation", exact: true }),
-    ).toHaveCount(0)
+    ).toHaveCount(["tps62160-3v3", "tps7a2028-2v8"].includes(design.id) ? 1 : 0)
     await expect(preview.getByRole("tab")).toHaveCount(0)
     await expect(
       preview.getByRole("link", { name: "Download SVG", exact: true }),
@@ -260,20 +260,44 @@ test("workspace keeps one list and uses the standard viewers without extra descr
   ).toHaveCount(0)
 })
 
+for (const [id, label] of [
+  ["tps62160-3v3", "TPS62160 nominal"],
+  ["tps7a2028-2v8", "TPS7A20 family model"],
+]) {
+  test(`${id}: opens its recorded simulation from the catalog`, async ({
+    page,
+  }) => {
+    await page.goto(`${baseUrl}/power-designer`)
+    await page.locator(`a[href="/power-designer?design=${id}"]`).click()
+    await page.getByRole("button", { name: "Simulation", exact: true }).click()
+    const image = page.getByRole("img", {
+      name: "Circuit Simulation",
+      exact: true,
+    })
+    await expect(image).toBeVisible({ timeout: 30000 })
+    const svg = await image.evaluate(async (element: HTMLImageElement) =>
+      (await fetch(element.src)).text(),
+    )
+    expect(svg).toContain(label)
+    expect(svg).toContain("VIN")
+    expect(svg).toContain("VOUT")
+  })
+}
+
 test("simulation view appears only for supplied result data", async ({
   page,
   request,
 }) => {
   const { simulationPreview } = await import("./fixtures/simulation-preview")
   const response = await request.get(
-    `${baseUrl}/power-designer/tps7a2028-2v8/circuit.json`,
+    `${baseUrl}/power-designer/tps5430-5v/circuit.json`,
   )
   const circuit = await response.json()
-  const artifact = "**/power-designer/tps7a2028-2v8/circuit.json"
+  const artifact = "**/power-designer/tps5430-5v/circuit.json"
   await page.route(artifact, (route) =>
     route.fulfill({ json: [...circuit, simulationPreview[0]] }),
   )
-  await page.goto(`${baseUrl}/power-designer?design=tps7a2028-2v8`)
+  await page.goto(`${baseUrl}/power-designer?design=tps5430-5v`)
   await expect(
     page.getByRole("button", { name: "Copy TSX", exact: true }),
   ).toBeEnabled()

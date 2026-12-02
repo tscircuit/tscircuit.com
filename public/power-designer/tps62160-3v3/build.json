@@ -8,5 +8,9 @@
   "sourceConnectionsChecked": 23,
   "componentsChecked": 8,
   "drcIssueCount": 0,
-  "modelsChecked": 8
+  "modelsChecked": 8,
+  "simulation": {
+    "artifactSha256": "6978af5524c25dda3267c2f2babd92669b8e7f84bf843a8e0e19fa0ed5966af1",
+    "modelScope": "exact-part"
+  }
 }
