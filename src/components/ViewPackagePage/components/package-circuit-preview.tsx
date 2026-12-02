@@ -17,11 +17,13 @@ export function PackageCircuitPreview({
   packageFiles,
   schematicController,
   onViewSchematicComponent,
+  isLoading3d = false,
 }: {
   view: string
   circuitJson?: AnyCircuitElement[]
   packageFiles?: { file_path: string; package_file_id: string }[]
   schematicController?: SchematicViewerController
+  isLoading3d?: boolean
   onViewSchematicComponent?: ComponentProps<
     typeof ThreeDView
   >["onViewSchematicComponent"]
@@ -46,11 +48,20 @@ export function PackageCircuitPreview({
           </KeepMountedView>
         )}
       <KeepMountedView active={view === "3d"}>
-        <ThreeDView
-          packageFiles={packageFiles}
-          arePackageFilesFetched
-          onViewSchematicComponent={onViewSchematicComponent}
-        />
+        {isLoading3d ? (
+          <div
+            className="flex h-[620px] items-center justify-center bg-gray-50 text-sm text-slate-500"
+            aria-busy="true"
+          >
+            Loading 3D preview…
+          </div>
+        ) : (
+          <ThreeDView
+            packageFiles={packageFiles}
+            arePackageFilesFetched
+            onViewSchematicComponent={onViewSchematicComponent}
+          />
+        )}
       </KeepMountedView>
       <KeepMountedView active={view === "pcb"}>
         <PCBView

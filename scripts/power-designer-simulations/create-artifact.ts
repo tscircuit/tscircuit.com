@@ -39,7 +39,8 @@ export function createSimulationArtifact({
   const mean = tail.reduce((sum, value) => sum + value, 0) / tail.length
   const experimentId = `power-designer-${id}-nominal`
   const artifact = {
-    designId: id,
+    designId: testCase.designId ?? id,
+    configurationValues: testCase.configurationValues,
     sourceSha256: new Bun.CryptoHasher("sha256").update(source).digest("hex"),
     model: testCase.model,
     conditions: {
@@ -107,5 +108,10 @@ export function createSimulationArtifact({
       }),
     ],
   }
-  return validatePowerDesignSimulation({ artifact, source, designId: id })
+  return validatePowerDesignSimulation({
+    artifact,
+    source,
+    designId: testCase.designId ?? id,
+    configurationValues: testCase.configurationValues,
+  })
 }

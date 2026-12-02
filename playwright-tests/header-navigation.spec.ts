@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test"
 
-const baseUrl = "http://127.0.0.1:5177"
+const baseUrl = process.env.POWER_DESIGNER_BASE_URL ?? "http://127.0.0.1:5177"
 
 for (const path of [
   "/professional-support",

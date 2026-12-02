@@ -77,7 +77,9 @@ export default function PowerDesignPreview({
           </Button>
           <Button
             disabled={
-              !configuration.ready || Boolean(error) || !configuration.source
+              !configuration.circuitReady ||
+              Boolean(error) ||
+              !configuration.source
             }
             aria-label="Copy TSX"
             className="h-9 min-w-24 rounded-md bg-blue-600 px-4 shadow-sm hover:bg-blue-700"
@@ -94,7 +96,7 @@ export default function PowerDesignPreview({
           </Button>
         </div>
       </div>
-      <p role="status" className="sr-only">
+      <p role="status" aria-label="Copy TSX status" className="sr-only">
         {copyStatus}
       </p>
       <div className="min-h-16 border-t border-slate-200 px-5 pt-3">
@@ -131,21 +133,10 @@ export default function PowerDesignPreview({
               }}
               layout="inline"
               showUsage={false}
+              hasConfigurableParameters={design.configurations.length > 1}
               hidePackageLink
               views={
                 views.length ? views : [{ id: "schematic", label: "Schematic" }]
-              }
-              parameterFallback={
-                <div className="flex min-h-20 items-start pt-1">
-                  <div>
-                    <span className="mb-1 block text-sm font-medium text-slate-600">
-                      Output voltage
-                    </span>
-                    <span className="text-sm tabular-nums">
-                      {design.outputVolts} V
-                    </span>
-                  </div>
-                </div>
               }
               onSelectionChange={(next) => {
                 const circuit = configuration.circuitBundle?.[next.file ?? ""]

@@ -1,5 +1,6 @@
 {
   "designId": "tps7a2028-2v8",
+  "configurationValues": {},
   "sourceSha256": "bd4180ba7062163b5e88e159d5173549fcce9318a5fa359612fa7d1f51d06625",
   "model": {
     "packageUrl": "https://www.ti.com/lit/zip/SBVM961",

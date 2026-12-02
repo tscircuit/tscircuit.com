@@ -1,4 +1,3 @@
-import type { ReactNode } from "react"
 import { findParameterVariant } from "@/lib/package-preview-parameters"
 import { PackagePreviewToolbar } from "@/components/PackagePreviewToolbar"
 import { PackageUsage } from "@/components/PackageUsage"
@@ -16,14 +15,14 @@ export function PackageConfigurationPreview({
   onSelectionChange,
   hidePackageLink = false,
   layout = "sidebar",
-  parameterFallback,
+  hasConfigurableParameters = false,
   views,
   showUsage = true,
 }: {
   configuration: ReturnType<typeof usePackageConfiguration>
   onSelectionChange: (selection: PackagePreviewSelection) => void
   layout?: "sidebar" | "inline"
-  parameterFallback?: ReactNode
+  hasConfigurableParameters?: boolean
   views?: { id: string; label: string }[]
   showUsage?: boolean
   hidePackageLink?: boolean
@@ -37,7 +36,7 @@ export function PackageConfigurationPreview({
     variant,
     circuitJson,
     metadataReady,
-    ready,
+    circuitReady,
     error,
   } = configuration
   const { controller, focusSchematicComponent } = useSchematicViewerController()
@@ -68,28 +67,28 @@ export function PackageConfigurationPreview({
       selectionKey={`${releaseId}:${variant?.circuitJsonPath}`}
     >
       <div>
-        {layout === "inline" && (
-          <div className="min-h-20">
-            {hasControls && manifest && variant ? (
-              <PackageParameterPanel
-                layout="inline"
-                manifest={manifest}
-                values={variant.values}
-                disabled={!ready || Boolean(error)}
-                onChange={(values) => {
-                  const next = findParameterVariant(manifest, values)
-                  if (next)
-                    onSelectionChange({
-                      ...resolvedSelection,
-                      file: next.circuitJsonPath,
-                    })
-                }}
-              />
-            ) : (
-              parameterFallback
-            )}
-          </div>
-        )}
+        {layout === "inline" &&
+          (hasControls || (!metadataReady && hasConfigurableParameters)) && (
+            <div className="min-h-20">
+              {hasControls && manifest && variant ? (
+                <PackageParameterPanel
+                  layout="inline"
+                  showReset={false}
+                  manifest={manifest}
+                  values={variant.values}
+                  disabled={!circuitReady || Boolean(error)}
+                  onChange={(values) => {
+                    const next = findParameterVariant(manifest, values)
+                    if (next)
+                      onSelectionChange({
+                        ...resolvedSelection,
+                        file: next.circuitJsonPath,
+                      })
+                  }}
+                />
+              ) : null}
+            </div>
+          )}
         <PackagePreviewToolbar
           className={
             layout === "inline"
@@ -118,7 +117,7 @@ export function PackageConfigurationPreview({
             <PackageParameterPanel
               manifest={manifest}
               values={variant.values}
-              disabled={!ready || Boolean(error)}
+              disabled={!circuitReady || Boolean(error)}
               onChange={(values) => {
                 const next = findParameterVariant(manifest, values)!
                 onSelectionChange({
@@ -133,7 +132,14 @@ export function PackageConfigurationPreview({
               aria-hidden="true"
             />
           ) : null}
-          <div className="min-w-0">
+          <div
+            data-preview-stage
+            className={
+              layout === "inline"
+                ? "h-[620px] min-w-0 overflow-hidden"
+                : "min-w-0"
+            }
+          >
             {error ? (
               <div
                 className="flex h-[620px] flex-col items-center justify-center gap-3"
@@ -144,7 +150,7 @@ export function PackageConfigurationPreview({
                   Retry
                 </Button>
               </div>
-            ) : !ready ? (
+            ) : !circuitReady ? (
               <div
                 className="flex h-[620px] items-center justify-center rounded-md bg-gray-50 text-sm text-slate-500"
                 aria-busy="true"
@@ -161,6 +167,7 @@ export function PackageConfigurationPreview({
                 view={view}
                 circuitJson={circuitJson}
                 packageFiles={configuration.files}
+                isLoading3d={Boolean(manifest && !configuration.scope.glb)}
                 schematicController={controller}
                 onViewSchematicComponent={
                   circuitJson?.some(

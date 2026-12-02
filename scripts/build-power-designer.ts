@@ -9,6 +9,7 @@ import { verifyPowerDesignConnections } from "./lib/verify-power-design-connecti
 import { verifyPowerDesignComponents } from "./lib/verify-power-design-components"
 import { verifyPowerDesignModels } from "./lib/verify-power-design-models"
 import { validatePowerDesignSimulation } from "./lib/power-design-simulation-artifact"
+import { getPowerReferenceConfigurations } from "./lib/power-reference-configurations"
 
 for (const design of powerDesigns) {
   const directory = resolve(`public/power-designer/${design.id}`)
@@ -58,6 +59,9 @@ for (const design of powerDesigns) {
         artifact: await simulationFile.json(),
         source,
         designId: design.id,
+        configurationValues: getPowerReferenceConfigurations(design).find(
+          (configuration) => configuration.outputVolts === design.outputVolts,
+        )!.values,
       })
     : undefined
   if (simulation) circuitJson.push(...simulation.records)

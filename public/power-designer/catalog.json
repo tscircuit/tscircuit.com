@@ -12,7 +12,7 @@
       "sourceUrl": "https://www.ti.com/lit/pdf/slvu483",
       "name": "power-reference/tps62160",
       "rootUrl": "/power-designer/packages/tps62160-3v3",
-      "releaseId": "16fdc0cfb5e91a5abc7c54048814323fabef14030d3db2c186ba5c5db9179e27",
+      "releaseId": "6b456c4e22548f62d99e120f1fd8c15a5026d345c8fed289f895d0b0cce3cf1e",
       "configurations": [
         {
           "inputMinVolts": 3.7,
@@ -140,7 +140,7 @@
       "sourceUrl": "https://www.ti.com/lit/ds/symlink/tps7a20.pdf",
       "name": "power-reference/tps7a20",
       "rootUrl": "/power-designer/packages/tps7a2028-2v8",
-      "releaseId": "c1ed7f82db46c18a18e9ffe63d53307075e750101e962aff28c5747e950c9ebe",
+      "releaseId": "5f0f159567db47cdf9085eefc1332a5708d7601cea4708eb66408af7324ec172",
       "configurations": [
         {
           "inputMinVolts": 3.1,

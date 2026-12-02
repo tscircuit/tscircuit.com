@@ -1,6 +1,6 @@
 {
   "name": "power-reference/tps7a20",
-  "releaseId": "c1ed7f82db46c18a18e9ffe63d53307075e750101e962aff28c5747e950c9ebe",
+  "releaseId": "5f0f159567db47cdf9085eefc1332a5708d7601cea4708eb66408af7324ec172",
   "manifest": {
     "version": 2,
     "parameters": [],
@@ -48,7 +48,7 @@
     "dist/default/index.tsx": "ea58c2b50d5818bd23f32bb1073d647c257623a052fce9c5eb730bc624462be9",
     "dist/default/circuit.json": "3c4a54afd80148d74ce80846885ab6ae50516ce2a2350571a9ec2045b568f143",
     "dist/default/3d.glb": "5828c0215c4efbe492cfad5891e7e6fcf466c9210a3667267ea0dfa52bfa341a",
-    "dist/default/build.json": "c6673e84a12167594f13783e46789b04d36954dcac4017e60a7c56ada259798c",
+    "dist/default/build.json": "f70271ef6d13edb60e4c1e3d9b9442e75c74e4670a4db03f6c601e8bcda0db85",
     "dist/preview-circuits.json.gz": "456247b5f84539129356ece7a68f523f1277313742e045418b0b8c9a609dfb38",
     "dist/preview.json": "2181da9d776f1c4e40cc97c284f09b97597b50b9a970c5aaac72175e631e9c94"
   }

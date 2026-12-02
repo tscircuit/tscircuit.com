@@ -8,13 +8,14 @@ import { gzipSync } from "node:zlib"
 import type { AnyCircuitElement } from "circuit-json"
 import {
   parsePreviewParameterManifest,
+  parameterStateKey,
   type PreviewParameterManifest,
 } from "../../src/lib/package-preview-parameters"
 import { getPowerReferenceConfigurations } from "./power-reference-configurations"
 import { verifyPowerDesignConnections } from "./verify-power-design-connections"
 import { verifyPowerDesignComponents } from "./verify-power-design-components"
 import { verifyPowerDesignModels } from "./verify-power-design-models"
-import { validatePowerDesignSimulation } from "./power-design-simulation-artifact"
+import { loadPowerReferenceSimulations } from "./load-power-reference-simulations"
 
 import type { PowerDesign } from "../../src/lib/power-designer/catalog"
 import {
@@ -29,6 +30,12 @@ export async function buildPowerReferencePackage(design: PowerDesign) {
   const source = await Bun.file(`${sourceRoot}/index.tsx`).text()
   const connections = await Bun.file(`${sourceRoot}/connections.json`).json()
   const configurations = getPowerReferenceConfigurations(design)
+  const simulations = await loadPowerReferenceSimulations({
+    sourceRoot,
+    source,
+    designId: design.id,
+    configurations,
+  })
   const files: { file_path: string; package_file_id: string }[] = []
   const sources: Record<string, string> = {}
   const bundle: Record<string, AnyCircuitElement[]> = {}
@@ -75,18 +82,8 @@ export async function buildPowerReferencePackage(design: PowerDesign) {
     if (drc.length)
       throw new Error(`${design.id}/${slug}: ${JSON.stringify(drc)}`)
     const modelsChecked = verifyPowerDesignModels(circuitJson)
-    const simulationFile = Bun.file(`${sourceRoot}/simulation.json`)
-    if (
-      configuration.outputVolts === design.outputVolts &&
-      (await simulationFile.exists())
-    ) {
-      const simulation = validatePowerDesignSimulation({
-        artifact: await simulationFile.json(),
-        source,
-        designId: design.id,
-      })
-      circuitJson.push(...simulation.records)
-    }
+    const simulation = simulations.get(parameterStateKey(configuration.values))
+    if (simulation) circuitJson.push(...simulation.artifact.records)
     await writePowerReferenceArtifact(
       { path: circuitJsonPath, contents: `${JSON.stringify(circuitJson)}\n` },
       artifacts,
@@ -112,6 +109,14 @@ export async function buildPowerReferencePackage(design: PowerDesign) {
           componentsChecked,
           modelsChecked,
           drcIssueCount: drc.length,
+          ...(simulation
+            ? {
+                simulation: {
+                  artifactSha256: simulation.artifactSha256,
+                  configurationValues: simulation.artifact.configurationValues,
+                },
+              }
+            : {}),
         }),
       },
       artifacts,

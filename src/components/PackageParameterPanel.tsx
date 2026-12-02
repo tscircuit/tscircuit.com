@@ -12,8 +12,10 @@ export function PackageParameterPanel({
   disabled = false,
   onChange,
   layout = "sidebar",
+  showReset = true,
 }: {
   layout?: "sidebar" | "inline"
+  showReset?: boolean
   manifest: PreviewParameterManifest
   values: PreviewParameterValues
   disabled?: boolean
@@ -30,33 +32,39 @@ export function PackageParameterPanel({
       aria-label="Circuit parameters"
       aria-busy={disabled}
     >
-      <div
-        className={
-          layout === "inline"
-            ? "order-last flex h-9 items-center"
-            : "mb-3 flex items-center justify-between gap-2"
-        }
-      >
-        {layout === "sidebar" && <h4 className="font-semibold">Parameters</h4>}
-        <Button
-          size="sm"
-          variant="ghost"
-          disabled={
-            disabled ||
-            (layout === "inline" &&
-              Object.entries(manifest.defaults).every(
-                ([key, setting]) => values[key] === setting,
-              ))
+      {(layout === "sidebar" || showReset) && (
+        <div
+          className={
+            layout === "inline"
+              ? "order-last flex h-9 items-center"
+              : "mb-3 flex items-center justify-between gap-2"
           }
-          onClick={() => onChange(manifest.defaults)}
         >
-          {layout === "inline" ? "Reset" : "Reset to defaults"}
-        </Button>
-      </div>
+          {layout === "sidebar" && (
+            <h4 className="font-semibold">Parameters</h4>
+          )}
+          {showReset && (
+            <Button
+              size="sm"
+              variant="ghost"
+              disabled={
+                disabled ||
+                (layout === "inline" &&
+                  Object.entries(manifest.defaults).every(
+                    ([key, setting]) => values[key] === setting,
+                  ))
+              }
+              onClick={() => onChange(manifest.defaults)}
+            >
+              {layout === "inline" ? "Reset" : "Reset to defaults"}
+            </Button>
+          )}
+        </div>
+      )}
       <div
         className={
           layout === "inline"
-            ? "flex flex-wrap gap-4"
+            ? "flex min-w-0 max-w-full flex-wrap gap-4"
             : !disabled
               ? "space-y-5"
               : "space-y-5 opacity-50"
@@ -68,7 +76,9 @@ export function PackageParameterPanel({
           return (
             <div
               key={parameter.id}
-              className={layout === "inline" ? "min-w-40" : "rounded-md p-2"}
+              className={
+                layout === "inline" ? "w-64 max-w-full" : "rounded-md p-2"
+              }
             >
               <div className="mb-1 flex items-center justify-between gap-3">
                 <label htmlFor={id} className="text-sm font-medium">
@@ -84,7 +94,7 @@ export function PackageParameterPanel({
                     }
                   />
                 )}
-                {parameter.type === "number" && layout === "sidebar" && (
+                {parameter.type === "number" && (
                   <output
                     htmlFor={id}
                     aria-label={`${parameter.label} value`}
@@ -95,32 +105,7 @@ export function PackageParameterPanel({
                   </output>
                 )}
               </div>
-              {parameter.type === "number" && layout === "inline" && (
-                <select
-                  id={id}
-                  aria-label={parameter.label}
-                  value={JSON.stringify(value)}
-                  disabled={disabled}
-                  className="h-9 w-full rounded-md border border-slate-200 bg-white px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
-                  onChange={(event) => {
-                    const option = parameter.options.find(
-                      (o) => JSON.stringify(o.value) === event.target.value,
-                    )
-                    if (option)
-                      onChange({ ...values, [parameter.id]: option.value })
-                  }}
-                >
-                  {parameter.options.map((option) => (
-                    <option
-                      key={String(option.value)}
-                      value={JSON.stringify(option.value)}
-                    >
-                      {option.number} {parameter.unit}
-                    </option>
-                  ))}
-                </select>
-              )}
-              {parameter.type === "number" && layout === "sidebar" && (
+              {parameter.type === "number" && (
                 <>
                   <input
                     id={id}

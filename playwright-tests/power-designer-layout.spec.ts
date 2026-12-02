@@ -168,3 +168,90 @@ test("preview width survives loading, failure and retry with visible scrollbars"
   ).toBeVisible()
   expect(await getPreviewGeometry(page)).toEqual(previewGeometry)
 })
+
+for (const viewport of [
+  { width: 1440, height: 900 },
+  { width: 390, height: 844 },
+]) {
+  test(`switching native views preserves the scrolled frame at ${viewport.width}px`, async ({
+    page,
+  }) => {
+    test.setTimeout(90000)
+    await page.setViewportSize(viewport)
+    let finishModels = () => {}
+    const models = new Promise<void>((resolve) => {
+      finishModels = resolve
+    })
+    await page.route("**/power-designer/packages/**/*.glb", async (route) => {
+      await models
+      await route.continue()
+    })
+    await page.goto(`${baseUrl}/power-designer?design=tps62160-3v3`)
+    await expect(
+      page.getByRole("button", { name: "Search schematic" }),
+    ).toBeVisible()
+    await page.evaluate(() => document.fonts.ready)
+    await page.locator("#design-preview").evaluate((section) => {
+      if (
+        section.parentElement!.scrollHeight >
+        section.parentElement!.clientHeight
+      ) {
+        section.parentElement!.scrollTop = 80
+      } else {
+        window.scrollTo(
+          0,
+          section.getBoundingClientRect().top + window.scrollY - 20,
+        )
+      }
+    })
+    const geometry = () =>
+      page.locator("#design-preview").evaluate((section) => ({
+        windowScroll: window.scrollY,
+        scrollTop: section.parentElement!.scrollTop,
+        scrollHeight: section.parentElement!.scrollHeight,
+        boxes: [
+          section.querySelector("h2")!,
+          section.querySelector('[aria-label="Circuit view"]')!,
+          section.querySelector("[data-preview-stage]")!,
+        ].map((element) => {
+          const { x, y, width, height } = element.getBoundingClientRect()
+          return { x, y, width, height }
+        }),
+      }))
+    const initial = await geometry()
+    for (const view of ["PCB", "BOM", "Simulation", "Schematic", "3D"]) {
+      await page.getByRole("button", { name: view, exact: true }).click()
+      if (view === "PCB")
+        await expect(page.locator("canvas").first()).toBeVisible()
+      if (view === "BOM")
+        await expect(
+          page.locator("#design-preview").getByRole("table"),
+        ).toBeVisible()
+      if (view === "Simulation")
+        await expect(
+          page.getByRole("img", { name: "Circuit Simulation", exact: true }),
+        ).toBeVisible()
+      if (view === "3D")
+        await expect(
+          page.getByText("Loading 3D preview…", { exact: true }),
+        ).toBeVisible()
+      expect(await geometry()).toEqual(initial)
+    }
+    finishModels()
+    await expect(
+      page.getByRole("button", { name: "Click to Interact", exact: true }),
+    ).toBeVisible({ timeout: 30000 })
+    expect(await geometry()).toEqual(initial)
+    for (const view of [
+      "Schematic",
+      "BOM",
+      "3D",
+      "PCB",
+      "Simulation",
+      "Schematic",
+    ]) {
+      await page.getByRole("button", { name: view, exact: true }).click()
+      expect(await geometry()).toEqual(initial)
+    }
+  })
+}

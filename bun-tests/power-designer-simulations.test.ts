@@ -128,3 +128,44 @@ test("does not accept resampled end times or aborted solver output as completion
     }),
   ).toBe(true)
 })
+
+test("the 1.8 V buck result is completed, source-bound and cannot be attached to the 3.3 V configuration", async () => {
+  const designId = "tps62160-3v3"
+  const source = await Bun.file(
+    `public/power-designer/${designId}/index.tsx`,
+  ).text()
+  const original = await Bun.file(
+    `public/power-designer/${designId}/simulations/tps62160-1v8.json`,
+  ).json()
+  const artifact = validatePowerDesignSimulation({
+    artifact: original,
+    source,
+    designId,
+    configurationValues: { outputVoltage: 1.8 },
+  })
+  expect(artifact.model.scope).toBe("exact-part")
+  expect(artifact.completion.rawSampleCount).toBeGreaterThan(100000)
+  expect(
+    Math.abs(
+      artifact.comparison.tailMeanVolts / artifact.comparison.expectedVolts - 1,
+    ),
+  ).toBeLessThan(0.01)
+  expect(artifact.comparison.tailMeanVolts).toBeGreaterThan(1.76)
+  expect(artifact.comparison.tailMeanVolts).toBeLessThan(1.84)
+  expect(() =>
+    validatePowerDesignSimulation({
+      artifact: original,
+      source,
+      designId,
+      configurationValues: { outputVoltage: 3.3 },
+    }),
+  ).toThrow("different configuration")
+  expect(() =>
+    validatePowerDesignSimulation({
+      artifact: original,
+      source: source + "\n",
+      designId,
+      configurationValues: { outputVoltage: 1.8 },
+    }),
+  ).toThrow("stale")
+})

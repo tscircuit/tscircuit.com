@@ -10,7 +10,10 @@ import { createSimulationArtifact } from "./create-artifact"
 const testCase = acceptedSimulationCases.find(
   (item) => item.id === process.argv[2],
 )
-if (!testCase) throw new Error("Choose tps62160-3v3 or tps7a2028-2v8")
+if (!testCase)
+  throw new Error(
+    `Choose ${acceptedSimulationCases.map((item) => item.id).join(", ")}`,
+  )
 const modelRoot = process.env.POWER_SPICE_MODEL_DIR
 if (!modelRoot)
   throw new Error(
@@ -61,13 +64,16 @@ const circuit = new Circuit({
   },
 })
 circuit.pcbDisabled = true
-const sourceDirectory = resolve("public/power-designer", testCase.id)
+const sourceDirectory = resolve(
+  "public/power-designer",
+  testCase.designId ?? testCase.id,
+)
 const { default: PowerSupply } = await import(
   pathToFileURL(`${sourceDirectory}/index.tsx`).href
 )
 circuit.add(
   createTestbench({
-    supply: PowerSupply(),
+    supply: PowerSupply(testCase.configurationValues),
     inputVolts: testCase.inputVolts,
     loadOhms: testCase.loadOhms,
     duration: `${testCase.durationMs}ms`,
@@ -93,7 +99,9 @@ const artifact = createSimulationArtifact({
   completion: await Bun.file(`${directory}/engine-audit.json`).json(),
 })
 const target = process.argv.includes("--write-artifact")
-  ? `${sourceDirectory}/simulation.json`
+  ? testCase.designId
+    ? `${sourceDirectory}/simulations/${testCase.id}.json`
+    : `${sourceDirectory}/simulation.json`
   : `${directory}/simulation.json`
 await Bun.write(target, `${JSON.stringify(artifact, null, 2)}\n`)
 console.log(

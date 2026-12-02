@@ -10,7 +10,7 @@
   "drcIssueCount": 0,
   "modelsChecked": 8,
   "simulation": {
-    "artifactSha256": "dbcb84ddb9a795b2733cc669afcb108028b17e8ebfd9621a6ca78582b5cbb79e",
+    "artifactSha256": "f366897287a6a5620377b30ef751bb5d6d5a1d147e4d05e71233fb7bbde2a715",
     "modelScope": "exact-part"
   }
 }

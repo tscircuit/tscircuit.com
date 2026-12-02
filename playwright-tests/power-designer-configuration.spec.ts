@@ -22,13 +22,13 @@ for (const [id, output, part] of [
     const parameters = page.getByRole("complementary", {
       name: "Circuit parameters",
     })
-    const voltage = parameters.getByRole("combobox", {
-      name: "Output voltage",
+    const voltage = parameters.getByRole("slider", {
+      name: "Output voltage slider",
       exact: true,
     })
     await expect(voltage).toBeEnabled()
-    await voltage.selectOption(output)
-    await expect(voltage).toHaveValue(output)
+    await voltage.fill("0")
+    await expect(voltage).toHaveValue("0")
     await expect(page).toHaveURL(
       new RegExp(
         `preview_file=dist%2Foutput-${output.replace(".", "-")}%2Fcircuit.json`,
@@ -45,11 +45,13 @@ for (const [id, output, part] of [
         .filter({ hasText: part }),
     ).toHaveCount(1)
     await page.getByRole("button", { name: "Copy TSX", exact: true }).click()
-    await expect(page.getByRole("status")).toHaveText("TSX copied")
+    await expect(
+      page.getByRole("status", { name: "Copy TSX status", exact: true }),
+    ).toHaveText("TSX copied")
     const source = await page.evaluate(() => navigator.clipboard.readText())
     expect(source).toContain(`return <PowerSupply outputVoltage={${output}} />`)
     await page.reload()
-    await expect(voltage).toHaveValue(output)
+    await expect(voltage).toHaveValue("0")
     await expect(
       page
         .locator("#design-preview")
@@ -59,46 +61,71 @@ for (const [id, output, part] of [
     await expect(
       page.getByLabel("Output voltage (V)", { exact: true }),
     ).toHaveValue(output)
-    await parameters.getByRole("button", { name: "Reset", exact: true }).click()
-    await expect(voltage).not.toHaveValue(output)
+    await expect(parameters.getByRole("button", { name: /Reset/ })).toHaveCount(
+      0,
+    )
+    await expect(parameters.getByRole("combobox")).toHaveCount(0)
+    await voltage.fill("1")
+    await expect(voltage).toHaveValue("1")
     await page.goBack()
-    await expect(voltage).toHaveValue(output)
+    await expect(voltage).toHaveValue("0")
     await expect(
       page.getByLabel("Output voltage (V)", { exact: true }),
     ).toHaveValue(output)
   })
 
-test("a changed configuration cannot retain the original simulation", async ({
+test("simulation follows both output configurations without leaving the simulation view", async ({
   page,
 }) => {
   await page.goto(`${baseUrl}/power-designer?design=tps62160-3v3`)
   await page.getByRole("button", { name: "Simulation", exact: true }).click()
-  await expect(
-    page.getByRole("img", { name: "Circuit Simulation", exact: true }),
-  ).toBeVisible()
-  const voltage = page
-    .getByRole("complementary", { name: "Circuit parameters" })
-    .getByRole("combobox", { name: "Output voltage", exact: true })
-  await voltage.selectOption("1.8")
-  await expect(
-    page.getByRole("button", { name: "Simulation", exact: true }),
-  ).toHaveCount(0)
-  await expect(
-    page.getByRole("img", { name: "Circuit Simulation", exact: true }),
-  ).toHaveCount(0)
-  await expect(
-    page.getByRole("button", { name: "Search schematic" }),
-  ).toBeVisible()
+  const graph = page.getByRole("img", {
+    name: "Circuit Simulation",
+    exact: true,
+  })
+  await expect(graph).toBeVisible()
+  const graphSvg = () =>
+    graph.evaluate(async (image) =>
+      (await fetch(image.getAttribute("src")!)).text(),
+    )
+  await expect
+    .poll(graphSvg)
+    .toContain(
+      'data-simulation-experiment-id="power-designer-tps62160-3v3-nominal"',
+    )
+  const nominalSvg = await graphSvg()
+  const voltage = page.getByRole("slider", {
+    name: "Output voltage slider",
+    exact: true,
+  })
+  await voltage.focus()
+  await page.keyboard.press("Home")
+  await expect(voltage).toHaveAttribute("aria-valuetext", "1.8 V")
+  await expect(page).toHaveURL(/#simulation$/)
+  await expect(graph).toBeVisible()
+  await expect
+    .poll(graphSvg)
+    .toContain(
+      'data-simulation-experiment-id="power-designer-tps62160-1v8-nominal"',
+    )
+  expect(await graphSvg()).not.toBe(nominalSvg)
   await page.reload()
-  await expect(voltage).toHaveValue("1.8")
-  await expect(
-    page.getByRole("button", { name: "Simulation", exact: true }),
-  ).toHaveCount(0)
-  await voltage.selectOption("3.3")
-  await page.getByRole("button", { name: "Simulation", exact: true }).click()
-  await expect(
-    page.getByRole("img", { name: "Circuit Simulation", exact: true }),
-  ).toBeVisible()
+  await expect(voltage).toHaveValue("0")
+  await expect(graph).toBeVisible()
+  await expect
+    .poll(graphSvg)
+    .toContain(
+      'data-simulation-experiment-id="power-designer-tps62160-1v8-nominal"',
+    )
+  await voltage.focus()
+  await page.keyboard.press("End")
+  await expect(page).toHaveURL(/#simulation$/)
+  await expect(graph).toBeVisible()
+  await expect
+    .poll(graphSvg)
+    .toContain(
+      'data-simulation-experiment-id="power-designer-tps62160-3v3-nominal"',
+    )
 })
 
 test("requirements select an actual non-default configuration and survive reload", async ({
@@ -112,13 +139,13 @@ test("requirements select an actual non-default configuration and survive reload
   ).toBeVisible()
   const voltage = page
     .getByRole("complementary", { name: "Circuit parameters" })
-    .getByRole("combobox", { name: "Output voltage", exact: true })
-  await expect(voltage).toHaveValue("1.8")
+    .getByRole("slider", { name: "Output voltage slider", exact: true })
+  await expect(voltage).toHaveValue("0")
   await page.reload()
   await expect(
     page.getByRole("heading", { name: "1 matching design", exact: true }),
   ).toBeVisible()
-  await expect(voltage).toHaveValue("1.8")
+  await expect(voltage).toHaveValue("0")
 })
 
 test("catalog failure and unavailable configuration offer useful recovery", async ({
@@ -154,8 +181,8 @@ test("catalog failure and unavailable configuration offer useful recovery", asyn
   await expect(
     page
       .getByRole("complementary", { name: "Circuit parameters" })
-      .getByRole("combobox", { name: "Output voltage", exact: true }),
-  ).toHaveValue("3.3")
+      .getByRole("slider", { name: "Output voltage slider", exact: true }),
+  ).toHaveValue("1")
   await expect(
     page.getByRole("button", { name: "Copy TSX", exact: true }),
   ).toBeEnabled()
@@ -260,17 +287,19 @@ test("mobile selection reveals the selected circuit and keeps configuration cont
   const parameters = page.getByRole("complementary", {
     name: "Circuit parameters",
   })
-  const voltage = parameters.getByRole("combobox", {
-    name: "Output voltage",
+  const voltage = parameters.getByRole("slider", {
+    name: "Output voltage slider",
     exact: true,
   })
-  await voltage.selectOption("3.3")
-  await expect(voltage).toHaveValue("3.3")
+  await voltage.fill("0")
+  await expect(voltage).toHaveValue("0")
   const controls = await parameters.evaluate((section) =>
-    Array.from(section.querySelectorAll("select,button")).map((element) => {
-      const box = element.getBoundingClientRect()
-      return { left: box.left, right: box.right }
-    }),
+    Array.from(section.querySelectorAll("input,select,button")).map(
+      (element) => {
+        const box = element.getBoundingClientRect()
+        return { left: box.left, right: box.right }
+      },
+    ),
   )
   expect(
     controls.every((control) => control.left >= 0 && control.right <= 390),
@@ -307,10 +336,23 @@ test("changing views preserves unapplied requirements and fixed parts do not exp
     await expect(
       page.locator("#design-preview").getByRole("combobox"),
     ).toHaveCount(0)
+    await expect(
+      page
+        .locator("#design-preview")
+        .getByText("Output voltage", { exact: true }),
+    ).toHaveCount(0)
+    const rowGap = await page.locator("#design-preview").evaluate((section) => {
+      const header = section.firstElementChild!.getBoundingClientRect()
+      const toolbar = section
+        .querySelector('[aria-label="Circuit view"]')!
+        .getBoundingClientRect()
+      return toolbar.y - header.bottom
+    })
+    expect(rowGap).toBeLessThan(20)
   }
 })
 
-test("mobile view controls reserve their height when simulation availability changes", async ({
+test("mobile view controls keep their height across simulated configurations", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 })
@@ -329,15 +371,49 @@ test("mobile view controls reserve their height when simulation availability cha
   const initial = await viewerOffset()
   const voltage = page
     .getByRole("complementary", { name: "Circuit parameters" })
-    .getByRole("combobox", { name: "Output voltage", exact: true })
-  await voltage.selectOption("1.8")
+    .getByRole("slider", { name: "Output voltage slider", exact: true })
+  await voltage.fill("0")
   await expect(
     page.getByRole("button", { name: "Simulation", exact: true }),
-  ).toHaveCount(0)
+  ).toBeVisible()
   expect(await viewerOffset()).toBe(initial)
-  await voltage.selectOption("3.3")
+  await voltage.fill("1")
   await expect(
     page.getByRole("button", { name: "Simulation", exact: true }),
   ).toBeVisible()
   expect(await viewerOffset()).toBe(initial)
 })
+
+for (const width of [1440, 390]) {
+  test(`Solutions navigation opens Power Designer at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto(`${baseUrl}/professional-support`)
+    if (width < 768)
+      await page.getByRole("button", { name: "Open menu", exact: true }).click()
+    const nav = page.getByRole("navigation", { name: "Primary navigation" })
+    const solutions = nav
+      .locator("details")
+      .filter({ hasText: "Professional Support" })
+    if (width < 768) await solutions.locator("summary").click()
+    else await solutions.locator("summary").hover()
+    const link = solutions.getByRole("link", {
+      name: "Power Designer",
+      exact: true,
+    })
+    await expect(link).toHaveAttribute("href", "/power-designer")
+    await link.click()
+    await expect(page).toHaveURL(`${baseUrl}/power-designer`)
+    await expect(
+      page.getByRole("heading", { name: "Power Designer", exact: true }),
+    ).toBeVisible()
+    await expect(
+      page.getByRole("button", { name: "Copy TSX", exact: true }),
+    ).toBeEnabled()
+    if (width < 768)
+      await expect(
+        page.getByRole("button", { name: "Open menu", exact: true }),
+      ).toBeVisible()
+  })
+}

@@ -3,6 +3,7 @@ import {
   simulation_transient_voltage_graph,
 } from "circuit-json"
 import { z } from "zod"
+import { parameterStateKey } from "../../src/lib/package-preview-parameters"
 import { transientCompleted } from "../power-designer-simulations/transient-completion"
 
 const finite = z.number().finite()
@@ -10,6 +11,7 @@ const sha256 = z.string().regex(/^[a-f0-9]{64}$/)
 export const powerDesignSimulationSchema = z
   .object({
     designId: z.string(),
+    configurationValues: z.record(finite),
     sourceSha256: sha256,
     model: z
       .object({
@@ -74,10 +76,12 @@ export function validatePowerDesignSimulation({
   artifact,
   source,
   designId,
+  configurationValues,
 }: {
   artifact: unknown
   source: string
   designId: string
+  configurationValues?: Record<string, number>
 }) {
   const parsed = powerDesignSimulationSchema.parse(artifact)
   const sourceSha256 = new Bun.CryptoHasher("sha256")
@@ -93,6 +97,14 @@ export function validatePowerDesignSimulation({
   )
     throw new Error(
       `${designId}: simulation did not complete the declared duration`,
+    )
+  if (
+    configurationValues &&
+    parameterStateKey(parsed.configurationValues) !==
+      parameterStateKey(configurationValues)
+  )
+    throw new Error(
+      `${designId}: simulation belongs to a different configuration`,
     )
   const experiments = parsed.records.filter(
     (record) => record.type === "simulation_experiment",

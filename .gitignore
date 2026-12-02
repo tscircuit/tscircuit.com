@@ -42,6 +42,6 @@ public/sitemap.xml
 .agents
 .trae
 
-# Reviewed reference-package artifacts are part of the unlisted demo.
+# Reviewed reference-package artifacts are part of the Power Designer demo.
 !public/power-designer/packages/**/dist/
 !public/power-designer/packages/**/dist/**

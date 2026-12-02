@@ -13,6 +13,7 @@ import { cn } from "@/lib/utils"
 import { type ComponentType, useEffect, useRef } from "react"
 
 const solutionLinks = [
+  { label: "Power Designer", href: "/power-designer" },
   { label: "Professional Support", href: "/professional-support" },
   { label: "Verified Chips Program", href: "/verified-chips" },
 ]

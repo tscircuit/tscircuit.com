@@ -118,9 +118,27 @@ for (const pkg of packages)
           (element) => element.type === "simulation_transient_voltage_graph",
         )
         expect(hasSimulation).toBe(
-          (pkg.chip === "TPS62160" && configuration.outputVolts === 3.3) ||
-            pkg.chip === "TPS7A20",
+          pkg.chip === "TPS62160" || pkg.chip === "TPS7A20",
         )
+        if (hasSimulation) {
+          expect(build.simulation.configurationValues).toEqual(
+            configuration.values,
+          )
+          const output = circuit.find(
+            (element) =>
+              element.type === "simulation_transient_voltage_graph" &&
+              element.name === "VOUT",
+          )!
+          if (output.type !== "simulation_transient_voltage_graph")
+            throw new Error("Missing output graph")
+          const tail = output.voltage_levels.slice(-100)
+          const mean = tail.reduce((sum, value) => sum + value, 0) / tail.length
+          expect(Math.abs(mean / configuration.outputVolts - 1)).toBeLessThan(
+            0.03,
+          )
+        } else {
+          expect(build.simulation).toBeUndefined()
+        }
         const glb = new DataView(
           await Bun.file(`${root}/${variant.glbPath}`).arrayBuffer(),
         )

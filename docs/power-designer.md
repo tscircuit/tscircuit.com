@@ -1,6 +1,6 @@
 # Power Designer demo
 
-`/power-designer` is an unlisted route in the existing website. It is absent from navigation and the sitemap; its HTML response sends `X-Robots-Tag: noindex, nofollow`. It is not an access-controlled/private route. Detail links use `?design=<catalog-id>` on the same route.
+`/power-designer` is a route in the existing website, linked under Solutions in app navigation (and in [the companion landing-page PR](https://github.com/tscircuit/tscircuit.com-landing/pull/82) for the separately hosted homepage). It remains absent from the sitemap; its HTML response sends `X-Robots-Tag: noindex, nofollow`. It is not an access-controlled/private route. Detail links use `?design=<catalog-id>` on the same route.
 
 The form checks the entire requested input window, nominal output, and maximum load against the eight built configurations of five reference circuits. It reads generated package metadata rather than a frontend catalog. Each configuration carries its own electrical limits. Bounds are inclusive. It returns every match in catalog order, without performance ranking. An unsupported output or input/load outside an example's envelope produces an honest no-match. The four fields describe nominal DC requirements, not output tolerance, transients, ambient temperature, efficiency or ripple guarantees.
 
@@ -85,7 +85,7 @@ POWER_DESIGNER_BASE_URL=https://YOUR-PR-PREVIEW.vercel.app \
 bunx playwright test playwright-tests/power-designer.spec.ts playwright-tests/power-designer-layout.spec.ts
 ```
 
-The schematic/BOM, pin mapping, nominal component ratings and released DRC have been checked. No hardware, fabrication, efficiency, cost, availability or EMC/thermal validation is claimed. Only the two recorded nominal simulation cases are accepted, with their documented model limitations. An engineer must review real component ratings/derating, land patterns, layout, startup, compensation and thermal behavior before building hardware.
+The schematic/BOM, pin mapping, nominal component ratings and released DRC have been checked. No hardware, fabrication, efficiency, cost, availability or EMC/thermal validation is claimed. Only the three recorded simulation cases for two circuits are accepted, with their documented model limitations. An engineer must review real component ratings/derating, land patterns, layout, startup, compensation and thermal behavior before building hardware.
 
 ## Verification
 
@@ -95,7 +95,7 @@ The previous preview was verified anonymously on 2026-12-02. The workspace redes
 
 ## Deployed verification
 
-The current immutable preview URL, application commit and deployed verification are recorded in [PR #6171](https://github.com/tscircuit/tscircuit.com/pull/6171). The eighteen browser checks cover stable control geometry with visible native scrollbars across seven viewport sizes, loading/failure/retry widths, matching, no-match, invalid input, inclusive boundaries, all five previews, exact TSX clipboard contents and datasheet links, PCB/3D views and conditional simulation, failed artifact recovery, mobile overflow, direct-link reloads and standard viewer rendering.
+The current immutable preview URL, application commit and deployed verification are recorded in [PR #6171](https://github.com/tscircuit/tscircuit.com/pull/6171). The 41 browser checks cover stable control geometry with visible native scrollbars across seven viewport sizes, loading/failure/retry widths, scrolled native-view geometry including first-time 3D loading, keyboard configuration changes with exact simulation SVG identity, Solutions navigation, matching, no-match, invalid input, inclusive boundaries, all five previews, exact TSX clipboard contents and datasheet links, PCB/3D views and conditional simulation, failed artifact recovery, mobile overflow, direct-link reloads and standard viewer rendering.
 
 The Cloud environment's fresh headless browser cannot directly trust its HTTPS proxy certificate. The deployed replay therefore uses a loopback-only test forwarder that validates upstream TLS with the environment's provided CA. The actual shared preview remains the Vercel HTTPS URL. No production packages or datasheets are changed.
 

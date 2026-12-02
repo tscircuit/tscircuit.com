@@ -96,7 +96,9 @@ for (const design of powerDesigns) {
     ).toHaveCount(0)
     await context.grantPermissions(["clipboard-read", "clipboard-write"])
     await preview.getByRole("button", { name: "Copy TSX" }).click()
-    await expect(preview.getByRole("status")).toHaveText("TSX copied")
+    await expect(
+      preview.getByRole("status", { name: "Copy TSX status", exact: true }),
+    ).toHaveText("TSX copied")
     const copied = await page.evaluate(() => navigator.clipboard.readText())
     const reference = (
       await (await request.get(`${baseUrl}/power-designer/catalog.json`)).json()
