@@ -62,7 +62,7 @@ PCB sources now specify component positions, power-net nominal widths, top/botto
 
 `public/power-designer/<id>/index.tsx` is the editable source served by Copy TSX. `circuit.json`, `schematic.svg` and `build.json` are checked-in build artifacts. `build.json` records the source SHA-256 and released renderer version. The unit test rejects stale artifacts. The build records component-audit, executed body-model and DRC issue counts and uses the repository's installed released `@tscircuit/core`, `@tscircuit/checks` and `circuit-to-svg`; the detail view supplies Circuit JSON through the existing `PackagePreviewProvider` to the existing package circuit viewers.
 
-No new registry API, package publication or production datasheet mutation is involved. Existing public datasheet/reference-package lookup pages remain untouched. These demo sources are not claimed to be published registry releases. Existing datasheet and CC2340 code is unchanged. Configuration controls are intentionally absent because each catalog entry is a fixed, source-reviewed circuit; electrical matching limits cannot safely follow arbitrary source edits.
+No new registry API, package publication or production datasheet mutation is involved. Existing public datasheet/reference-package lookup pages remain untouched. These demo sources are not claimed to be published registry releases. Existing datasheet and CC2340 code is unchanged. Configuration controls come from each release’s preview manifest; fixed-output designs have no parameter panel.
 
 Rebuild after editing a circuit:
 
@@ -95,7 +95,7 @@ The previous preview was verified anonymously on 2026-12-02. The workspace redes
 
 ## Deployed verification
 
-The current immutable preview URL, application commit and deployed verification are recorded in [PR #6171](https://github.com/tscircuit/tscircuit.com/pull/6171). The 41 browser checks cover stable control geometry with visible native scrollbars across seven viewport sizes, loading/failure/retry widths, scrolled native-view geometry including first-time 3D loading, keyboard configuration changes with exact simulation SVG identity, Solutions navigation, matching, no-match, invalid input, inclusive boundaries, all five previews, exact TSX clipboard contents and datasheet links, PCB/3D views and conditional simulation, failed artifact recovery, mobile overflow, direct-link reloads and standard viewer rendering.
+The current immutable preview URL, application commit and deployed verification are recorded in [PR #6171](https://github.com/tscircuit/tscircuit.com/pull/6171). The browser checks cover stable control geometry with visible native scrollbars across seven viewport sizes, loading/failure/retry widths, scrolled native-view geometry including first-time 3D loading, keyboard configuration changes with exact simulation SVG identity, Solutions navigation, matching, no-match, invalid input, inclusive boundaries, all five previews, exact TSX clipboard contents and datasheet links, PCB/3D views and conditional simulation, failed artifact recovery, mobile overflow, direct-link reloads and standard viewer rendering.
 
 The Cloud environment's fresh headless browser cannot directly trust its HTTPS proxy certificate. The deployed replay therefore uses a loopback-only test forwarder that validates upstream TLS with the environment's provided CA. The actual shared preview remains the Vercel HTTPS URL. No production packages or datasheets are changed.
 

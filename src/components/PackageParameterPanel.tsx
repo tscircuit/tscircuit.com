@@ -3,6 +3,7 @@ import type {
   PreviewParameterValues,
 } from "@/lib/package-preview-parameters"
 import { useId } from "react"
+import { cn } from "@/lib/utils"
 import { Button } from "./ui/button"
 import { Switch } from "./ui/switch"
 
@@ -11,10 +12,10 @@ export function PackageParameterPanel({
   values,
   disabled = false,
   onChange,
-  layout = "sidebar",
+  className,
   showReset = true,
 }: {
-  layout?: "sidebar" | "inline"
+  className?: string
   showReset?: boolean
   manifest: PreviewParameterManifest
   values: PreviewParameterValues
@@ -24,62 +25,32 @@ export function PackageParameterPanel({
   const panelId = useId()
   return (
     <aside
-      className={
-        layout === "inline"
-          ? "flex min-h-20 flex-wrap items-end gap-3 bg-white pb-4"
-          : "h-[620px] min-w-0 overflow-y-auto rounded-lg border bg-white p-4"
-      }
+      className={cn(
+        "h-[620px] min-w-0 overflow-y-auto rounded-lg border bg-white p-4",
+        className,
+      )}
       aria-label="Circuit parameters"
       aria-busy={disabled}
     >
-      {(layout === "sidebar" || showReset) && (
-        <div
-          className={
-            layout === "inline"
-              ? "order-last flex h-9 items-center"
-              : "mb-3 flex items-center justify-between gap-2"
-          }
-        >
-          {layout === "sidebar" && (
-            <h4 className="font-semibold">Parameters</h4>
-          )}
-          {showReset && (
-            <Button
-              size="sm"
-              variant="ghost"
-              disabled={
-                disabled ||
-                (layout === "inline" &&
-                  Object.entries(manifest.defaults).every(
-                    ([key, setting]) => values[key] === setting,
-                  ))
-              }
-              onClick={() => onChange(manifest.defaults)}
-            >
-              {layout === "inline" ? "Reset" : "Reset to defaults"}
-            </Button>
-          )}
-        </div>
-      )}
-      <div
-        className={
-          layout === "inline"
-            ? "flex min-w-0 max-w-full flex-wrap gap-4"
-            : !disabled
-              ? "space-y-5"
-              : "space-y-5 opacity-50"
-        }
-      >
+      <div className="mb-3 flex items-center justify-between gap-2">
+        <h4 className="font-semibold">Parameters</h4>
+        {showReset && (
+          <Button
+            size="sm"
+            variant="ghost"
+            disabled={disabled}
+            onClick={() => onChange(manifest.defaults)}
+          >
+            Reset to defaults
+          </Button>
+        )}
+      </div>
+      <div className={disabled ? "space-y-5 opacity-50" : "space-y-5"}>
         {manifest.parameters.map((parameter) => {
           const id = `${panelId}-${parameter.id}`
           const value = values[parameter.id]
           return (
-            <div
-              key={parameter.id}
-              className={
-                layout === "inline" ? "w-64 max-w-full" : "rounded-md p-2"
-              }
-            >
+            <div key={parameter.id} className="rounded-md p-2">
               <div className="mb-1 flex items-center justify-between gap-3">
                 <label htmlFor={id} className="text-sm font-medium">
                   {parameter.label}

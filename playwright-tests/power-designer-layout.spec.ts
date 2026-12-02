@@ -60,6 +60,28 @@ for (const viewport of [
     await page.evaluate(() => document.fonts.ready)
     const formGeometry = await getFormGeometry(page)
     const previewGeometry = await getPreviewGeometry(page)
+    const panel = page.getByRole("complementary", {
+      name: "Circuit parameters",
+    })
+    await expect(
+      panel.getByRole("heading", { name: "Parameters", exact: true }),
+    ).toBeVisible()
+    await expect(panel.getByRole("button", { name: /Reset/ })).toHaveCount(0)
+    const panelBox = (await panel.boundingBox())!
+    const stageBox = (await page.locator("[data-preview-stage]").boundingBox())!
+    const toolbarBox = (await page
+      .getByRole("group", { name: "Circuit view" })
+      .boundingBox())!
+    expect(toolbarBox.y + toolbarBox.height).toBeLessThanOrEqual(panelBox.y)
+    if ([1280, 1440, 1023].includes(viewport.width)) {
+      expect(panelBox.x + panelBox.width).toBeLessThan(stageBox.x)
+      expect(panelBox.y).toBe(stageBox.y)
+      expect(panelBox.height).toBe(stageBox.height)
+    } else {
+      expect(panelBox.x).toBe(stageBox.x)
+      expect(panelBox.y + panelBox.height).toBeLessThan(stageBox.y)
+      expect(panelBox.height).toBeLessThan(200)
+    }
 
     for (const design of powerDesigns) {
       await page.locator(`a[data-reference-id="${design.id}"]`).click()
@@ -168,6 +190,40 @@ test("preview width survives loading, failure and retry with visible scrollbars"
   ).toBeVisible()
   expect(await getPreviewGeometry(page)).toEqual(previewGeometry)
 })
+
+for (const width of [1440, 390]) {
+  test(`parameter panel keeps the viewer in place while metadata loads at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 1000 })
+    let finishMetadata = () => {}
+    const pending = new Promise<void>((resolve) => {
+      finishMetadata = resolve
+    })
+    await page.route(
+      "**/power-designer/packages/tps62160-3v3/release.json",
+      async (route) => {
+        await pending
+        await route.continue()
+      },
+    )
+    await page.goto(`${baseUrl}/power-designer?design=tps62160-3v3`)
+    await expect(
+      page.getByText("Loading circuit preview…", { exact: true }),
+    ).toBeVisible()
+    await page.evaluate(() => document.fonts.ready)
+    const stage = page.locator("[data-preview-stage]")
+    const before = await stage.boundingBox()
+    finishMetadata()
+    await expect(
+      page.getByRole("slider", { name: "Output voltage slider", exact: true }),
+    ).toBeEnabled()
+    await expect(
+      page.getByRole("button", { name: "Search schematic" }),
+    ).toBeVisible()
+    expect(await stage.boundingBox()).toEqual(before)
+  })
+}
 
 for (const viewport of [
   { width: 1440, height: 900 },

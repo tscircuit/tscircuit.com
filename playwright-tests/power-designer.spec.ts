@@ -136,9 +136,9 @@ for (const design of powerDesigns) {
     const tableWidth = await bom.evaluate(
       (element) => element.getBoundingClientRect().width,
     )
-    const previewWidth = await preview.evaluate(
-      (element) => element.getBoundingClientRect().width,
-    )
+    const previewWidth = await preview
+      .locator("[data-preview-stage]")
+      .evaluate((element) => element.getBoundingClientRect().width)
     // Embedded BOMs must retain the native table layout without an editor mounting its styles first.
     expect(tableWidth).toBeGreaterThan(previewWidth * 0.8)
     for (const component of components) {

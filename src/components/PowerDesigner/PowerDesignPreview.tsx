@@ -131,7 +131,7 @@ export default function PowerDesignPreview({
                 error,
                 ready: configuration.ready && !error,
               }}
-              layout="inline"
+              layout="workspace"
               showUsage={false}
               hasConfigurableParameters={design.configurations.length > 1}
               hidePackageLink

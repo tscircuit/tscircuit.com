@@ -21,7 +21,7 @@ export function PackageConfigurationPreview({
 }: {
   configuration: ReturnType<typeof usePackageConfiguration>
   onSelectionChange: (selection: PackagePreviewSelection) => void
-  layout?: "sidebar" | "inline"
+  layout?: "sidebar" | "workspace"
   hasConfigurableParameters?: boolean
   views?: { id: string; label: string }[]
   showUsage?: boolean
@@ -61,37 +61,23 @@ export function PackageConfigurationPreview({
     changeView("schematic")
   }
   const hasControls = Boolean(manifest?.parameters.length)
+  const showParameters =
+    hasControls ||
+    (!metadataReady &&
+      (layout === "workspace" ? hasConfigurableParameters : !error))
   return (
     <PackagePreviewChangesProvider
       circuitJson={circuitJson ?? null}
       selectionKey={`${releaseId}:${variant?.circuitJsonPath}`}
     >
-      <div>
-        {layout === "inline" &&
-          (hasControls || (!metadataReady && hasConfigurableParameters)) && (
-            <div className="min-h-20">
-              {hasControls && manifest && variant ? (
-                <PackageParameterPanel
-                  layout="inline"
-                  showReset={false}
-                  manifest={manifest}
-                  values={variant.values}
-                  disabled={!circuitReady || Boolean(error)}
-                  onChange={(values) => {
-                    const next = findParameterVariant(manifest, values)
-                    if (next)
-                      onSelectionChange({
-                        ...resolvedSelection,
-                        file: next.circuitJsonPath,
-                      })
-                  }}
-                />
-              ) : null}
-            </div>
-          )}
+      <div
+        className={
+          layout === "workspace" ? "[container-type:inline-size]" : undefined
+        }
+      >
         <PackagePreviewToolbar
           className={
-            layout === "inline"
+            layout === "workspace"
               ? "min-h-20 items-start min-[420px]:min-h-10"
               : undefined
           }
@@ -108,34 +94,47 @@ export function PackageConfigurationPreview({
         />
         <div
           className={
-            layout === "sidebar" && (hasControls || (!metadataReady && !error))
-              ? "grid min-h-[620px] items-start gap-4 lg:grid-cols-[260px_minmax(0,1fr)]"
+            showParameters
+              ? layout === "workspace"
+                ? "grid min-h-[620px] items-start gap-4 [@container(min-width:760px)]:grid-cols-[220px_minmax(0,1fr)]"
+                : "grid min-h-[620px] items-start gap-4 lg:grid-cols-[260px_minmax(0,1fr)]"
               : "min-h-[620px]"
           }
         >
-          {layout === "sidebar" && hasControls && manifest && variant ? (
+          {hasControls && manifest && variant ? (
             <PackageParameterPanel
+              className={
+                layout === "workspace"
+                  ? "h-auto min-h-40 [@container(min-width:760px)]:h-[620px]"
+                  : undefined
+              }
+              showReset={layout !== "workspace"}
               manifest={manifest}
               values={variant.values}
               disabled={!circuitReady || Boolean(error)}
               onChange={(values) => {
-                const next = findParameterVariant(manifest, values)!
-                onSelectionChange({
-                  ...resolvedSelection,
-                  file: next.circuitJsonPath,
-                })
+                const next = findParameterVariant(manifest, values)
+                if (next)
+                  onSelectionChange({
+                    ...resolvedSelection,
+                    file: next.circuitJsonPath,
+                  })
               }}
             />
-          ) : layout === "sidebar" && !metadataReady && !error ? (
+          ) : showParameters ? (
             <div
-              className="h-[620px] rounded-lg bg-gray-50"
+              className={
+                layout === "workspace"
+                  ? "h-40 rounded-lg bg-gray-50 [@container(min-width:760px)]:h-[620px]"
+                  : "h-[620px] rounded-lg bg-gray-50"
+              }
               aria-hidden="true"
             />
           ) : null}
           <div
             data-preview-stage
             className={
-              layout === "inline"
+              layout === "workspace"
                 ? "h-[620px] min-w-0 overflow-hidden"
                 : "min-w-0"
             }
@@ -155,7 +154,7 @@ export function PackageConfigurationPreview({
                 className="flex h-[620px] items-center justify-center rounded-md bg-gray-50 text-sm text-slate-500"
                 aria-busy="true"
               >
-                {layout === "inline" && "Loading circuit preview…"}
+                {layout === "workspace" && "Loading circuit preview…"}
               </div>
             ) : layout === "sidebar" && hidePackageLink && !hasControls ? (
               <p className="py-8 text-sm text-gray-500">
