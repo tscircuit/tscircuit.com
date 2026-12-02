@@ -3,20 +3,13 @@ import {
   SchematicViewer,
   type SchematicViewerController,
 } from "@tscircuit/schematic-viewer"
-import type { ColorOverrides } from "circuit-to-svg"
 import { useMemo, useRef } from "react"
 import { useCurrentPackageCircuitJson } from "../../hooks/use-current-package-circuit-json"
 
 export default function SchematicView({
   controller,
-  height = 620,
-  clickToInteractEnabled = true,
-  colorOverrides,
 }: {
   controller?: SchematicViewerController
-  height?: number | string
-  clickToInteractEnabled?: boolean
-  colorOverrides?: ColorOverrides
 }) {
   const { circuitJson, isLoading, error } = useCurrentPackageCircuitJson()
   const changes = usePackagePreviewChanges()
@@ -50,17 +43,16 @@ export default function SchematicView({
   }
 
   return (
-    <div style={{ height }}>
+    <div className="h-[620px]">
       <SchematicViewer
         controller={controller}
-        colorOverrides={colorOverrides}
         disableGroups
-        clickToInteractEnabled={clickToInteractEnabled}
+        clickToInteractEnabled
         circuitJson={viewerCircuit}
         highlightedSchematicComponentIds={changes?.schematicComponentIds}
         highlightedSchematicTextIds={changes?.schematicTextIds}
         containerStyle={{
-          height,
+          height: 620,
         }}
       />
     </div>

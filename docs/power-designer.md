@@ -8,9 +8,9 @@ The form checks the entire requested input window, a fixed nominal output, and m
 
 The workbench uses the site's Geist typography and blue accent. Requirements and an aligned circuit comparison table share a left rail; the selected schematic occupies the main white canvas. Desktop rails scroll independently within the viewport. Mobile stacks the same controls and preview. A single preset selector and four numeric fields drive matching; no decorative page icons or instructional subtitles are used.
 
-Copy TSX and Download TSX stay beside the selected part number. Schematic, Source and Details use plain tabs. Details includes requested/reference limits, operating conditions, implementation, citations and validation scope. Excluded examples show their specific mismatches. Fit resets the existing viewer's framing, and Expand opens the same viewer in a keyboard-accessible dialog.
+Copy TSX and Download TSX stay beside the selected part number. Schematic, Source and Details use plain tabs. Details includes requested/reference limits, operating conditions, implementation, citations and validation scope. Excluded examples show their specific mismatches.
 
-The demo supplies an optional color palette to the shared SchematicView: white paper, slate component outlines and blue nets. Electrical data and renderer warnings are preserved. Other pages keep the shared viewer's original palette and defaults.
+The demo uses the existing SchematicView unchanged, including its default colors, controls, size and click-to-interact behavior. The workbench styles only the surrounding requirements, catalog and source/detail panes.
 
 The five schematic sources use tighter horizontal spacing and larger chip symbols. Only schematic geometry changed; component values, numeric pin maps, footprints, matching limits and all 94 connectivity contracts are preserved.
 
@@ -19,7 +19,7 @@ The five schematic sources use tighter horizontal spacing and larger chip symbol
 Design decisions draw from these primary references:
 
 - [Linear's interface refresh](https://linear.app/now/behind-the-latest-design-refresh): reduce competing chrome, keep action placement predictable, and use subtle structure around the primary workspace.
-- [Vercel's Geist typography](https://vercel.com/geist/typography) and [materials](https://vercel.com/geist/materials): deliberate heading/label/data roles, tabular numeric alignment, low-elevation resting surfaces and distinct modal treatment.
+- [Vercel's Geist typography](https://vercel.com/geist/typography) and [materials](https://vercel.com/geist/materials): deliberate heading/label/data roles, tabular numeric alignment, low-elevation resting surfaces.
 - [TI's WEBENCH flow](https://webench.ti.com/help/PowerDesigner/Overview.htm): requirements → selection → inspection → export. This demo only selects existing examples and hands off source; it does not reproduce synthesis, analysis or guessed performance metrics.
 
 These principles inform the blue/slate workbench within tscircuit's existing site and component conventions.
@@ -85,12 +85,12 @@ No hardware, fabrication, simulation, efficiency, cost, availability or EMC/ther
 
 ## Verification
 
-The browser suite starts at `/power-designer` and covers matching, no-match, inclusive boundaries, invalid and edited inputs, all five circuit previews, direct-link reloads, exact TSX clipboard/download contents, Source and Details, failed artifact retry, single-list filtering, explicit mismatch reasons, expanded-view Escape/focus restoration, mobile overflow and noindex headers. The two existing reference-design browser tests protect the reused path. Circuit rebuilds reject errors and verify every pin-to-net contract; unit tests check source hashes, pin maps and chip pad geometry.
+The browser suite starts at `/power-designer` and covers matching, no-match, inclusive boundaries, invalid and edited inputs, all five circuit previews, direct-link reloads, exact TSX clipboard/download contents, Source and Details, failed artifact retry, single-list filtering, explicit mismatch reasons, mobile overflow and noindex headers. The two existing reference-design browser tests protect the reused path. Circuit rebuilds reject errors and verify every pin-to-net contract; unit tests check source hashes, pin maps and chip pad geometry.
 
 The previous preview was verified anonymously on 2026-12-02. The workspace redesign is verified on the replacement deployment recorded in the PR. These are demo-only checked-in artifacts; none are registered on production.
 
 ## Deployed verification
 
-The current immutable preview URL, application commit and deployed verification are recorded in [PR #6171](https://github.com/tscircuit/tscircuit.com/pull/6171). The nine browser checks cover matching, no-match, invalid input, inclusive boundaries, all five previews, exact TSX clipboard/download contents, source and detail tabs, failed artifact recovery, mobile overflow, direct-link reloads and expanded-view keyboard behavior.
+The current immutable preview URL, application commit and deployed verification are recorded in [PR #6171](https://github.com/tscircuit/tscircuit.com/pull/6171). The nine browser checks cover matching, no-match, invalid input, inclusive boundaries, all five previews, exact TSX clipboard/download contents, source and detail tabs, failed artifact recovery, mobile overflow, direct-link reloads and standard viewer rendering.
 
 The Cloud environment's fresh headless browser cannot directly trust its HTTPS proxy certificate. The deployed replay therefore uses a loopback-only test forwarder that validates upstream TLS with the environment's provided CA. The actual shared preview remains the Vercel HTTPS URL. No production packages or datasheets are changed.

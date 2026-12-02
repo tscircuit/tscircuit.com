@@ -3,18 +3,11 @@ import SchematicView from "@/components/ViewPackagePage/components/tab-views/sch
 import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import {
-  Dialog,
-  DialogContent,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog"
-import {
   getPowerDesignArtifactPaths,
   type PowerDesign,
   type PowerRequirements,
 } from "@/lib/power-designer/catalog"
 import { getPowerDesignMismatches } from "@/lib/power-designer/match"
-import type { ColorOverrides } from "circuit-to-svg"
 import type { AnyCircuitElement } from "circuit-json"
 import { useState } from "react"
 import { useQuery } from "react-query"
@@ -22,24 +15,7 @@ import { Link } from "wouter"
 
 const tabStyle =
   "h-12 rounded-none border-b-2 border-transparent px-0 text-sm text-slate-500 shadow-none data-[state=active]:border-slate-900 data-[state=active]:bg-transparent data-[state=active]:text-slate-900 data-[state=active]:shadow-none"
-const previewHeight = "max(340px, calc(100dvh - 340px))"
-const schematicColors: ColorOverrides = {
-  schematic: {
-    background: "#ffffff",
-    component_body: "#f8fafc",
-    component_outline: "#334155",
-    wire: "#2563eb",
-    junction: "#2563eb",
-    pin: "#64748b",
-    pin_name: "#334155",
-    pin_number: "#64748b",
-    reference: "#0f172a",
-    value: "#475569",
-    label_local: "#334155",
-    label_global: "#334155",
-    net_name: "#475569",
-  },
-}
+const previewHeight = 620
 
 async function loadPowerDesign(design: PowerDesign) {
   const paths = getPowerDesignArtifactPaths(design.id)
@@ -70,7 +46,6 @@ export default function PowerDesignPreview({
   )
   const [copyStatus, setCopyStatus] = useState("")
   const [activeTab, setActiveTab] = useState("schematic")
-  const [viewRevision, setViewRevision] = useState(0)
   const paths = getPowerDesignArtifactPaths(design.id)
   const mismatches = requirements
     ? getPowerDesignMismatches({ design, requirements })
@@ -165,54 +140,6 @@ export default function PowerDesignPreview({
               Details
             </TabsTrigger>
           </TabsList>
-          <div className="flex items-center gap-2">
-            {activeTab === "schematic" && (
-              <Button
-                variant="ghost"
-                size="sm"
-                aria-label="Fit schematic"
-                className="h-8 rounded px-1 text-sm font-normal text-slate-600 hover:bg-transparent hover:text-blue-600"
-                onClick={() => setViewRevision((revision) => revision + 1)}
-              >
-                Fit
-              </Button>
-            )}
-            <Dialog>
-              <DialogTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  disabled={!artifacts.data}
-                  aria-label="Expand schematic"
-                  className="h-8 rounded px-1 text-sm font-normal text-slate-600 hover:bg-transparent hover:text-slate-950"
-                >
-                  Expand
-                </Button>
-              </DialogTrigger>
-              <DialogContent
-                aria-describedby={undefined}
-                style={{
-                  fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif",
-                }}
-                className="block w-[96vw] max-w-[96vw] overflow-hidden rounded-xl p-0 md:max-w-[96vw]"
-              >
-                <DialogTitle className="border-b border-slate-200 px-5 py-4 text-base">
-                  {design.chip} schematic
-                </DialogTitle>
-                {artifacts.data && (
-                  <PackagePreviewProvider
-                    value={{ circuitJson: artifacts.data.circuitJson }}
-                  >
-                    <SchematicView
-                      height="calc(90dvh - 57px)"
-                      clickToInteractEnabled={false}
-                      colorOverrides={schematicColors}
-                    />
-                  </PackagePreviewProvider>
-                )}
-              </DialogContent>
-            </Dialog>
-          </div>
         </div>
         {artifacts.isError ? (
           <div role="alert" className="space-y-4 p-6 text-sm">
@@ -234,12 +161,7 @@ export default function PowerDesignPreview({
               <PackagePreviewProvider
                 value={{ circuitJson: artifacts.data.circuitJson }}
               >
-                <SchematicView
-                  key={viewRevision}
-                  height={previewHeight}
-                  clickToInteractEnabled={false}
-                  colorOverrides={schematicColors}
-                />
+                <SchematicView />
               </PackagePreviewProvider>
             </TabsContent>
             <TabsContent value="source" className="mt-0">

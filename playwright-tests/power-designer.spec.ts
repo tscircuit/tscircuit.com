@@ -166,7 +166,7 @@ test("example selection and mobile entry remain usable", async ({ page }) => {
   expect(response.headers()["x-robots-tag"]).toContain("noindex")
 })
 
-test("workspace keeps one list, explains excluded designs and expands the schematic", async ({
+test("workspace keeps one list, explains excluded designs and uses the standard viewer", async ({
   page,
 }) => {
   await page.goto(`${baseUrl}/power-designer`)
@@ -198,20 +198,13 @@ test("workspace keeps one list, explains excluded designs and expands the schema
   await expect(
     page.getByRole("table", { name: "Requirement comparison" }),
   ).toHaveCount(0)
-  await page.getByRole("button", { name: "Fit schematic" }).click()
   await expect(
     page.getByRole("button", { name: "Search schematic" }),
   ).toBeVisible()
-  await page.getByRole("button", { name: "Expand schematic" }).click()
-  const dialog = page.getByRole("dialog", { name: "TPS5430 schematic" })
-  await expect(
-    dialog.getByRole("button", { name: "Search schematic" }),
-  ).toBeVisible()
-  await page.keyboard.press("Escape")
-  await expect(dialog).toHaveCount(0)
-  await expect(
-    page.getByRole("button", { name: "Expand schematic" }),
-  ).toBeFocused()
+  const interactionPrompt = page.getByText("Click to Interact", { exact: true })
+  await expect(interactionPrompt).toBeVisible()
+  await interactionPrompt.locator("..").click()
+  await expect(interactionPrompt).toHaveCount(0)
   await page.getByLabel("Output voltage (V)", { exact: true }).fill("12")
   await expect(
     page.getByRole("note", { name: "Requirements mismatch" }),
