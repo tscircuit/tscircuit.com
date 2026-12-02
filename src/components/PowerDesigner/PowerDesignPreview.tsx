@@ -14,6 +14,7 @@ import {
   type PowerRequirements,
 } from "@/lib/power-designer/catalog"
 import { getPowerDesignMismatches } from "@/lib/power-designer/match"
+import type { ColorOverrides } from "circuit-to-svg"
 import type { AnyCircuitElement } from "circuit-json"
 import { useState } from "react"
 import { useQuery } from "react-query"
@@ -21,7 +22,24 @@ import { Link } from "wouter"
 
 const tabStyle =
   "h-12 rounded-none border-b-2 border-transparent px-0 text-sm text-slate-500 shadow-none data-[state=active]:border-slate-900 data-[state=active]:bg-transparent data-[state=active]:text-slate-900 data-[state=active]:shadow-none"
-const previewHeight = "clamp(300px, calc(100dvh - 434px), 640px)"
+const previewHeight = "max(340px, calc(100dvh - 340px))"
+const schematicColors: ColorOverrides = {
+  schematic: {
+    background: "#ffffff",
+    component_body: "#f8fafc",
+    component_outline: "#334155",
+    wire: "#2563eb",
+    junction: "#2563eb",
+    pin: "#64748b",
+    pin_name: "#334155",
+    pin_number: "#64748b",
+    reference: "#0f172a",
+    value: "#475569",
+    label_local: "#334155",
+    label_global: "#334155",
+    net_name: "#475569",
+  },
+}
 
 async function loadPowerDesign(design: PowerDesign) {
   const paths = getPowerDesignArtifactPaths(design.id)
@@ -51,6 +69,8 @@ export default function PowerDesignPreview({
     { staleTime: Infinity, retry: false, refetchOnWindowFocus: false },
   )
   const [copyStatus, setCopyStatus] = useState("")
+  const [activeTab, setActiveTab] = useState("schematic")
+  const [viewRevision, setViewRevision] = useState(0)
   const paths = getPowerDesignArtifactPaths(design.id)
   const mismatches = requirements
     ? getPowerDesignMismatches({ design, requirements })
@@ -80,8 +100,11 @@ export default function PowerDesignPreview({
       aria-labelledby="design-preview-heading"
       className="min-w-0 bg-white"
     >
-      <div className="flex min-h-[65px] flex-wrap items-center justify-between gap-3 px-4 py-3">
-        <h2 id="design-preview-heading" className="text-base font-semibold">
+      <div className="flex min-h-[72px] flex-wrap items-center justify-between gap-3 px-5 py-4">
+        <h2
+          id="design-preview-heading"
+          className="text-xl font-semibold tracking-tight"
+        >
           {design.chip}
         </h2>
         <div className="flex items-center gap-4">
@@ -95,7 +118,7 @@ export default function PowerDesignPreview({
           <Button
             disabled={!artifacts.data}
             aria-label="Copy TSX"
-            className="h-8 min-w-24 rounded-md px-3 shadow-none"
+            className="h-9 min-w-24 rounded-md bg-blue-600 px-4 shadow-sm hover:bg-blue-700"
             onClick={async () => {
               try {
                 await navigator.clipboard.writeText(artifacts.data!.source)
@@ -129,9 +152,9 @@ export default function PowerDesignPreview({
           {mismatches.join(" ")}
         </p>
       )}
-      <Tabs defaultValue="schematic" className="w-full">
-        <div className="flex items-center justify-between gap-3 border-y border-slate-200 px-4">
-          <TabsList className="h-12 justify-start gap-5 rounded-none bg-transparent p-0">
+      <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+        <div className="flex items-center justify-between gap-3 border-y border-slate-200 px-5">
+          <TabsList className="h-12 justify-start gap-4 rounded-none bg-transparent p-0">
             <TabsTrigger value="schematic" className={tabStyle}>
               Schematic
             </TabsTrigger>
@@ -142,37 +165,54 @@ export default function PowerDesignPreview({
               Details
             </TabsTrigger>
           </TabsList>
-          <Dialog>
-            <DialogTrigger asChild>
+          <div className="flex items-center gap-2">
+            {activeTab === "schematic" && (
               <Button
                 variant="ghost"
                 size="sm"
-                disabled={!artifacts.data}
-                aria-label="Expand schematic"
-                className="h-8 rounded px-1 text-sm font-normal text-slate-600 hover:bg-transparent hover:text-slate-950"
+                aria-label="Fit schematic"
+                className="h-8 rounded px-1 text-sm font-normal text-slate-600 hover:bg-transparent hover:text-blue-600"
+                onClick={() => setViewRevision((revision) => revision + 1)}
               >
-                Expand
+                Fit
               </Button>
-            </DialogTrigger>
-            <DialogContent
-              aria-describedby={undefined}
-              className="block w-[96vw] max-w-[96vw] overflow-hidden rounded-md p-0 md:max-w-[96vw]"
-            >
-              <DialogTitle className="border-b border-slate-200 px-5 py-4 text-base">
-                {design.chip} schematic
-              </DialogTitle>
-              {artifacts.data && (
-                <PackagePreviewProvider
-                  value={{ circuitJson: artifacts.data.circuitJson }}
+            )}
+            <Dialog>
+              <DialogTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  disabled={!artifacts.data}
+                  aria-label="Expand schematic"
+                  className="h-8 rounded px-1 text-sm font-normal text-slate-600 hover:bg-transparent hover:text-slate-950"
                 >
-                  <SchematicView
-                    height="calc(90dvh - 57px)"
-                    clickToInteractEnabled={false}
-                  />
-                </PackagePreviewProvider>
-              )}
-            </DialogContent>
-          </Dialog>
+                  Expand
+                </Button>
+              </DialogTrigger>
+              <DialogContent
+                aria-describedby={undefined}
+                style={{
+                  fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif",
+                }}
+                className="block w-[96vw] max-w-[96vw] overflow-hidden rounded-md p-0 md:max-w-[96vw]"
+              >
+                <DialogTitle className="border-b border-slate-200 px-5 py-4 text-base">
+                  {design.chip} schematic
+                </DialogTitle>
+                {artifacts.data && (
+                  <PackagePreviewProvider
+                    value={{ circuitJson: artifacts.data.circuitJson }}
+                  >
+                    <SchematicView
+                      height="calc(90dvh - 57px)"
+                      clickToInteractEnabled={false}
+                      colorOverrides={schematicColors}
+                    />
+                  </PackagePreviewProvider>
+                )}
+              </DialogContent>
+            </Dialog>
+          </div>
         </div>
         {artifacts.isError ? (
           <div role="alert" className="space-y-4 p-6 text-sm">
@@ -195,8 +235,10 @@ export default function PowerDesignPreview({
                 value={{ circuitJson: artifacts.data.circuitJson }}
               >
                 <SchematicView
+                  key={viewRevision}
                   height={previewHeight}
                   clickToInteractEnabled={false}
+                  colorOverrides={schematicColors}
                 />
               </PackagePreviewProvider>
             </TabsContent>
@@ -298,7 +340,7 @@ export default function PowerDesignPreview({
           </>
         )}
       </Tabs>
-      <div className="flex items-center justify-between gap-3 border-t border-slate-200 px-4 py-3 text-xs text-slate-600">
+      <div className="flex items-center justify-between gap-3 border-t border-slate-200 bg-slate-50/60 px-5 py-3 text-xs text-slate-600">
         <a
           href={design.sourceUrl}
           target="_blank"

@@ -96,192 +96,196 @@ export default function PowerDesignerPage() {
   }
 
   return (
-    <div className="min-h-screen bg-white text-slate-900">
+    <div className="min-h-screen bg-[#f5f6f8] text-slate-900">
       <Helmet>
         <title>Power Designer Demo - tscircuit</title>
       </Helmet>
       <Header />
-      <main className="mx-auto w-full max-w-[1440px] px-4 py-5 sm:px-6 lg:px-8">
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
-          <h1 className="text-2xl font-semibold tracking-tight">
+      <main
+        className="mx-auto w-full max-w-[1600px] px-4 py-6 sm:px-6 lg:px-8"
+        style={{ fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif" }}
+      >
+        <div className="mb-5 flex h-9 items-center">
+          <h1 className="text-[22px] font-semibold tracking-[-0.025em] text-slate-950">
             Power Designer
           </h1>
-          <select
-            aria-label="Preset"
-            value={presetId}
-            className="h-9 rounded-md border border-slate-200 bg-white px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
-            onChange={(event) => {
-              const nextPreset = presets.find(
-                (preset) => preset.id === event.target.value,
-              )
-              setPresetId(event.target.value)
-              if (!nextPreset) return
-              const [inputMinVolts, inputMaxVolts, outputVolts, maxLoadAmps] =
-                nextPreset.values
-              setForm({
-                inputMinVolts,
-                inputMaxVolts,
-                outputVolts,
-                maxLoadAmps,
-              })
-              findDesigns({
-                inputMinVolts: Number(inputMinVolts),
-                inputMaxVolts: Number(inputMaxVolts),
-                outputVolts: Number(outputVolts),
-                maxLoadAmps: Number(maxLoadAmps),
-              })
-            }}
-          >
-            <option value="">Custom requirements</option>
-            {presets.map((preset) => (
-              <option key={preset.id} value={preset.id}>
-                {preset.label}
-              </option>
-            ))}
-          </select>
         </div>
-        <section
-          aria-label="Power requirements"
-          className="mb-5 border-b border-slate-200 pb-5"
-        >
-          <form
-            noValidate
-            onSubmit={(event) => {
-              event.preventDefault()
-              findDesigns({
-                inputMinVolts: Number(form.inputMinVolts),
-                inputMaxVolts: Number(form.inputMaxVolts),
-                outputVolts: Number(form.outputVolts),
-                maxLoadAmps: Number(form.maxLoadAmps),
-              })
-            }}
-          >
-            <div className="grid grid-cols-2 items-end gap-3 sm:grid-cols-[1fr_1fr_1fr_1fr_auto] sm:gap-4">
-              {fields.map(({ id, label, shortLabel, unit }) => (
-                <div key={id}>
-                  <Label
-                    htmlFor={id}
-                    className="mb-2 block text-sm font-medium text-slate-600"
-                  >
-                    {shortLabel}
-                  </Label>
-                  <div className="relative">
-                    <Input
-                      id={id}
-                      name={id}
-                      aria-label={label}
-                      type="number"
-                      min="0"
-                      step="any"
-                      required
-                      value={form[id]}
-                      aria-invalid={Boolean(error)}
-                      aria-describedby={
-                        error ? "requirements-error" : undefined
-                      }
-                      className="h-10 rounded-md border-slate-300 pr-9 text-sm tabular-nums shadow-none"
-                      onChange={(event) => {
-                        setForm({ ...form, [id]: event.target.value })
-                        setPresetId("")
-                        setRequirements(undefined)
-                        setShowAll(true)
-                        setError(null)
-                      }}
-                    />
-                    <span className="pointer-events-none absolute right-3 top-2.5 text-sm text-slate-500">
-                      {unit}
-                    </span>
-                  </div>
-                </div>
-              ))}
-              <Button
-                type="submit"
-                className="col-span-2 h-10 rounded-md px-5 shadow-none sm:col-span-1"
-              >
-                Find circuits
-              </Button>
-            </div>
-            {error && (
-              <p
-                id="requirements-error"
-                role="alert"
-                className="mt-3 text-sm text-red-700"
-              >
-                {error}
-              </p>
-            )}
-          </form>
-        </section>
-
-        <div
-          className={`grid overflow-hidden rounded-lg border border-slate-200 ${selected || selectedId ? "lg:grid-cols-[390px_minmax(0,1fr)] xl:grid-cols-[420px_minmax(0,1fr)]" : ""}`}
-        >
-          <section
-            aria-labelledby="matching-heading"
-            className={
-              selected || selectedId
-                ? "border-b border-slate-200 lg:border-b-0 lg:border-r"
-                : undefined
-            }
-          >
-            <div className="flex h-[65px] items-center justify-between gap-3 border-b border-slate-200 px-4">
-              <h2
-                id="matching-heading"
-                aria-live="polite"
-                className="text-sm font-semibold"
-              >
-                {requirements && !showAll
-                  ? `${matches.length} matching ${matches.length === 1 ? "design" : "designs"}`
-                  : "Reference circuits"}
+        <div className="grid overflow-hidden rounded-xl border border-slate-200 bg-white shadow-[0_4px_24px_-12px_rgba(15,23,42,0.18)] lg:h-[calc(100dvh-174px)] lg:grid-cols-[360px_minmax(0,1fr)]">
+          <div className="overflow-y-auto border-b border-slate-200 bg-[#fafbfc] lg:border-b-0 lg:border-r">
+            <section
+              aria-label="Power requirements"
+              className="border-b border-slate-200 p-5"
+            >
+              <h2 className="mb-4 text-sm font-semibold text-slate-900">
+                Requirements
               </h2>
-              {requirements && (
-                <button
-                  type="button"
-                  className="rounded px-1 py-2 text-sm text-slate-600 underline-offset-4 hover:text-slate-950 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
-                  onClick={() => setShowAll(!showAll)}
-                >
-                  {showAll ? `Matches (${matches.length})` : "Browse all 5"}
-                </button>
-              )}
-            </div>
-            {!!visibleDesigns.length && (
-              <div
-                aria-hidden="true"
-                className="grid grid-cols-[1.2fr_1fr_.75fr_.65fr] gap-2 border-b border-slate-200 bg-slate-50 px-4 py-3 text-xs font-medium text-slate-600"
+              <select
+                aria-label="Preset"
+                value={presetId}
+                className="mb-4 h-9 w-full rounded-md border border-slate-200 bg-white px-3 text-sm text-slate-600 outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                onChange={(event) => {
+                  const nextPreset = presets.find(
+                    (preset) => preset.id === event.target.value,
+                  )
+                  setPresetId(event.target.value)
+                  if (!nextPreset) return
+                  const [
+                    inputMinVolts,
+                    inputMaxVolts,
+                    outputVolts,
+                    maxLoadAmps,
+                  ] = nextPreset.values
+                  setForm({
+                    inputMinVolts,
+                    inputMaxVolts,
+                    outputVolts,
+                    maxLoadAmps,
+                  })
+                  findDesigns({
+                    inputMinVolts: Number(inputMinVolts),
+                    inputMaxVolts: Number(inputMaxVolts),
+                    outputVolts: Number(outputVolts),
+                    maxLoadAmps: Number(maxLoadAmps),
+                  })
+                }}
               >
-                <span>Circuit</span>
-                <span className="text-right">Input (V)</span>
-                <span className="text-right">Output (V)</span>
-                <span className="text-right">Load (A)</span>
-              </div>
-            )}
-            <div>
-              {visibleDesigns.map((design) => (
-                <Link
-                  key={design.id}
-                  href={`/power-designer?design=${design.id}`}
-                  aria-label={`${design.chip}, input ${design.inputMinVolts} to ${design.inputMaxVolts} volts, output ${design.outputVolts} volts, maximum load ${design.maxLoadAmps} amps`}
-                  aria-current={selected?.id === design.id ? "true" : undefined}
-                  className={`grid min-h-14 grid-cols-[1.2fr_1fr_.75fr_.65fr] items-center gap-2 border-b border-slate-100 px-4 py-4 text-sm tabular-nums transition-colors last:border-b-0 hover:bg-slate-50 focus-visible:relative focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-600 ${selected?.id === design.id ? "bg-slate-100 font-medium text-slate-950 shadow-[inset_3px_0_0_0_#0f172a]" : "text-slate-600"}`}
+                <option value="">Custom requirements</option>
+                {presets.map((preset) => (
+                  <option key={preset.id} value={preset.id}>
+                    {preset.label}
+                  </option>
+                ))}
+              </select>
+              <form
+                noValidate
+                onSubmit={(event) => {
+                  event.preventDefault()
+                  findDesigns({
+                    inputMinVolts: Number(form.inputMinVolts),
+                    inputMaxVolts: Number(form.inputMaxVolts),
+                    outputVolts: Number(form.outputVolts),
+                    maxLoadAmps: Number(form.maxLoadAmps),
+                  })
+                }}
+              >
+                <div className="grid grid-cols-2 items-end gap-x-3 gap-y-4">
+                  {fields.map(({ id, label, shortLabel, unit }) => (
+                    <div key={id}>
+                      <Label
+                        htmlFor={id}
+                        className="mb-2 block text-xs font-medium text-slate-600"
+                      >
+                        {shortLabel}
+                      </Label>
+                      <div className="relative">
+                        <Input
+                          id={id}
+                          name={id}
+                          aria-label={label}
+                          type="number"
+                          min="0"
+                          step="any"
+                          required
+                          value={form[id]}
+                          aria-invalid={Boolean(error)}
+                          aria-describedby={
+                            error ? "requirements-error" : undefined
+                          }
+                          className="h-10 rounded-md border-slate-200 bg-white pr-9 text-[15px] tabular-nums shadow-sm focus-visible:ring-blue-600"
+                          onChange={(event) => {
+                            setForm({ ...form, [id]: event.target.value })
+                            setPresetId("")
+                            setRequirements(undefined)
+                            setShowAll(true)
+                            setError(null)
+                          }}
+                        />
+                        <span className="pointer-events-none absolute right-3 top-2.5 text-sm text-slate-500">
+                          {unit}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                  <Button
+                    type="submit"
+                    className="col-span-2 mt-1 h-10 rounded-md bg-blue-600 px-5 shadow-none hover:bg-blue-700"
+                  >
+                    Find circuits
+                  </Button>
+                </div>
+                {error && (
+                  <p
+                    id="requirements-error"
+                    role="alert"
+                    className="mt-3 text-sm text-red-700"
+                  >
+                    {error}
+                  </p>
+                )}
+              </form>
+            </section>
+            <section aria-labelledby="matching-heading">
+              <div className="flex h-14 items-center justify-between gap-3 border-b border-slate-200 px-5">
+                <h2
+                  id="matching-heading"
+                  aria-live="polite"
+                  className="text-sm font-semibold"
                 >
-                  <span className="font-medium text-slate-900">
-                    {design.chip}
-                  </span>
-                  <span className="text-right">
-                    {design.inputMinVolts}–{design.inputMaxVolts}
-                  </span>
-                  <span className="text-right">{design.outputVolts}</span>
-                  <span className="text-right">{design.maxLoadAmps}</span>
-                </Link>
-              ))}
-              {!visibleDesigns.length && (
-                <p className="px-4 py-10 text-sm text-slate-600">
-                  No reference circuit matches all four requirements.
-                </p>
+                  {requirements && !showAll
+                    ? `${matches.length} matching ${matches.length === 1 ? "design" : "designs"}`
+                    : "Reference circuits"}
+                </h2>
+                {requirements && (
+                  <button
+                    type="button"
+                    className="rounded px-1 py-2 text-sm text-slate-600 underline-offset-4 hover:text-slate-950 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                    onClick={() => setShowAll(!showAll)}
+                  >
+                    {showAll ? `Matches (${matches.length})` : "Browse all 5"}
+                  </button>
+                )}
+              </div>
+              {!!visibleDesigns.length && (
+                <div
+                  aria-hidden="true"
+                  className="grid grid-cols-[1.2fr_1fr_.8fr_.65fr] gap-2 border-b border-slate-200 bg-slate-50/80 px-5 py-2.5 text-xs font-medium text-slate-600"
+                >
+                  <span>Circuit</span>
+                  <span className="text-right">Input (V)</span>
+                  <span className="text-right">Output (V)</span>
+                  <span className="text-right">Load (A)</span>
+                </div>
               )}
-            </div>
-          </section>
-          <div className="min-w-0">
+              <div>
+                {visibleDesigns.map((design) => (
+                  <Link
+                    key={design.id}
+                    href={`/power-designer?design=${design.id}`}
+                    aria-label={`${design.chip}, input ${design.inputMinVolts} to ${design.inputMaxVolts} volts, output ${design.outputVolts} volts, maximum load ${design.maxLoadAmps} amps`}
+                    aria-current={
+                      selected?.id === design.id ? "true" : undefined
+                    }
+                    className={`grid min-h-12 grid-cols-[1.2fr_1fr_.8fr_.65fr] items-center gap-2 border-b border-slate-100 px-5 py-3.5 text-[13px] tabular-nums transition-colors last:border-b-0 hover:bg-slate-50 focus-visible:relative focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-600 ${selected?.id === design.id ? "bg-blue-50 font-medium text-blue-700 shadow-[inset_3px_0_0_0_#2563eb]" : "text-slate-600"}`}
+                  >
+                    <span className="font-medium text-inherit">
+                      {design.chip}
+                    </span>
+                    <span className="text-right">
+                      {design.inputMinVolts}–{design.inputMaxVolts}
+                    </span>
+                    <span className="text-right">{design.outputVolts}</span>
+                    <span className="text-right">{design.maxLoadAmps}</span>
+                  </Link>
+                ))}
+                {!visibleDesigns.length && (
+                  <p className="px-4 py-10 text-sm text-slate-600">
+                    No reference circuit matches all four requirements.
+                  </p>
+                )}
+              </div>
+            </section>
+          </div>
+          <div className="min-h-0 min-w-0 overflow-y-auto bg-white">
             {selectedId && !selected && (
               <p role="alert" className="p-6 text-sm">
                 That demo design is not in this catalog.
@@ -301,6 +305,16 @@ export default function PowerDesignerPage() {
                   requirements={requirements}
                 />
               </Suspense>
+            )}
+            {!selected && !selectedId && (
+              <div className="flex min-h-[560px] flex-col items-center justify-center gap-5 p-8">
+                <h2 className="text-lg font-medium text-slate-800">
+                  No matching circuit
+                </h2>
+                <Button variant="outline" onClick={() => setShowAll(true)}>
+                  Browse catalog
+                </Button>
+              </div>
             )}
           </div>
         </div>

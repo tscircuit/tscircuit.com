@@ -6,9 +6,11 @@ The form checks the entire requested input window, a fixed nominal output, and m
 
 ## Workspace UI
 
-The page uses one bordered workspace, with an aligned circuit comparison table and a schematic pane. The header contains only the title and preset selector; four labelled numeric fields and Find circuits form the requirements toolbar. Circuit, input, output and load headings appear once above the comparison rows. There are no decorative page icons, subtitle hints, repeated row labels or success banners.
+The workbench uses the site's Geist typography and blue accent. Requirements and an aligned circuit comparison table share a left rail; the selected schematic occupies the main white canvas. Desktop rails scroll independently within the viewport. Mobile stacks the same controls and preview. A single preset selector and four numeric fields drive matching; no decorative page icons or instructional subtitles are used.
 
-Copy TSX and the labelled Download TSX action stay beside the selected part number. Schematic, Source and Details use plain underline tabs. Details includes a quantitative requested/reference comparison, operating conditions, implementation, official citations and validation limits. An excluded example shows its specific mismatches before reuse. The shared schematic viewer adapts to the viewport and opens in an accessible expanded dialog. Mobile stacks the same comparison and preview panes. Editing a requirement removes stale comparisons.
+Copy TSX and Download TSX stay beside the selected part number. Schematic, Source and Details use plain tabs. Details includes requested/reference limits, operating conditions, implementation, citations and validation scope. Excluded examples show their specific mismatches. Fit resets the existing viewer's framing, and Expand opens the same viewer in a keyboard-accessible dialog.
+
+The demo supplies an optional color palette to the shared SchematicView: white paper, slate component outlines and blue nets. Electrical data and renderer warnings are preserved. Other pages keep the shared viewer's original palette and defaults.
 
 The five schematic sources use tighter horizontal spacing and larger chip symbols. Only schematic geometry changed; component values, numeric pin maps, footprints, matching limits and all 94 connectivity contracts are preserved.
 

@@ -79,7 +79,9 @@ for (const design of powerDesigns) {
     await expect(
       preview.getByRole("button", { name: "Search schematic" }),
     ).toBeVisible({ timeout: 30000 })
-    await expect(preview.locator("svg").first()).toBeVisible()
+    await expect(
+      preview.locator("svg").filter({ hasText: design.chip }),
+    ).toBeVisible()
     await expect(
       preview.getByRole("link", { name: /Official design source/ }),
     ).toHaveAttribute("href", design.sourceUrl)
@@ -196,6 +198,10 @@ test("workspace keeps one list, explains excluded designs and expands the schema
   await expect(
     page.getByRole("table", { name: "Requirement comparison" }),
   ).toHaveCount(0)
+  await page.getByRole("button", { name: "Fit schematic" }).click()
+  await expect(
+    page.getByRole("button", { name: "Search schematic" }),
+  ).toBeVisible()
   await page.getByRole("button", { name: "Expand schematic" }).click()
   const dialog = page.getByRole("dialog", { name: "TPS5430 schematic" })
   await expect(
