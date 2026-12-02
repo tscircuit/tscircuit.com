@@ -14,6 +14,16 @@ The demo supplies an optional color palette to the shared SchematicView: white p
 
 The five schematic sources use tighter horizontal spacing and larger chip symbols. Only schematic geometry changed; component values, numeric pin maps, footprints, matching limits and all 94 connectivity contracts are preserved.
 
+## Design references
+
+Design decisions draw from these primary references:
+
+- [Linear's interface refresh](https://linear.app/now/behind-the-latest-design-refresh): reduce competing chrome, keep action placement predictable, and use subtle structure around the primary workspace.
+- [Vercel's Geist typography](https://vercel.com/geist/typography) and [materials](https://vercel.com/geist/materials): deliberate heading/label/data roles, tabular numeric alignment, low-elevation resting surfaces and distinct modal treatment.
+- [TI's WEBENCH flow](https://webench.ti.com/help/PowerDesigner/Overview.htm): requirements → selection → inspection → export. This demo only selects existing examples and hands off source; it does not reproduce synthesis, analysis or guessed performance metrics.
+
+These principles inform the blue/slate workbench within tscircuit's existing site and component conventions.
+
 ## Electrical source review
 
 These are original, editable tscircuit transcriptions. No vendor schematic images, CAD files, models, or simulation assets are redistributed. The SVGs are generated from the TSX in this PR. Limits describe the cited circuit example, not the chip's absolute maximum ratings and not measured performance of these transcriptions.

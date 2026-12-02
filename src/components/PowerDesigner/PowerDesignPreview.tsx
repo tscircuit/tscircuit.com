@@ -194,7 +194,7 @@ export default function PowerDesignPreview({
                 style={{
                   fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif",
                 }}
-                className="block w-[96vw] max-w-[96vw] overflow-hidden rounded-md p-0 md:max-w-[96vw]"
+                className="block w-[96vw] max-w-[96vw] overflow-hidden rounded-xl p-0 md:max-w-[96vw]"
               >
                 <DialogTitle className="border-b border-slate-200 px-5 py-4 text-base">
                   {design.chip} schematic
@@ -340,7 +340,7 @@ export default function PowerDesignPreview({
           </>
         )}
       </Tabs>
-      <div className="flex items-center justify-between gap-3 border-t border-slate-200 bg-slate-50/60 px-5 py-3 text-xs text-slate-600">
+      <div className="flex items-center justify-between gap-3 border-t border-slate-200 bg-slate-50/60 px-5 py-3 text-[13px] text-slate-600">
         <a
           href={design.sourceUrl}
           target="_blank"

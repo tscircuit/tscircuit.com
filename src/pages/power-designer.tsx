@@ -106,11 +106,11 @@ export default function PowerDesignerPage() {
         style={{ fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif" }}
       >
         <div className="mb-5 flex h-9 items-center">
-          <h1 className="text-[22px] font-semibold tracking-[-0.025em] text-slate-950">
+          <h1 className="text-2xl font-semibold tracking-[-0.025em] text-slate-950">
             Power Designer
           </h1>
         </div>
-        <div className="grid overflow-hidden rounded-xl border border-slate-200 bg-white shadow-[0_4px_24px_-12px_rgba(15,23,42,0.18)] lg:h-[calc(100dvh-174px)] lg:grid-cols-[360px_minmax(0,1fr)]">
+        <div className="grid overflow-hidden rounded-md border border-slate-200 bg-white lg:h-[calc(100dvh-174px)] lg:grid-cols-[360px_minmax(0,1fr)]">
           <div className="overflow-y-auto border-b border-slate-200 bg-[#fafbfc] lg:border-b-0 lg:border-r">
             <section
               aria-label="Power requirements"
@@ -173,7 +173,7 @@ export default function PowerDesignerPage() {
                     <div key={id}>
                       <Label
                         htmlFor={id}
-                        className="mb-2 block text-xs font-medium text-slate-600"
+                        className="mb-2 block text-sm font-medium text-slate-600"
                       >
                         {shortLabel}
                       </Label>
@@ -191,7 +191,7 @@ export default function PowerDesignerPage() {
                           aria-describedby={
                             error ? "requirements-error" : undefined
                           }
-                          className="h-10 rounded-md border-slate-200 bg-white pr-9 text-[15px] tabular-nums shadow-sm focus-visible:ring-blue-600"
+                          className="h-10 rounded-md border-slate-200 bg-white pr-9 text-sm tabular-nums shadow-sm focus-visible:ring-blue-600"
                           onChange={(event) => {
                             setForm({ ...form, [id]: event.target.value })
                             setPresetId("")
@@ -265,9 +265,11 @@ export default function PowerDesignerPage() {
                     aria-current={
                       selected?.id === design.id ? "true" : undefined
                     }
-                    className={`grid min-h-12 grid-cols-[1.2fr_1fr_.8fr_.65fr] items-center gap-2 border-b border-slate-100 px-5 py-3.5 text-[13px] tabular-nums transition-colors last:border-b-0 hover:bg-slate-50 focus-visible:relative focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-600 ${selected?.id === design.id ? "bg-blue-50 font-medium text-blue-700 shadow-[inset_3px_0_0_0_#2563eb]" : "text-slate-600"}`}
+                    className={`grid min-h-12 grid-cols-[1.2fr_1fr_.8fr_.65fr] items-center gap-2 border-b border-slate-100 px-5 py-3.5 text-[13px] tabular-nums transition-colors last:border-b-0 hover:bg-slate-50 focus-visible:relative focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-600 ${selected?.id === design.id ? "bg-blue-50 font-medium text-slate-900 shadow-[inset_3px_0_0_0_#2563eb]" : "text-slate-600"}`}
                   >
-                    <span className="font-medium text-inherit">
+                    <span
+                      className={`font-medium ${selected?.id === design.id ? "text-blue-700" : "text-slate-700"}`}
+                    >
                       {design.chip}
                     </span>
                     <span className="text-right">
