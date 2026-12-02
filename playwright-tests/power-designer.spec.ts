@@ -281,6 +281,7 @@ for (const [id, label] of [
     expect(svg).toContain(label)
     expect(svg).toContain("VIN")
     expect(svg).toContain("VOUT")
+    expect(svg).not.toContain("data-schematic-component-id")
   })
 }
 
@@ -322,4 +323,5 @@ test("simulation view appears only for supplied result data", async ({
     (await fetch(element.src)).text(),
   )
   expect(renderedSvg).toContain("Viewer test waveform")
+  expect(renderedSvg).not.toContain("data-schematic-component-id")
 })

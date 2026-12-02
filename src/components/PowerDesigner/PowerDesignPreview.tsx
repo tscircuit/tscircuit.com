@@ -132,6 +132,7 @@ export default function PowerDesignPreview({
           <KeepMountedView active={view === "simulation"}>
             <AnalogSimulationViewer
               circuitJson={artifacts.data.circuitJson}
+              hideSchematic
               containerStyle={{ height: 620 }}
             />
           </KeepMountedView>
