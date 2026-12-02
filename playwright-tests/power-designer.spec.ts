@@ -140,10 +140,11 @@ for (const design of powerDesigns) {
     await expect(
       preview.getByText("Loading 3D view...", { exact: true }),
     ).toHaveCount(0)
-    const interactionPrompt = preview.getByText("Click to Interact", {
+    const interactionPrompt = preview.getByRole("button", {
+      name: "Click to Interact",
       exact: true,
     })
-    await interactionPrompt.locator("..").click()
+    await interactionPrompt.click()
     await expect(interactionPrompt).toHaveCount(0)
     await page.screenshot({
       path: test.info().outputPath(`${design.id}-3d.png`),

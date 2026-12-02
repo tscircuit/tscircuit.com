@@ -45,7 +45,7 @@ The original chip pad geometries are expressed as editable `<smtpad>` elements, 
 | Chip package | Pin table / land pattern | Pad geometry used |
 | --- | --- | --- |
 | TPS62160 DSG | [SLVSAM2E](https://www.ti.com/lit/ds/symlink/tps62160.pdf), §6 and DSG0008A land pattern | Eight 0.50 × 0.25 pads at 0.50 pitch, row centers ±0.95; 0.90 × 1.60 exposed pad (pin 9) tied to ground. |
-| TPS5430 DDA | [SLVS632L](https://www.ti.com/lit/ds/symlink/tps5430.pdf), Table 4-1 and DDA0008J land pattern | Eight 1.55 × 0.60 pads at 1.27 pitch, row centers ±2.70; 2.95 × 4.90 copper thermal pad (pin 9), grounded. Solder-mask/paste and thermal vias are not specified by this demo. |
+| TPS5430 DDA | [SLVS632L](https://www.ti.com/lit/ds/symlink/tps5430.pdf), Table 4-1 and DDA0008J land pattern | Eight 1.55 × 0.60 pads at 1.27 pitch, row centers ±2.70; 2.95 × 4.90 copper thermal pad (pin 9), grounded with thermal vias. Solder-mask/paste and via manufacturing details require review. |
 | TPS61023 DRL | [SLVSF14B](https://www.ti.com/lit/ds/symlink/tps61023.pdf), §5 and DRL0006A land pattern | Six 0.67 × 0.30 pads at 0.50 pitch, row centers ±0.74. |
 | TPS63001 DRC | [SLVS520C](https://www.ti.com/lit/ds/symlink/tps63001.pdf), §5 and DRC0010J land pattern | Ten 0.60 × 0.24 pads at 0.50 pitch, row centers ±1.40; 1.65 × 2.40 exposed pad (pin 11), grounded. |
 | TPS7A20 DBV | [SBVS338H](https://www.ti.com/lit/ds/symlink/tps7a20.pdf), Figure 4-4 and DBV0005A land pattern | Five 1.10 × 0.60 pads, row centers ±1.30, 0.95 pitch; 1 IN, 2 GND, 3 EN, 4 NC, 5 OUT. |
