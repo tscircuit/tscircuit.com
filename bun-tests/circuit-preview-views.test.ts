@@ -29,10 +29,21 @@ describe("circuit preview capabilities", () => {
       const circuit: AnyCircuitElement[] = await Bun.file(
         `public/power-designer/${design.id}/circuit.json`,
       ).json()
-      expect(viewIds(circuit)).toEqual(["schematic", "pcb", "3d", "bom"])
+      const simulationViews = ["tps62160-3v3", "tps7a2028-2v8"].includes(
+        design.id,
+      )
+        ? ["simulation"]
+        : []
+      expect(viewIds(circuit)).toEqual([
+        "schematic",
+        "pcb",
+        "3d",
+        "bom",
+        ...simulationViews,
+      ])
       expect(
         viewIds(circuit.filter((element) => element.type !== "pcb_board")),
-      ).toEqual(["schematic", "bom"])
+      ).toEqual(["schematic", "bom", ...simulationViews])
     })
   }
   test("requires a result belonging to an available simulation experiment", () => {
