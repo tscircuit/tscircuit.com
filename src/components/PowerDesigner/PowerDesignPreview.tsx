@@ -37,7 +37,9 @@ export default function PowerDesignPreview({
       (variant) => variant.circuitJsonPath === selection.file,
     )
   const mismatchedRelease =
-    selection.release && selection.release !== design.releaseId
+    configuration.metadataReady &&
+    selection.release &&
+    selection.release !== design.releaseId
   const error =
     unknownSelection || mismatchedRelease
       ? new Error(
@@ -110,6 +112,7 @@ export default function PowerDesignPreview({
               onClick={() =>
                 onSelectionChange({
                   release: design.releaseId,
+                  file: configuration.variant?.circuitJsonPath,
                   view: "schematic",
                 })
               }

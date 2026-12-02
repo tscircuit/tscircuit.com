@@ -418,10 +418,13 @@ export default function PowerDesignerPage() {
                         configuration.circuitJsonPath === next.file,
                     )
                     const changed =
-                      next.file !== selection.file &&
+                      (next.file !== selection.file &&
+                        Boolean(
+                          selection.file ||
+                            configuration?.outputVolts !== selected.outputVolts,
+                        )) ||
                       Boolean(
-                        selection.file ||
-                          configuration?.outputVolts !== selected.outputVolts,
+                        selection.release && next.release !== selection.release,
                       )
                     if (changed && configuration) {
                       setForm((current) => ({

@@ -140,7 +140,7 @@ test("catalog failure and unavailable configuration offer useful recovery", asyn
     page.getByRole("button", { name: "Copy TSX", exact: true }),
   ).toBeEnabled()
   await page.goto(
-    `${baseUrl}/power-designer?design=tps62160-3v3&preview_file=dist/missing/circuit.json`,
+    `${baseUrl}/power-designer?design=tps62160-3v3&preview_file=dist/missing/circuit.json&matched=1&outputVolts=1.8`,
   )
   await expect(page.getByRole("alert")).toContainText(
     "configuration is unavailable",
@@ -148,6 +148,14 @@ test("catalog failure and unavailable configuration offer useful recovery", asyn
   await page
     .getByRole("button", { name: "Open current configuration", exact: true })
     .click()
+  await expect(
+    page.getByLabel("Output voltage (V)", { exact: true }),
+  ).toHaveValue("3.3")
+  await expect(
+    page
+      .getByRole("complementary", { name: "Circuit parameters" })
+      .getByRole("combobox", { name: "Output voltage", exact: true }),
+  ).toHaveValue("3.3")
   await expect(
     page.getByRole("button", { name: "Copy TSX", exact: true }),
   ).toBeEnabled()
