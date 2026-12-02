@@ -15,6 +15,7 @@ test("requirements entry: matching, no-match, invalid input and inclusive bounda
   await expect(
     page.getByRole("heading", { name: "Power Designer" }),
   ).toBeVisible()
+  await expect(page.getByRole("combobox", { name: "Preset" })).toHaveCount(0)
   await page.getByRole("button", { name: "Find circuits" }).click()
   await expect(
     page.getByRole("heading", { name: "1 matching design", exact: true }),
@@ -99,6 +100,24 @@ for (const design of powerDesigns) {
     expect(expectedSource.ok()).toBe(true)
     expect(copied).toBe(await expectedSource.text())
     expect(copied).toContain("export default function PowerSupply")
+    await preview.getByRole("button", { name: "BOM", exact: true }).click()
+    const bom = preview.getByRole("table")
+    await expect(bom).toBeVisible({ timeout: 30000 })
+    const circuit = await (
+      await request.get(`${baseUrl}/power-designer/${design.id}/circuit.json`)
+    ).json()
+    for (const component of circuit.filter(
+      (element: { type: string }) => element.type === "source_component",
+    )) {
+      await expect(
+        bom
+          .getByRole("cell", {
+            name: component.manufacturer_part_number,
+            exact: true,
+          })
+          .first(),
+      ).toBeVisible()
+    }
     await preview.getByRole("button", { name: "PCB", exact: true }).click()
     await expect(preview.locator("canvas:visible").first()).toBeVisible({
       timeout: 30000,
@@ -141,12 +160,17 @@ test("preview failure offers recovery and invalid design stays local", async ({
   await expect(page.getByRole("alert")).toContainText("not in this catalog")
 })
 
-test("example selection and mobile entry remain usable", async ({ page }) => {
+test("editable requirements and mobile entry remain usable", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto(`${baseUrl}/power-designer`)
-  await page
-    .getByRole("combobox", { name: "Preset", exact: true })
-    .selectOption("3v3-2v8")
+  await expect(page.getByRole("combobox", { name: "Preset" })).toHaveCount(0)
+  await page.getByLabel("Input minimum (V)").fill("3.1")
+  await page.getByLabel("Input maximum (V)").fill("3.6")
+  await page.getByLabel("Output voltage (V)", { exact: true }).fill("2.8")
+  await page.getByLabel("Maximum load (A)").fill("0.2")
+  await page.getByRole("button", { name: "Find circuits" }).click()
   await expect(
     page.getByRole("heading", { name: "1 matching design", exact: true }),
   ).toBeVisible()
@@ -168,9 +192,9 @@ test("workspace keeps one list and uses the standard viewers without extra descr
   page,
 }) => {
   await page.goto(`${baseUrl}/power-designer`)
-  await page
-    .getByRole("combobox", { name: "Preset", exact: true })
-    .selectOption("battery-3v3")
+  await page.getByLabel("Input minimum (V)").fill("3.7")
+  await page.getByLabel("Input maximum (V)").fill("4.2")
+  await page.getByRole("button", { name: "Find circuits" }).click()
   const results = page.getByRole("region", {
     name: "2 matching designs",
     exact: true,

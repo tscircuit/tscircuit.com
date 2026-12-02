@@ -8,11 +8,11 @@ The form checks the entire requested input window, a fixed nominal output, and m
 
 The workbench uses the site's Geist typography and blue accent. Requirements and an aligned circuit table share the left rail. Desktop rails reserve native scrollbar space and scroll independently; smaller screens use document scrolling with a reserved gutter. Narrow screens keep datasheet and Copy TSX actions in a consistent row beneath the selected part number.
 
-The page uses the existing `PackagePreviewToolbar` and `PackageCircuitPreview`. Viewer choices are derived from Circuit JSON: schematic components enable Schematic; a board with PCB components enables PCB; a board with CAD components enables 3D. Simulation requires a simulation experiment and an associated supported analysis result, and uses the released `AnalogSimulationViewer`. Existing schematic, PCB and 3D viewer implementations, palettes and controls are unchanged. The shared toolbar's default views are unchanged for other callers.
+The page uses the existing `PackagePreviewToolbar` and `PackageCircuitPreview`. Viewer choices are derived from Circuit JSON: schematic components enable Schematic; a board with PCB components enables PCB; a board with CAD components enables 3D. Source components enable BOM, which uses the existing package-page `BOMView` and released `BomTable` directly. Simulation requires a simulation experiment and an associated supported analysis result, and uses the released `AnalogSimulationViewer`. Existing schematic, PCB and 3D viewer implementations, palettes and controls are unchanged. The shared toolbar's default views are unchanged for other callers.
 
 All five checked-in artifacts currently contain schematic, PCB and CAD elements. None contains simulation experiments or results. The simulation browser regression supplies explicitly labelled test-only waveform data; it does not add simulated performance to any demo design.
 
-Source/Details tabs, mismatch notices, the citation footer, TSX/SVG download links and descriptive catalog prose are absent. Matching still uses the same reviewed limits; unsupported requirements produce no-match. Copy TSX preserves the editable source. Download datasheet links directly to each reviewed official manufacturer PDF. Cross-origin PDF saving/opening is controlled by the vendor/browser; no vendor PDF is redistributed or proxied by the application.
+The preset/custom dropdown is removed; all four requirement fields remain editable. Source/Details tabs, mismatch notices, the citation footer, TSX/SVG download links and descriptive catalog prose are absent. Matching still uses the same reviewed limits; unsupported requirements produce no-match. Copy TSX preserves the editable source. Download datasheet links directly to each reviewed official manufacturer PDF. Cross-origin PDF saving/opening is controlled by the vendor/browser; no vendor PDF is redistributed or proxied by the application.
 
 ## Design references
 
@@ -50,13 +50,15 @@ The original chip pad geometries are expressed as editable `<smtpad>` elements, 
 | TPS63001 DRC | [SLVS520C](https://www.ti.com/lit/ds/symlink/tps63001.pdf), §5 and DRC0010J land pattern | Ten 0.60 × 0.24 pads at 0.50 pitch, row centers ±1.40; 1.65 × 2.40 exposed pad (pin 11), grounded. |
 | TPS7A20 DBV | [SBVS338H](https://www.ti.com/lit/ds/symlink/tps7a20.pdf), Figure 4-4 and DBV0005A land pattern | Five 1.10 × 0.60 pads, row centers ±1.30, 0.95 pitch; 1 IN, 2 GND, 3 EN, 4 NC, 5 OUT. |
 
-The renderer also emits metadata warnings for missing pin attributes, a schematic sheet and PCB courtyards; the schematic viewer shows the missing-sheet notice. These are not connectivity errors, and this draft does not claim a warning-free engineering package.
+The updated sources define pin electrical roles, an explicit schematic sheet, component courtyards and named manufacturer parts. Deprecated pin-spacing props are removed. Every build now runs all released `@tscircuit/checks` checks, in addition to the 94 source connectivity contracts. Current artifacts produce zero reported errors or warnings.
 
-Passive footprints are illustrative placeholders, not approved manufacturer land patterns. In particular, the power inductors and bulk capacitors require actual part selection and footprint replacement before PCB work. The reference documents provide the component classes, ratings and example parts; this demo does not claim a procurement BOM. The sources retain `pcbDisabled` and the build metadata retains its original `schematicOnly` review scope, but the released renderer’s checked-in JSON also contains generated boards, traces/vias and CAD geometry. PCB/3D tabs expose that existing geometry. These are not reviewed fabrication layouts; the main ICs lack dedicated 3D models, and passive geometry is generic. No circuit source or artifact is changed to enable these views.
+The original placeholder passive footprints are replaced with explicit copper geometry and courtyards for the selected packages. Parts carry manufacturer numbers, capacitor voltage ratings, inductor RMS-current ratings and resistor tolerances. The BOM is generated from those rendered components; it is not a second handwritten UI catalog. An independent manufacturer-specification audit rejects missing/unreviewed parts and mismatched nominal values or ratings. See [the electrical review](./power-designer-electrical-review.md) for substitutions, sources and remaining validation.
+
+PCB sources now specify component positions, power-net nominal widths, top/bottom ground copper and thermal/ground vias. Released routing checks pass, but these remain layout drafts requiring power-loop, current-density, thermal and manufacturing review. The 3D preview uses original dimensional body envelopes, not licensed vendor CAD or detailed lead models. No physical validation, simulation or fabrication readiness is implied by a successful render or DRC pass.
 
 ## Artifacts and existing viewer integration
 
-`public/power-designer/<id>/index.tsx` is the editable source served by Copy TSX. `circuit.json`, `schematic.svg` and `build.json` are checked-in build artifacts. `build.json` records the source SHA-256 and released renderer version. The unit test rejects stale artifacts. The build uses the repository's installed released `@tscircuit/core` and `circuit-to-svg`; the detail view supplies Circuit JSON through the existing `PackagePreviewProvider` to the existing package circuit viewers.
+`public/power-designer/<id>/index.tsx` is the editable source served by Copy TSX. `circuit.json`, `schematic.svg` and `build.json` are checked-in build artifacts. `build.json` records the source SHA-256 and released renderer version. The unit test rejects stale artifacts. The build records component-audit and DRC issue counts and uses the repository's installed released `@tscircuit/core`, `@tscircuit/checks` and `circuit-to-svg`; the detail view supplies Circuit JSON through the existing `PackagePreviewProvider` to the existing package circuit viewers.
 
 No new registry API, package publication or production datasheet mutation is involved. Existing public datasheet/reference-package lookup pages remain untouched. These demo sources are not claimed to be published registry releases. Existing datasheet and CC2340 code is unchanged. Configuration controls are intentionally absent because each catalog entry is a fixed, source-reviewed circuit; electrical matching limits cannot safely follow arbitrary source edits.
 
@@ -67,7 +69,7 @@ bun run build:power-designer
 bun test bun-tests/power-designer.test.ts
 ```
 
-Use `bun run dev`, then open `/power-designer`. Browser tests start from that same entry point and open each catalog item through its UI link. They exercise matching, no-match, invalid input, boundaries, all five schematic viewers, direct-link reload, exact clipboard content and datasheet link targets, artifact failure/retry, example selection, mobile overflow, and the noindex response. They assert that demo details do not fetch package-release files from the registry.
+Use `bun run dev`, then open `/power-designer`. Browser tests start from that same entry point and open each catalog item through its UI link. They exercise matching, no-match, invalid input, boundaries, all five schematic viewers, direct-link reload, exact clipboard content and datasheet link targets, artifact failure/retry, editable requirements, mobile overflow, and the noindex response. They assert that demo details do not fetch package-release files from the registry.
 
 ```sh
 bunx playwright test playwright-tests/power-designer.spec.ts playwright-tests/power-designer-layout.spec.ts
@@ -81,7 +83,7 @@ POWER_DESIGNER_BASE_URL=https://YOUR-PR-PREVIEW.vercel.app \
 bunx playwright test playwright-tests/power-designer.spec.ts playwright-tests/power-designer-layout.spec.ts
 ```
 
-No hardware, fabrication, simulation, efficiency, cost, availability or EMC/thermal validation is claimed. An engineer must review real component ratings/derating, land patterns, layout, startup, compensation and thermal behavior before building hardware.
+The schematic/BOM, pin mapping, nominal component ratings and released DRC have been checked. No hardware, fabrication, simulation, efficiency, cost, availability or EMC/thermal validation is claimed. An engineer must review real component ratings/derating, land patterns, layout, startup, compensation and thermal behavior before building hardware.
 
 ## Verification
 

@@ -43,19 +43,6 @@ const fields = [
     unit: "A",
   },
 ] as const
-const presets = [
-  { id: "12v-5v", label: "12 V → 5 V", values: ["10", "14", "5", "1"] },
-  {
-    id: "battery-3v3",
-    label: "Battery → 3.3 V",
-    values: ["3.7", "4.2", "3.3", "0.5"],
-  },
-  {
-    id: "3v3-2v8",
-    label: "3.3 V → 2.8 V",
-    values: ["3.1", "3.6", "2.8", "0.2"],
-  },
-]
 
 export default function PowerDesignerPage() {
   const [form, setForm] = useState({
@@ -65,7 +52,6 @@ export default function PowerDesignerPage() {
     maxLoadAmps: "0.5",
   })
   const [requirements, setRequirements] = useState<PowerRequirements>()
-  const [presetId, setPresetId] = useState("")
   const [showAll, setShowAll] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [, navigate] = useLocation()
@@ -122,43 +108,6 @@ export default function PowerDesignerPage() {
               <h2 className="mb-4 text-sm font-semibold text-slate-900">
                 Requirements
               </h2>
-              <select
-                aria-label="Preset"
-                value={presetId}
-                className="mb-4 h-9 w-full rounded-md border border-slate-200 bg-white px-3 text-sm text-slate-600 outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
-                onChange={(event) => {
-                  const nextPreset = presets.find(
-                    (preset) => preset.id === event.target.value,
-                  )
-                  setPresetId(event.target.value)
-                  if (!nextPreset) return
-                  const [
-                    inputMinVolts,
-                    inputMaxVolts,
-                    outputVolts,
-                    maxLoadAmps,
-                  ] = nextPreset.values
-                  setForm({
-                    inputMinVolts,
-                    inputMaxVolts,
-                    outputVolts,
-                    maxLoadAmps,
-                  })
-                  findDesigns({
-                    inputMinVolts: Number(inputMinVolts),
-                    inputMaxVolts: Number(inputMaxVolts),
-                    outputVolts: Number(outputVolts),
-                    maxLoadAmps: Number(maxLoadAmps),
-                  })
-                }}
-              >
-                <option value="">Custom requirements</option>
-                {presets.map((preset) => (
-                  <option key={preset.id} value={preset.id}>
-                    {preset.label}
-                  </option>
-                ))}
-              </select>
               <form
                 noValidate
                 onSubmit={(event) => {
@@ -197,7 +146,6 @@ export default function PowerDesignerPage() {
                           className="h-10 rounded-md border-slate-200 bg-white pr-9 text-sm tabular-nums shadow-sm focus-visible:ring-blue-600"
                           onChange={(event) => {
                             setForm({ ...form, [id]: event.target.value })
-                            setPresetId("")
                             setRequirements(undefined)
                             setShowAll(true)
                             setError(null)
@@ -244,7 +192,9 @@ export default function PowerDesignerPage() {
                     className="rounded px-1 py-2 text-sm text-slate-600 underline-offset-4 hover:text-slate-950 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
                     onClick={() => setShowAll(!showAll)}
                   >
-                    {showAll ? `Matches (${matches.length})` : "Browse all 5"}
+                    {showAll
+                      ? `Matches (${matches.length})`
+                      : `Browse all ${powerDesigns.length}`}
                   </button>
                 )}
               </div>

@@ -1,10 +1,12 @@
 import { Circuit } from "@tscircuit/core"
+import { runAllChecks } from "@tscircuit/checks"
 import { convertCircuitJsonToSchematicSvg } from "circuit-to-svg"
 import { createElement } from "react"
 import { resolve } from "node:path"
 import { pathToFileURL } from "node:url"
 import { powerDesigns } from "../src/lib/power-designer/catalog"
 import { verifyPowerDesignConnections } from "./lib/verify-power-design-connections"
+import { verifyPowerDesignComponents } from "./lib/verify-power-design-components"
 
 for (const design of powerDesigns) {
   const directory = resolve(`public/power-designer/${design.id}`)
@@ -20,6 +22,14 @@ for (const design of powerDesigns) {
   if (errors.length) throw new Error(`${design.id}: ${JSON.stringify(errors)}`)
   const connections = await Bun.file(`${directory}/connections.json`).json()
   verifyPowerDesignConnections({ circuitJson, connections })
+  const componentsChecked = verifyPowerDesignComponents({
+    circuitJson,
+    design,
+    connections,
+  })
+  const drcIssues = await runAllChecks(circuitJson)
+  if (drcIssues.length)
+    throw new Error(`${design.id}: ${JSON.stringify(drcIssues)}`)
   await Bun.write(
     `${directory}/circuit.json`,
     `${JSON.stringify(circuitJson, null, 2)}\n`,
@@ -40,7 +50,8 @@ for (const design of powerDesigns) {
           (element) => element.type === "source_project_metadata",
         ),
         sourceConnectionsChecked: Object.keys(connections).length,
-        schematicOnly: true,
+        componentsChecked,
+        drcIssueCount: drcIssues.length,
       },
       null,
       2,

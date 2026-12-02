@@ -1,17 +1,153 @@
 // Original editable tscircuit transcription; official circuit: https://www.ti.com/lit/pdf/slvu157
-// Schematic demo only. PCB routing, thermal design and hardware validation are not included.
-// Chip pads use TI DDA land-pattern dimensions. Passive footprints are illustrative;
-// select rated, manufacturer-specific passives and verify their land patterns before PCB work.
-// Fixed nominal output: changing component values requires fresh engineering review.
+// Named parts and rated passives; see docs/power-designer-electrical-review.md for substitutions and limits.
+// PCB routing remains an engineering draft, not hardware-validated.
+// Fixed nominal output: changing components requires a new electrical review.
+// Original copper geometry, dimensions in mm; no vendor CAD assets are embedded.
+function TwoPadFootprint({
+  padWidth,
+  padHeight,
+  pitch,
+  width,
+  height,
+}: {
+  padWidth: number
+  padHeight: number
+  pitch: number
+  width: number
+  height: number
+}) {
+  return (
+    <footprint>
+      <smtpad
+        portHints={["pin1"]}
+        pcbX={-pitch / 2}
+        pcbY={0}
+        width={padWidth}
+        height={padHeight}
+        shape="rect"
+      />
+      <smtpad
+        portHints={["pin2"]}
+        pcbX={pitch / 2}
+        pcbY={0}
+        width={padWidth}
+        height={padHeight}
+        shape="rect"
+      />
+      <courtyardrect width={width} height={height} />
+    </footprint>
+  )
+}
+
+// Mechanical body envelopes only, authored from datasheet dimensions; no vendor model files.
+function getBodyModel({
+  width,
+  length,
+  height,
+  color = [0.12, 0.12, 0.14],
+}: {
+  width: number
+  length: number
+  height: number
+  color?: [number, number, number]
+}) {
+  return {
+    jscad: {
+      type: "colorize",
+      color,
+      shape: {
+        type: "cube",
+        size: [width, length, height],
+        center: [0, 0, height / 2],
+      },
+    },
+  }
+}
+
 export default function PowerSupply() {
   return (
-    <board width="60mm" height="40mm" pcbDisabled>
+    <board width="56mm" height="46mm" layers={2} defaultTraceWidth="0.25mm">
+      <schematicsheet name="Power" />
+      <net name="VIN" isPowerNet nominalTraceWidth="0.8mm" />
+      <net name="VOUT" isPowerNet nominalTraceWidth="0.8mm" />
+      <net name="GND" isGroundNet nominalTraceWidth="0.8mm" />
+      <net name="SW" isPowerNet nominalTraceWidth="0.8mm" />
+      <copperpour
+        layer="top"
+        connectsTo="net.GND"
+        clearance="0.2mm"
+        boardEdgeMargin="0.5mm"
+        useThermalReliefs={false}
+      />
+      <copperpour
+        layer="bottom"
+        connectsTo="net.GND"
+        clearance="0.2mm"
+        boardEdgeMargin="0.5mm"
+        useThermalReliefs={false}
+      />
+      <via
+        name="GND1"
+        pcbX={-0.65}
+        pcbY={-1}
+        holeDiameter="0.3mm"
+        outerDiameter="0.6mm"
+        fromLayer="top"
+        toLayer="bottom"
+        connectsTo="net.GND"
+      />
+      <via
+        name="GND2"
+        pcbX={0.65}
+        pcbY={-1}
+        holeDiameter="0.3mm"
+        outerDiameter="0.6mm"
+        fromLayer="top"
+        toLayer="bottom"
+        connectsTo="net.GND"
+      />
+      <via
+        name="GND3"
+        pcbX={-0.65}
+        pcbY={1}
+        holeDiameter="0.3mm"
+        outerDiameter="0.6mm"
+        fromLayer="top"
+        toLayer="bottom"
+        connectsTo="net.GND"
+      />
+      <via
+        name="GND4"
+        pcbX={0.65}
+        pcbY={1}
+        holeDiameter="0.3mm"
+        outerDiameter="0.6mm"
+        fromLayer="top"
+        toLayer="bottom"
+        connectsTo="net.GND"
+      />
+
       <chip
         schWidth={2.4}
         schHeight={2}
-        schPinSpacing={0.45}
         name="U1"
+        cadModel={getBodyModel({ width: 3.9, length: 4.9, height: 1.75 })}
+        pcbX={0}
+        pcbY={0}
+        pcbRotation={0}
         manufacturerPartNumber="TPS5430DDAR"
+        schSheetName="Power"
+        pinAttributes={{
+          pin1: { isPassive: true },
+          pin2: { doNotConnect: true },
+          pin3: { doNotConnect: true },
+          pin4: { isInput: true },
+          pin5: { isInput: true },
+          pin6: { requiresGround: true },
+          pin7: { requiresPower: true, isInput: true },
+          pin8: { isOutput: true },
+          pin9: { requiresGround: true },
+        }}
         pinLabels={{
           pin1: "BOOT",
           pin2: "NC2",
@@ -36,6 +172,7 @@ export default function PowerSupply() {
         }}
         footprint={
           <footprint>
+            <courtyardrect width={7.5} height={5.5} />
             <smtpad
               portHints={["pin1"]}
               pcbX={-2.7}
@@ -113,38 +250,116 @@ export default function PowerSupply() {
       />
       <capacitor
         name="C1"
+        cadModel={getBodyModel({
+          width: 4.5,
+          length: 3.2,
+          height: 2,
+          color: [0.55, 0.4, 0.22],
+        })}
+        pcbX={8}
+        pcbY={-3.5}
+        pcbRotation={0}
         capacitance="4.7uF"
-        footprint="1812"
+        manufacturerPartNumber="C4532X7R1H475K200KB"
+        maxVoltageRating="50V"
+        datasheetUrl="https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C4532X7R1H475K200KB"
+        footprint={
+          <TwoPadFootprint
+            padWidth={1.3}
+            padHeight={3}
+            pitch={4.7}
+            width={6.5}
+            height={4.1}
+          />
+        }
         schX={-3.9}
         schY={2}
         schRotation={270}
       />
       <capacitor
         name="C4"
+        cadModel={getBodyModel({
+          width: 4.5,
+          length: 3.2,
+          height: 2,
+          color: [0.55, 0.4, 0.22],
+        })}
+        pcbX={8}
+        pcbY={-8.5}
+        pcbRotation={0}
         capacitance="4.7uF"
-        footprint="1812"
+        manufacturerPartNumber="C4532X7R1H475K200KB"
+        maxVoltageRating="50V"
+        datasheetUrl="https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C4532X7R1H475K200KB"
+        footprint={
+          <TwoPadFootprint
+            padWidth={1.3}
+            padHeight={3}
+            pitch={4.7}
+            width={6.5}
+            height={4.1}
+          />
+        }
         schX={-5.85}
         schY={2}
         schRotation={270}
       />
       <capacitor
         name="C2"
+        cadModel={getBodyModel({
+          width: 1.6,
+          length: 0.8,
+          height: 0.8,
+          color: [0.55, 0.4, 0.22],
+        })}
+        pcbX={-0.5}
+        pcbY={4.5}
+        pcbRotation={0}
         capacitance="10nF"
-        footprint="0603"
+        manufacturerPartNumber="C1608X7R1H103K080AA"
+        maxVoltageRating="50V"
+        datasheetUrl="https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H103K080AA"
+        footprint={
+          <TwoPadFootprint
+            padWidth={0.7}
+            padHeight={0.7}
+            pitch={1.4}
+            width={2.3}
+            height={1.4}
+          />
+        }
         schX={2.6}
         schY={4}
         schRotation={270}
       />
       <inductor
         name="L1"
+        cadModel={getBodyModel({ width: 12.3, length: 12.3, height: 8 })}
+        pcbX={7.8}
+        pcbY={14}
+        pcbRotation={90}
+        manufacturerPartNumber="MSS1278-223MLD"
+        maxCurrentRating="4A"
+        datasheetUrl="https://www.coilcraft.com/getmedia/6eb5ea38-40e4-41a6-9f92-3cdf8e907dcd/mss1278.pdf"
         inductance="22uH"
-        footprint="1210"
+        footprint={
+          <TwoPadFootprint
+            padWidth={4}
+            padHeight={5.5}
+            pitch={8.5}
+            width={12.8}
+            height={12.8}
+          />
+        }
         schX={4.55}
         schY={4}
         schRotation={0}
       />
       <diode
         name="D1"
+        pcbX={6}
+        pcbY={4.8}
+        pcbRotation={0}
         schottky
         manufacturerPartNumber="B340A"
         footprint="sma"
@@ -154,24 +369,75 @@ export default function PowerSupply() {
       />
       <capacitor
         name="C3"
+        cadModel={getBodyModel({
+          width: 7.3,
+          length: 4.3,
+          height: 3.8,
+          color: [0.25, 0.22, 0.18],
+        })}
+        pcbX={19}
+        pcbY={14}
+        pcbRotation={0}
         capacitance="220uF"
-        footprint="2917_p6.2_pw2_ph4"
+        manufacturerPartNumber="10TPB220M"
+        maxVoltageRating="10V"
+        datasheetUrl="https://na.industrial.panasonic.com/products/capacitors/polymer-capacitors/series/13175/model/13243"
+        polarized
+        footprint={
+          <TwoPadFootprint
+            padWidth={2}
+            padHeight={2.8}
+            pitch={6.2}
+            width={8.7}
+            height={4.8}
+          />
+        }
         schX={6.5}
         schY={1}
         schRotation={270}
       />
       <resistor
         name="R1"
+        cadModel={getBodyModel({ width: 1.55, length: 0.85, height: 0.45 })}
+        pcbX={-5}
+        pcbY={-4.8}
+        pcbRotation={90}
         resistance="10k"
-        footprint="0603"
+        tolerance="1%"
+        manufacturerPartNumber="CRCW060310K0FKEA"
+        datasheetUrl="https://www.vishay.com/docs/20035/dcrcwe3.pdf"
+        footprint={
+          <TwoPadFootprint
+            padWidth={0.9}
+            padHeight={0.95}
+            pitch={1.55}
+            width={3}
+            height={1.7}
+          />
+        }
         schX={3.9}
         schY={-1}
         schRotation={270}
       />
       <resistor
         name="R2"
+        cadModel={getBodyModel({ width: 1.55, length: 0.85, height: 0.45 })}
+        pcbX={-5}
+        pcbY={-8.5}
+        pcbRotation={90}
         resistance="3.24k"
-        footprint="0603"
+        tolerance="1%"
+        manufacturerPartNumber="CRCW06033K24FKEA"
+        datasheetUrl="https://www.vishay.com/docs/20035/dcrcwe3.pdf"
+        footprint={
+          <TwoPadFootprint
+            padWidth={0.9}
+            padHeight={0.95}
+            pitch={1.55}
+            width={3}
+            height={1.7}
+          />
+        }
         schX={3.9}
         schY={-4}
         schRotation={270}

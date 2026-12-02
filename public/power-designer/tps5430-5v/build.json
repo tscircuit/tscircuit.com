@@ -1,10 +1,11 @@
 {
-  "sourceSha256": "c4878751d3804f1059ab66b1a0f24d00db24c2da9ecd0a11091b00cb6782d241",
+  "sourceSha256": "aba9f7c122a09f347683349cf93365f5188ac78897040753ebf7f7da42a7b61c",
   "renderer": {
     "type": "source_project_metadata",
     "source_project_metadata_id": "source_project_metadata_0",
     "software_used_string": "@tscircuit/core@0.0.2293"
   },
   "sourceConnectionsChecked": 22,
-  "schematicOnly": true
+  "componentsChecked": 9,
+  "drcIssueCount": 0
 }

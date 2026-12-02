@@ -41,6 +41,13 @@ export function getCircuitPreviewViews(circuitJson: AnyCircuitElement[]) {
         circuitJson.some((element) => element.type === "cad_component"),
     },
     {
+      id: "bom",
+      label: "BOM",
+      available: circuitJson.some(
+        (element) => element.type === "source_component",
+      ),
+    },
+    {
       id: "simulation",
       label: "Simulation",
       available: circuitJson.some(

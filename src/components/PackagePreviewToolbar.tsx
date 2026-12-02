@@ -25,7 +25,7 @@ export function PackagePreviewToolbar({
   return (
     <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
       <div
-        className="flex gap-1 rounded-md bg-gray-100 p-1"
+        className="flex flex-wrap gap-1 rounded-md bg-gray-100 p-1"
         role="group"
         aria-label="Circuit view"
       >

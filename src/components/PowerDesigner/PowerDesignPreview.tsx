@@ -2,6 +2,7 @@ import { PackagePreviewProvider } from "@/components/PackagePreviewScope"
 import { PackagePreviewToolbar } from "@/components/PackagePreviewToolbar"
 import { PackageCircuitPreview } from "@/components/ViewPackagePage/components/package-circuit-preview"
 import { KeepMountedView } from "@/components/ViewPackagePage/components/keep-mounted-view"
+import BOMView from "@/components/ViewPackagePage/components/tab-views/bom-view"
 import { Button } from "@/components/ui/button"
 import { getCircuitPreviewViews } from "@/lib/get-circuit-preview-views"
 import {
@@ -114,6 +115,9 @@ export default function PowerDesignPreview({
           value={{ circuitJson: artifacts.data.circuitJson }}
         >
           <PackageCircuitPreview view={view} />
+          <KeepMountedView active={view === "bom"}>
+            <BOMView />
+          </KeepMountedView>
           <KeepMountedView active={view === "simulation"}>
             <AnalogSimulationViewer
               circuitJson={artifacts.data.circuitJson}

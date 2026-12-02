@@ -79,15 +79,22 @@ for (const viewport of [
     expect(await getFormGeometry(page)).toEqual(formGeometry)
     expect(await getPreviewGeometry(page)).toEqual(previewGeometry)
 
-    for (const view of ["PCB", "Schematic"]) {
+    for (const view of ["PCB", "BOM", "Schematic"]) {
       await page.getByRole("button", { name: view, exact: true }).click()
       expect(await getFormGeometry(page)).toEqual(formGeometry)
       expect(await getPreviewGeometry(page)).toEqual(previewGeometry)
+      expect(
+        await page.evaluate(
+          () =>
+            document.documentElement.scrollWidth <=
+            document.documentElement.clientWidth,
+        ),
+      ).toBe(true)
     }
 
-    await page
-      .getByRole("combobox", { name: "Preset", exact: true })
-      .selectOption("battery-3v3")
+    await page.getByLabel("Input minimum (V)").fill("3.7")
+    await page.getByLabel("Input maximum (V)").fill("4.2")
+    await page.getByRole("button", { name: "Find circuits" }).click()
     await expect(
       page.getByRole("heading", { name: "2 matching designs", exact: true }),
     ).toBeVisible()
@@ -113,9 +120,10 @@ for (const viewport of [
       "minimum must be less than or equal",
     )
     expect(await getFormGeometry(page)).toEqual(formGeometry)
-    await page
-      .getByRole("combobox", { name: "Preset", exact: true })
-      .selectOption("12v-5v")
+    await page.getByLabel("Input minimum (V)").fill("10")
+    await page.getByLabel("Input maximum (V)").fill("14")
+    await page.getByLabel("Output voltage (V)", { exact: true }).fill("5")
+    await page.getByRole("button", { name: "Find circuits" }).click()
     await expect(
       page.getByRole("heading", { name: "1 matching design", exact: true }),
     ).toBeVisible()
