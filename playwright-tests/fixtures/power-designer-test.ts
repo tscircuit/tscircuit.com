@@ -24,6 +24,7 @@ export const test = base.extend({
       })
     }
     await use(page)
-    await page.unrouteAll({ behavior: "wait" })
+    // Navigation may cancel a font/CDN request after the UI assertions finish.
+    await page.unrouteAll({ behavior: "ignoreErrors" })
   },
 })
