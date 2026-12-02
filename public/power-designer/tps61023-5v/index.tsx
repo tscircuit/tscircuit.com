@@ -7,6 +7,9 @@ export default function PowerSupply() {
   return (
     <board width="60mm" height="40mm" pcbDisabled>
       <chip
+        schWidth={2.4}
+        schHeight={2}
+        schPinSpacing={0.45}
         name="U1"
         manufacturerPartNumber="TPS61023DRLR"
         pinLabels={{
@@ -19,7 +22,10 @@ export default function PowerSupply() {
         }}
         schPinArrangement={{
           leftSide: { pins: ["VIN", "EN"], direction: "top-to-bottom" },
-          rightSide: { pins: ["SW", "VOUT", "FB"], direction: "top-to-bottom" },
+          rightSide: {
+            pins: ["SW", "VOUT", "FB"],
+            direction: "top-to-bottom",
+          },
           bottomSide: { pins: ["GND"], direction: "left-to-right" },
         }}
         footprint={
@@ -79,7 +85,7 @@ export default function PowerSupply() {
         name="C1"
         capacitance="10uF"
         footprint="0603"
-        schX={-6}
+        schX={-3.9}
         schY={0}
         schRotation={270}
       />
@@ -87,7 +93,7 @@ export default function PowerSupply() {
         name="L1"
         inductance="1uH"
         footprint="1210"
-        schX={0}
+        schX={0.0}
         schY={4}
         schRotation={0}
       />
@@ -95,7 +101,7 @@ export default function PowerSupply() {
         name="C2"
         capacitance="22uF"
         footprint="0805"
-        schX={9}
+        schX={5.85}
         schY={2}
         schRotation={270}
       />
@@ -103,7 +109,7 @@ export default function PowerSupply() {
         name="C3"
         capacitance="22uF"
         footprint="0805"
-        schX={12}
+        schX={7.8}
         schY={2}
         schRotation={270}
       />
@@ -111,7 +117,7 @@ export default function PowerSupply() {
         name="R1"
         resistance="732k"
         footprint="0603"
-        schX={5}
+        schX={3.25}
         schY={0}
         schRotation={270}
       />
@@ -119,7 +125,7 @@ export default function PowerSupply() {
         name="R2"
         resistance="100k"
         footprint="0603"
-        schX={5}
+        schX={3.25}
         schY={-3}
         schRotation={270}
       />

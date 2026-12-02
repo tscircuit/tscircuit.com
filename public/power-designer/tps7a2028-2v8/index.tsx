@@ -7,6 +7,9 @@ export default function PowerSupply() {
   return (
     <board width="60mm" height="40mm" pcbDisabled>
       <chip
+        schWidth={2.4}
+        schHeight={2}
+        schPinSpacing={0.45}
         name="U1"
         manufacturerPartNumber="TPS7A2028PDBVR"
         pinLabels={{
@@ -70,7 +73,7 @@ export default function PowerSupply() {
         name="C1"
         capacitance="1uF"
         footprint="0603"
-        schX={-5}
+        schX={-3.25}
         schY={0}
         schRotation={270}
       />
@@ -78,7 +81,7 @@ export default function PowerSupply() {
         name="C2"
         capacitance="1uF"
         footprint="0603"
-        schX={5}
+        schX={3.25}
         schY={0}
         schRotation={270}
       />

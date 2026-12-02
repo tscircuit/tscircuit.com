@@ -8,8 +8,12 @@ import { useCurrentPackageCircuitJson } from "../../hooks/use-current-package-ci
 
 export default function SchematicView({
   controller,
+  height = 620,
+  clickToInteractEnabled = true,
 }: {
   controller?: SchematicViewerController
+  height?: number | string
+  clickToInteractEnabled?: boolean
 }) {
   const { circuitJson, isLoading, error } = useCurrentPackageCircuitJson()
   const changes = usePackagePreviewChanges()
@@ -43,16 +47,16 @@ export default function SchematicView({
   }
 
   return (
-    <div className="h-[620px]">
+    <div style={{ height }}>
       <SchematicViewer
         controller={controller}
         disableGroups
-        clickToInteractEnabled
+        clickToInteractEnabled={clickToInteractEnabled}
         circuitJson={viewerCircuit}
         highlightedSchematicComponentIds={changes?.schematicComponentIds}
         highlightedSchematicTextIds={changes?.schematicTextIds}
         containerStyle={{
-          height: 620,
+          height,
         }}
       />
     </div>

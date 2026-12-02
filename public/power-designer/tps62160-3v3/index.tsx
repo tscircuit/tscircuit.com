@@ -7,6 +7,9 @@ export default function PowerSupply() {
   return (
     <board width="60mm" height="40mm" pcbDisabled>
       <chip
+        schWidth={2.4}
+        schHeight={2}
+        schPinSpacing={0.45}
         name="U1"
         manufacturerPartNumber="TPS62160DSGR"
         pinLabels={{
@@ -22,7 +25,10 @@ export default function PowerSupply() {
         }}
         schPinArrangement={{
           leftSide: { pins: ["VIN", "EN", "PG"], direction: "top-to-bottom" },
-          rightSide: { pins: ["SW", "VOS", "FB"], direction: "top-to-bottom" },
+          rightSide: {
+            pins: ["SW", "VOS", "FB"],
+            direction: "top-to-bottom",
+          },
           bottomSide: {
             pins: ["PGND", "AGND", "EP"],
             direction: "left-to-right",
@@ -109,7 +115,7 @@ export default function PowerSupply() {
         name="C1"
         capacitance="10uF"
         footprint="0805"
-        schX={-7}
+        schX={-4.55}
         schY={2}
         schRotation={270}
       />
@@ -117,7 +123,7 @@ export default function PowerSupply() {
         name="C5"
         capacitance="68uF"
         footprint="2512"
-        schX={-10}
+        schX={-6.5}
         schY={2}
         schRotation={270}
       />
@@ -125,7 +131,7 @@ export default function PowerSupply() {
         name="L1"
         inductance="2.2uH"
         footprint="1206"
-        schX={4}
+        schX={2.6}
         schY={4}
         schRotation={0}
       />
@@ -133,7 +139,7 @@ export default function PowerSupply() {
         name="C2"
         capacitance="22uF"
         footprint="0805"
-        schX={9}
+        schX={5.85}
         schY={2}
         schRotation={270}
       />
@@ -141,7 +147,7 @@ export default function PowerSupply() {
         name="R1"
         resistance="1.21M"
         footprint="0603"
-        schX={5}
+        schX={3.25}
         schY={0}
         schRotation={270}
       />
@@ -149,7 +155,7 @@ export default function PowerSupply() {
         name="R2"
         resistance="383k"
         footprint="0603"
-        schX={5}
+        schX={3.25}
         schY={-3}
         schRotation={270}
       />
@@ -157,7 +163,7 @@ export default function PowerSupply() {
         name="R3"
         resistance="100k"
         footprint="0603"
-        schX={-5}
+        schX={-3.25}
         schY={-3}
         schRotation={270}
       />

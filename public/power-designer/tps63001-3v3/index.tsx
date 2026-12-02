@@ -7,6 +7,9 @@ export default function PowerSupply() {
   return (
     <board width="60mm" height="40mm" pcbDisabled>
       <chip
+        schWidth={2.4}
+        schHeight={2}
+        schPinSpacing={0.45}
         name="U1"
         manufacturerPartNumber="TPS63001DRCR"
         pinLabels={{
@@ -133,7 +136,7 @@ export default function PowerSupply() {
         name="C1"
         capacitance="10uF"
         footprint="0603"
-        schX={-10}
+        schX={-6.5}
         schY={2}
         schRotation={270}
       />
@@ -141,7 +144,7 @@ export default function PowerSupply() {
         name="R3"
         resistance="100"
         footprint="0603"
-        schX={-6}
+        schX={-3.9}
         schY={2}
         schRotation={270}
       />
@@ -149,7 +152,7 @@ export default function PowerSupply() {
         name="C3"
         capacitance="100nF"
         footprint="0603"
-        schX={-6}
+        schX={-3.9}
         schY={-2}
         schRotation={270}
       />
@@ -157,7 +160,7 @@ export default function PowerSupply() {
         name="L1"
         inductance="2.2uH"
         footprint="1612_p3_pw1.2_ph3.6"
-        schX={3}
+        schX={1.95}
         schY={4}
         schRotation={0}
       />
@@ -165,7 +168,7 @@ export default function PowerSupply() {
         name="C2"
         capacitance="10uF"
         footprint="0603"
-        schX={8}
+        schX={5.2}
         schY={2}
         schRotation={270}
       />
@@ -173,7 +176,7 @@ export default function PowerSupply() {
         name="C4"
         capacitance="10uF"
         footprint="0603"
-        schX={11}
+        schX={7.15}
         schY={2}
         schRotation={270}
       />

@@ -1,13 +1,20 @@
 import { PackagePreviewProvider } from "@/components/PackagePreviewScope"
 import SchematicView from "@/components/ViewPackagePage/components/tab-views/schematic-view"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog"
+import { Copy, Download, ExternalLink, Maximize2 } from "lucide-react"
 import {
   getPowerDesignArtifactPaths,
   type PowerDesign,
 } from "@/lib/power-designer/catalog"
 import type { AnyCircuitElement } from "circuit-json"
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { useQuery } from "react-query"
 import { Link } from "wouter"
 
@@ -42,43 +49,35 @@ export default function PowerDesignPreview({
     },
   )
   const [copyStatus, setCopyStatus] = useState("")
-  useEffect(() => {
-    document
-      .getElementById("design-preview")
-      ?.scrollIntoView({ block: "start" })
-  }, [design.id])
   const paths = getPowerDesignArtifactPaths(design.id)
   return (
-    <Card id="design-preview" aria-labelledby="design-preview-heading">
-      <CardHeader>
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <CardTitle id="design-preview-heading">
-            {design.chip} · {design.title}
-          </CardTitle>
-          <Link
-            href="/power-designer"
-            className="text-sm text-blue-600 hover:underline"
+    <section
+      id="design-preview"
+      aria-labelledby="design-preview-heading"
+      className="min-w-0 overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-4 px-5 py-4">
+        <div>
+          <h2
+            id="design-preview-heading"
+            className="text-lg font-semibold tracking-tight text-slate-900"
           >
-            Close preview
-          </Link>
+            {design.chip}
+          </h2>
+          <p className="mt-0.5 text-xs text-slate-500">{design.title}</p>
         </div>
-        <p className="text-sm text-gray-600">
-          Editable schematic · fixed nominal output
-        </p>
-      </CardHeader>
-      <CardContent className="space-y-4">
-        <p className="text-sm text-gray-600">{design.circuitNote}</p>
-        <p className="text-sm text-gray-600">{design.scopeNote}</p>
-        <a
-          href={design.sourceUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="block text-sm text-blue-600 hover:underline"
-        >
-          Official design source: {design.sourceSection} ↗
-        </a>
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex items-center gap-2">
+          <a
+            href={paths.source}
+            download={`${design.id}.tsx`}
+            aria-label="Download TSX"
+            title="Download TSX"
+            className="rounded-md border border-slate-200 p-2.5 text-slate-500 hover:bg-slate-50"
+          >
+            <Download className="h-4 w-4" aria-hidden="true" />
+          </a>
           <Button
+            className="gap-2 bg-blue-600 hover:bg-blue-700"
             disabled={!artifacts.data}
             onClick={async () => {
               try {
@@ -86,77 +85,158 @@ export default function PowerDesignPreview({
                 setCopyStatus("TSX copied")
               } catch {
                 setCopyStatus(
-                  "Clipboard unavailable. Download TSX or copy the source below.",
+                  "Clipboard unavailable. Download TSX or copy from the Source tab.",
                 )
               }
             }}
           >
+            <Copy className="h-3.5 w-3.5" aria-hidden="true" />
             Copy TSX
           </Button>
-          <a
-            href={paths.source}
-            download={`${design.id}.tsx`}
-            className="text-sm text-blue-600 hover:underline"
-          >
-            Download TSX
-          </a>
-          <a
-            href={paths.schematic}
-            download
-            className="text-sm text-blue-600 hover:underline"
-          >
-            Download SVG
-          </a>
-          <Link
-            href={`/datasheets/${design.chip}`}
-            className="text-sm text-blue-600 hover:underline"
-          >
-            Datasheet lookup
-          </Link>
-          <Link
-            href={`/datasheets/${design.chip}/reference-designs`}
-            className="text-sm text-blue-600 hover:underline"
-          >
-            Public reference packages
-          </Link>
         </div>
-        <p role="status" className="text-sm text-gray-600">
-          {copyStatus}
-        </p>
-        <p className="rounded-md bg-slate-50 p-3 text-sm text-gray-600">
-          Schematic selection demo. Nominal limits come from the linked example;
-          they are not measured performance of this transcription. PCB layout,
-          component ratings, thermal design and hardware validation remain
-          required. Chip pad geometry is included; passive footprints are
-          illustrative.
-        </p>
+      </div>
+      <p
+        role="status"
+        className={
+          copyStatus
+            ? "border-t border-blue-100 bg-blue-50 px-5 py-2 text-xs text-blue-700"
+            : "sr-only"
+        }
+      >
+        {copyStatus}
+      </p>
+      <Tabs defaultValue="schematic" className="w-full">
+        <div className="flex items-center justify-between gap-3 border-y border-slate-200 bg-slate-50/70 px-4 py-2">
+          <TabsList className="h-8 bg-transparent p-0">
+            <TabsTrigger value="schematic" className="text-xs">
+              Schematic
+            </TabsTrigger>
+            <TabsTrigger value="source" className="text-xs">
+              Source
+            </TabsTrigger>
+            <TabsTrigger value="notes" className="text-xs">
+              Design notes
+            </TabsTrigger>
+          </TabsList>
+          <Dialog>
+            <DialogTrigger asChild>
+              <Button
+                variant="ghost"
+                size="sm"
+                disabled={!artifacts.data}
+                className="h-8 gap-1.5 px-2 text-xs text-slate-500"
+                aria-label="Expand schematic"
+              >
+                <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
+                <span className="hidden sm:inline">Expand</span>
+              </Button>
+            </DialogTrigger>
+            <DialogContent
+              aria-describedby={undefined}
+              className="block w-[96vw] max-w-[96vw] overflow-hidden p-0 md:max-w-[96vw]"
+            >
+              <DialogTitle className="border-b px-5 py-4 text-base">
+                {design.chip} schematic
+              </DialogTitle>
+              {artifacts.data && (
+                <PackagePreviewProvider
+                  value={{ circuitJson: artifacts.data.circuitJson }}
+                >
+                  <SchematicView
+                    height="calc(90dvh - 57px)"
+                    clickToInteractEnabled={false}
+                  />
+                </PackagePreviewProvider>
+              )}
+            </DialogContent>
+          </Dialog>
+        </div>
         {artifacts.isError ? (
-          <div role="alert">
+          <div role="alert" className="space-y-4 p-6 text-sm">
             <p>Unable to load the circuit preview.</p>
             <Button variant="outline" onClick={() => artifacts.refetch()}>
               Retry preview
             </Button>
           </div>
         ) : !artifacts.data ? (
-          <p role="status">Loading circuit preview…</p>
+          <p className="flex h-[460px] items-center justify-center text-sm text-slate-400">
+            Loading circuit preview…
+          </p>
         ) : (
           <>
-            <PackagePreviewProvider
-              value={{ circuitJson: artifacts.data.circuitJson }}
-            >
-              <SchematicView />
-            </PackagePreviewProvider>
-            <details>
-              <summary className="cursor-pointer text-sm font-medium">
-                View editable TSX
-              </summary>
-              <pre className="mt-3 max-h-96 overflow-auto rounded-md bg-slate-950 p-4 text-xs text-slate-50">
+            <TabsContent value="schematic" className="mt-0">
+              <PackagePreviewProvider
+                value={{ circuitJson: artifacts.data.circuitJson }}
+              >
+                <SchematicView height={460} clickToInteractEnabled={false} />
+              </PackagePreviewProvider>
+            </TabsContent>
+            <TabsContent value="source" className="mt-0">
+              <pre className="h-[460px] overflow-auto bg-slate-950 p-5 text-xs leading-6 text-slate-100">
                 <code>{artifacts.data.source}</code>
               </pre>
-            </details>
+            </TabsContent>
+            <TabsContent
+              value="notes"
+              className="m-0 min-h-[460px] space-y-6 p-5 text-sm leading-6 text-slate-600"
+            >
+              <div>
+                <h3 className="mb-1 font-medium text-slate-900">
+                  Circuit implementation
+                </h3>
+                <p>{design.circuitNote}</p>
+              </div>
+              <div>
+                <h3 className="mb-1 font-medium text-slate-900">
+                  Documented operating range
+                </h3>
+                <p>{design.scopeNote}</p>
+              </div>
+              <div>
+                <h3 className="mb-1 font-medium text-slate-900">
+                  Before building hardware
+                </h3>
+                <p>
+                  Limits describe the linked design example, not measured
+                  performance of this transcription. PCB layout, component
+                  ratings, thermal design and hardware validation remain
+                  required. Chip pad geometry is included; passive footprints
+                  are illustrative.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs text-blue-600">
+                <a href={paths.schematic} download className="hover:underline">
+                  Download SVG
+                </a>
+                <Link
+                  href={`/datasheets/${design.chip}`}
+                  className="hover:underline"
+                >
+                  Datasheet lookup
+                </Link>
+                <Link
+                  href={`/datasheets/${design.chip}/reference-designs`}
+                  className="hover:underline"
+                >
+                  Public reference packages
+                </Link>
+              </div>
+            </TabsContent>
           </>
         )}
-      </CardContent>
-    </Card>
+      </Tabs>
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 px-5 py-3 text-[11px] text-slate-400">
+        <a
+          href={design.sourceUrl}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex min-w-0 items-center gap-1.5 text-slate-500 hover:text-blue-600"
+        >
+          <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
+          <span>Official design source: {design.sourceSection}</span>
+        </a>
+        <span>Schematic reference · hardware review required</span>
+      </div>
+    </section>
   )
 }

@@ -4,6 +4,12 @@
 
 The form checks the entire requested input window, a fixed nominal output, and maximum load against five curated examples. Bounds are inclusive. It returns every match in catalog order, without performance ranking. An unsupported output or input/load outside an example's envelope produces an honest no-match and per-design reasons. The four fields describe nominal DC requirements, not output tolerance, transients, ambient temperature, efficiency or ripple guarantees.
 
+## Workspace UI
+
+The compact requirements panel includes three example presets. A single circuit list switches between matches and the complete catalog; the selected schematic stays beside it on desktop. Selecting a circuit updates the shareable detail URL. Copy TSX and Download TSX remain beside the title, while Source and Design notes tabs hold the longer content. Expand opens the same shared viewer in an accessible dialog with Escape and focus restoration. Mobile uses paired fields and a bounded circuit list. Editing a field clears stale match explanations. Browsing an excluded example shows the exact mismatch reasons.
+
+The five schematic sources use tighter horizontal spacing and larger chip symbols. Only schematic geometry changed; component values, numeric pin maps, footprints, matching limits and all 94 connectivity contracts are preserved.
+
 ## Electrical source review
 
 These are original, editable tscircuit transcriptions. No vendor schematic images, CAD files, models, or simulation assets are redistributed. The SVGs are generated from the TSX in this PR. Limits describe the cited circuit example, not the chip's absolute maximum ratings and not measured performance of these transcriptions.
@@ -63,12 +69,8 @@ bunx playwright test playwright-tests/power-designer.spec.ts
 
 No hardware, fabrication, simulation, efficiency, cost, availability or EMC/thermal validation is claimed. An engineer must review real component ratings/derating, land patterns, layout, startup, compensation and thermal behavior before building hardware.
 
-## Deployed verification (2026-12-02)
+## Verification
 
-[Open the verified PR preview](https://tscircuit-cz17nppxq-tscircuit.vercel.app/power-designer). Vercel deployment `7v7WCex7duTf2fdGKq5JvCfJnvXo` built implementation commit `b3d4023d66416cebc845b1a10e9a61b75e3a3345`. Later changes only document verification and allow the static host's `index.tsx` download filename; application code and circuit artifacts are unchanged.
+The browser suite starts at `/power-designer` and covers matching, no-match, inclusive boundaries, invalid and edited inputs, all five circuit previews, direct-link reloads, exact TSX clipboard/download contents, Source and Design notes, failed artifact retry, single-list filtering, explicit mismatch reasons, expanded-view Escape/focus restoration, mobile overflow and noindex headers. The two existing reference-design browser tests protect the reused path. Circuit rebuilds reject errors and verify every pin-to-net contract; unit tests check source hashes, pin maps and chip pad geometry.
 
-The route returned anonymous HTTP 200 with `X-Robots-Tag: noindex, nofollow`. Shared Chrome directly exercised requirements submission, the match explanation, the TPS62160 schematic and Copy TSX. All 20 deployed source, Circuit JSON, SVG and provenance files matched the checked-in files byte for byte.
-
-The eight browser tests also passed against the deployed application through a loopback-only test forwarder. That forwarder fetched this Vercel deployment using the environment's HTTPS proxy and provided CA with TLS verification enabled. The fresh headless Chromium process could not directly trust that proxy's certificate; direct shared Chrome worked. The replay covered all five rendered details, clipboard and downloaded-file equality, matching/no-match/boundaries, reload, recovery and mobile entry. Vercel's attachment header names downloads `index.tsx`, which is accepted alongside the link's suggested design-specific filename; file-content equality is always required.
-
-Local validation: full production build, TypeScript, Biome, 448 passing Bun tests (5 skipped), the eight demo browser tests, and both existing reference-design browser tests. GitHub's type, format and Bun checks passed for the implementation commit. No production publish or merge was performed.
+The previous preview was verified anonymously on 2026-12-02. The workspace redesign is verified on the replacement deployment recorded in the PR. These are demo-only checked-in artifacts; none are registered on production.

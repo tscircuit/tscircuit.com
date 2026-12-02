@@ -651,6 +651,14 @@
     "message": "All pins on U1 are underspecified (no pinAttributes set)"
   },
   {
+    "type": "source_property_ignored_warning",
+    "source_property_ignored_warning_id": "source_property_ignored_warning_0",
+    "source_component_id": "source_component_0",
+    "property_name": "schPinSpacing",
+    "error_type": "source_property_ignored_warning",
+    "message": "schPinSpacing is deprecated and will be ignored. Pin spacing is always 0.2."
+  },
+  {
     "type": "schematic_component",
     "schematic_component_id": "schematic_component_0",
     "center": {
@@ -659,8 +667,8 @@
     },
     "rotation": 0,
     "size": {
-      "width": 1.8000000000000003,
-      "height": 1
+      "width": 2.4,
+      "height": 2
     },
     "port_arrangement": {
       "left_side": {
@@ -701,8 +709,8 @@
     "anchor": "left",
     "rotation": 0,
     "position": {
-      "x": -0.9000000000000001,
-      "y": 0.85
+      "x": -1.2,
+      "y": 1.35
     },
     "color": "#006464",
     "font_size": 0.18
@@ -715,8 +723,8 @@
     "anchor": "left",
     "rotation": 0,
     "position": {
-      "x": -0.9000000000000001,
-      "y": 1.05
+      "x": -1.2,
+      "y": 1.55
     },
     "color": "#006464",
     "font_size": 0.18
@@ -725,7 +733,7 @@
     "type": "schematic_component",
     "schematic_component_id": "schematic_component_1",
     "center": {
-      "x": -10,
+      "x": -6.5,
       "y": 2
     },
     "size": {
@@ -742,7 +750,7 @@
     "type": "schematic_component",
     "schematic_component_id": "schematic_component_2",
     "center": {
-      "x": -6,
+      "x": -3.9,
       "y": 2
     },
     "size": {
@@ -759,7 +767,7 @@
     "type": "schematic_component",
     "schematic_component_id": "schematic_component_3",
     "center": {
-      "x": -6,
+      "x": -3.9,
       "y": -2
     },
     "size": {
@@ -776,7 +784,7 @@
     "type": "schematic_component",
     "schematic_component_id": "schematic_component_4",
     "center": {
-      "x": 3,
+      "x": 1.95,
       "y": 4
     },
     "size": {
@@ -793,7 +801,7 @@
     "type": "schematic_component",
     "schematic_component_id": "schematic_component_5",
     "center": {
-      "x": 8,
+      "x": 5.2,
       "y": 2
     },
     "size": {
@@ -810,7 +818,7 @@
     "type": "schematic_component",
     "schematic_component_id": "schematic_component_6",
     "center": {
-      "x": 11,
+      "x": 7.15,
       "y": 2
     },
     "size": {
@@ -844,7 +852,7 @@
     "schematic_port_id": "schematic_port_0",
     "schematic_component_id": "schematic_component_0",
     "center": {
-      "x": 1.3000000000000003,
+      "x": 1.6,
       "y": -0.10000000000000003
     },
     "source_port_id": "source_port_0",
@@ -861,7 +869,7 @@
     "schematic_port_id": "schematic_port_1",
     "schematic_component_id": "schematic_component_0",
     "center": {
-      "x": 1.3000000000000003,
+      "x": 1.6,
       "y": 0.09999999999999998
     },
     "source_port_id": "source_port_1",
@@ -879,7 +887,7 @@
     "schematic_component_id": "schematic_component_0",
     "center": {
       "x": -0.2,
-      "y": -0.9
+      "y": -1.4
     },
     "source_port_id": "source_port_2",
     "facing_direction": "down",
@@ -895,7 +903,7 @@
     "schematic_port_id": "schematic_port_3",
     "schematic_component_id": "schematic_component_0",
     "center": {
-      "x": 1.3000000000000003,
+      "x": 1.6,
       "y": 0.30000000000000004
     },
     "source_port_id": "source_port_3",
@@ -912,7 +920,7 @@
     "schematic_port_id": "schematic_port_4",
     "schematic_component_id": "schematic_component_0",
     "center": {
-      "x": -1.3000000000000003,
+      "x": -1.6,
       "y": 0.30000000000000004
     },
     "source_port_id": "source_port_4",
@@ -929,7 +937,7 @@
     "schematic_port_id": "schematic_port_5",
     "schematic_component_id": "schematic_component_0",
     "center": {
-      "x": -1.3000000000000003,
+      "x": -1.6,
       "y": 0.10000000000000003
     },
     "source_port_id": "source_port_5",
@@ -946,7 +954,7 @@
     "schematic_port_id": "schematic_port_6",
     "schematic_component_id": "schematic_component_0",
     "center": {
-      "x": -1.3000000000000003,
+      "x": -1.6,
       "y": -0.30000000000000004
     },
     "source_port_id": "source_port_6",
@@ -963,7 +971,7 @@
     "schematic_port_id": "schematic_port_7",
     "schematic_component_id": "schematic_component_0",
     "center": {
-      "x": -1.3000000000000003,
+      "x": -1.6,
       "y": -0.09999999999999998
     },
     "source_port_id": "source_port_7",
@@ -981,7 +989,7 @@
     "schematic_component_id": "schematic_component_0",
     "center": {
       "x": 0,
-      "y": -0.9
+      "y": -1.4
     },
     "source_port_id": "source_port_8",
     "facing_direction": "down",
@@ -997,7 +1005,7 @@
     "schematic_port_id": "schematic_port_9",
     "schematic_component_id": "schematic_component_0",
     "center": {
-      "x": 1.3000000000000003,
+      "x": 1.6,
       "y": -0.30000000000000004
     },
     "source_port_id": "source_port_9",
@@ -1015,7 +1023,7 @@
     "schematic_component_id": "schematic_component_0",
     "center": {
       "x": 0.2,
-      "y": -0.9
+      "y": -1.4
     },
     "source_port_id": "source_port_10",
     "facing_direction": "down",
@@ -1031,7 +1039,7 @@
     "schematic_port_id": "schematic_port_11",
     "schematic_component_id": "schematic_component_1",
     "center": {
-      "x": -10,
+      "x": -6.5,
       "y": 2.3
     },
     "source_port_id": "source_port_11",
@@ -1046,7 +1054,7 @@
     "schematic_port_id": "schematic_port_12",
     "schematic_component_id": "schematic_component_1",
     "center": {
-      "x": -10,
+      "x": -6.5,
       "y": 1.7
     },
     "source_port_id": "source_port_12",
@@ -1061,7 +1069,7 @@
     "schematic_port_id": "schematic_port_13",
     "schematic_component_id": "schematic_component_2",
     "center": {
-      "x": -6,
+      "x": -3.9,
       "y": 2.3
     },
     "source_port_id": "source_port_13",
@@ -1076,7 +1084,7 @@
     "schematic_port_id": "schematic_port_14",
     "schematic_component_id": "schematic_component_2",
     "center": {
-      "x": -6,
+      "x": -3.9,
       "y": 1.7
     },
     "source_port_id": "source_port_14",
@@ -1091,7 +1099,7 @@
     "schematic_port_id": "schematic_port_15",
     "schematic_component_id": "schematic_component_3",
     "center": {
-      "x": -6,
+      "x": -3.9,
       "y": -1.7
     },
     "source_port_id": "source_port_15",
@@ -1106,7 +1114,7 @@
     "schematic_port_id": "schematic_port_16",
     "schematic_component_id": "schematic_component_3",
     "center": {
-      "x": -6,
+      "x": -3.9,
       "y": -2.3
     },
     "source_port_id": "source_port_16",
@@ -1114,14 +1122,14 @@
     "distance_from_component_edge": 0.4,
     "pin_number": 2,
     "display_pin_label": "cathode",
-    "is_connected": true
+    "is_connected": false
   },
   {
     "type": "schematic_port",
     "schematic_port_id": "schematic_port_17",
     "schematic_component_id": "schematic_component_4",
     "center": {
-      "x": 2.4720874999999998,
+      "x": 1.4220875,
       "y": 4.002624549999999
     },
     "source_port_id": "source_port_17",
@@ -1136,7 +1144,7 @@
     "schematic_port_id": "schematic_port_18",
     "schematic_component_id": "schematic_component_4",
     "center": {
-      "x": 3.5279125000000002,
+      "x": 2.4779125,
       "y": 3.99737545
     },
     "source_port_id": "source_port_18",
@@ -1151,7 +1159,7 @@
     "schematic_port_id": "schematic_port_19",
     "schematic_component_id": "schematic_component_5",
     "center": {
-      "x": 8,
+      "x": 5.2,
       "y": 2.3
     },
     "source_port_id": "source_port_19",
@@ -1166,7 +1174,7 @@
     "schematic_port_id": "schematic_port_20",
     "schematic_component_id": "schematic_component_5",
     "center": {
-      "x": 8,
+      "x": 5.2,
       "y": 1.7
     },
     "source_port_id": "source_port_20",
@@ -1181,7 +1189,7 @@
     "schematic_port_id": "schematic_port_21",
     "schematic_component_id": "schematic_component_6",
     "center": {
-      "x": 11,
+      "x": 7.15,
       "y": 2.3
     },
     "source_port_id": "source_port_21",
@@ -1196,7 +1204,7 @@
     "schematic_port_id": "schematic_port_22",
     "schematic_component_id": "schematic_component_6",
     "center": {
-      "x": 11,
+      "x": 7.15,
       "y": 1.7
     },
     "source_port_id": "source_port_22",
@@ -1213,38 +1221,38 @@
     "edges": [
       {
         "from": {
-          "x": 1.3000000000000003,
+          "x": 1.6,
           "y": -0.30000000000000004
         },
         "to": {
-          "x": 1.5000000000000002,
+          "x": 1.8,
           "y": -0.30000000000000004
         }
       },
       {
         "from": {
-          "x": 1.5000000000000002,
+          "x": 1.8,
           "y": -0.30000000000000004
         },
         "to": {
-          "x": 1.5000000000000002,
+          "x": 1.8,
           "y": -0.10000000000000003
         }
       },
       {
         "from": {
-          "x": 1.5000000000000002,
+          "x": 1.8,
           "y": -0.10000000000000003
         },
         "to": {
-          "x": 1.3000000000000003,
+          "x": 1.6,
           "y": -0.10000000000000003
         }
       }
     ],
     "junctions": [
       {
-        "x": 1.5000000000000002,
+        "x": 1.8,
         "y": -0.30000000000000004
       }
     ],
@@ -1253,55 +1261,55 @@
   {
     "type": "schematic_trace",
     "schematic_trace_id": "schematic_trace_1",
-    "source_trace_id": "schematic_port_19-schematic_port_21",
+    "source_trace_id": "schematic_port_21-schematic_port_19",
     "edges": [
       {
         "from": {
-          "x": 8,
+          "x": 7.15,
           "y": 2.3
         },
         "to": {
-          "x": 8,
+          "x": 7.15,
           "y": 2.3800000000000003
         }
       },
       {
         "from": {
-          "x": 8,
+          "x": 7.15,
           "y": 2.3800000000000003
         },
         "to": {
-          "x": 8,
-          "y": 2.5799999999999996
+          "x": 7.15,
+          "y": 2.5800000000000005
         }
       },
       {
         "from": {
-          "x": 8,
-          "y": 2.5799999999999996
+          "x": 7.15,
+          "y": 2.5800000000000005
         },
         "to": {
-          "x": 11,
-          "y": 2.5799999999999996
+          "x": 5.2,
+          "y": 2.5800000000000005
         }
       },
       {
         "from": {
-          "x": 11,
-          "y": 2.5799999999999996
+          "x": 5.2,
+          "y": 2.5800000000000005
         },
         "to": {
-          "x": 11,
+          "x": 5.2,
           "y": 2.3800000000000003
         }
       },
       {
         "from": {
-          "x": 11,
+          "x": 5.2,
           "y": 2.3800000000000003
         },
         "to": {
-          "x": 11,
+          "x": 5.2,
           "y": 2.3
         }
       }
@@ -1317,38 +1325,38 @@
       {
         "from": {
           "x": 0,
-          "y": -0.9
+          "y": -1.4
         },
         "to": {
           "x": 0,
-          "y": -1.1
+          "y": -1.5999999999999999
         }
       },
       {
         "from": {
           "x": 0,
-          "y": -1.1
+          "y": -1.5999999999999999
         },
         "to": {
-          "x": 0.20000000000000007,
-          "y": -1.1
+          "x": 0.19999999999999996,
+          "y": -1.5999999999999999
         }
       },
       {
         "from": {
-          "x": 0.20000000000000007,
-          "y": -1.1
+          "x": 0.19999999999999996,
+          "y": -1.5999999999999999
         },
         "to": {
-          "x": 0.20000000000000007,
-          "y": -0.9
+          "x": 0.19999999999999996,
+          "y": -1.4
         }
       }
     ],
     "junctions": [
       {
         "x": 0,
-        "y": -1.1
+        "y": -1.5999999999999999
       }
     ],
     "subcircuit_connectivity_map_key": "unnamedsubcircuitsubcircuit_source_group_0_connectivity_net2"
@@ -1361,32 +1369,32 @@
       {
         "from": {
           "x": -0.2,
-          "y": -0.9
+          "y": -1.4
         },
         "to": {
           "x": -0.2,
-          "y": -1.1
+          "y": -1.5999999999999999
         }
       },
       {
         "from": {
           "x": -0.2,
-          "y": -1.1
+          "y": -1.5999999999999999
         },
         "to": {
           "x": 0,
-          "y": -1.1
+          "y": -1.5999999999999999
         }
       }
     ],
     "junctions": [
       {
         "x": 0,
-        "y": -1.1
+        "y": -1.5999999999999999
       },
       {
         "x": -0.2,
-        "y": -1.1
+        "y": -1.5999999999999999
       }
     ],
     "subcircuit_connectivity_map_key": "unnamedsubcircuitsubcircuit_source_group_0_connectivity_net2"
@@ -1394,83 +1402,55 @@
   {
     "type": "schematic_trace",
     "schematic_trace_id": "schematic_trace_4",
-    "source_trace_id": "schematic_port_6-schematic_port_2",
+    "source_trace_id": "schematic_port_22-schematic_port_20",
     "edges": [
       {
         "from": {
-          "x": -1.5000000000000002,
-          "y": -1.1
-        },
-        "to": {
-          "x": -0.2,
-          "y": -1.1
-        }
-      }
-    ],
-    "junctions": [
-      {
-        "x": -0.2,
-        "y": -1.1
-      },
-      {
-        "x": -1.5000000000000002,
-        "y": -1.1
-      }
-    ],
-    "subcircuit_connectivity_map_key": "unnamedsubcircuitsubcircuit_source_group_0_connectivity_net2"
-  },
-  {
-    "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_5",
-    "source_trace_id": "schematic_port_20-schematic_port_22",
-    "edges": [
-      {
-        "from": {
-          "x": 8,
+          "x": 7.15,
           "y": 1.7
         },
         "to": {
-          "x": 8,
+          "x": 7.15,
           "y": 1.6199999999999997
         }
       },
       {
         "from": {
-          "x": 8,
+          "x": 7.15,
           "y": 1.6199999999999997
         },
         "to": {
-          "x": 8,
-          "y": 1.4200000000000004
+          "x": 7.15,
+          "y": 1.4199999999999995
         }
       },
       {
         "from": {
-          "x": 8,
-          "y": 1.4200000000000004
+          "x": 7.15,
+          "y": 1.4199999999999995
         },
         "to": {
-          "x": 11,
-          "y": 1.4200000000000004
+          "x": 5.2,
+          "y": 1.4199999999999995
         }
       },
       {
         "from": {
-          "x": 11,
-          "y": 1.4200000000000004
+          "x": 5.2,
+          "y": 1.4199999999999995
         },
         "to": {
-          "x": 11,
+          "x": 5.2,
           "y": 1.6199999999999997
         }
       },
       {
         "from": {
-          "x": 11,
+          "x": 5.2,
           "y": 1.6199999999999997
         },
         "to": {
-          "x": 11,
+          "x": 5.2,
           "y": 1.7
         }
       }
@@ -1480,43 +1460,43 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_6",
+    "schematic_trace_id": "schematic_trace_5",
     "source_trace_id": "schematic_port_5-schematic_port_4",
     "edges": [
       {
         "from": {
-          "x": -1.3000000000000003,
+          "x": -1.6,
           "y": 0.10000000000000003
         },
         "to": {
-          "x": -1.5000000000000002,
+          "x": -1.8,
           "y": 0.10000000000000003
         }
       },
       {
         "from": {
-          "x": -1.5000000000000002,
+          "x": -1.8,
           "y": 0.10000000000000003
         },
         "to": {
-          "x": -1.5000000000000002,
+          "x": -1.8,
           "y": 0.30000000000000004
         }
       },
       {
         "from": {
-          "x": -1.5000000000000002,
+          "x": -1.8,
           "y": 0.30000000000000004
         },
         "to": {
-          "x": -1.3000000000000003,
+          "x": -1.6,
           "y": 0.30000000000000004
         }
       }
     ],
     "junctions": [
       {
-        "x": -1.5000000000000002,
+        "x": -1.8,
         "y": 0.20000000000000004
       }
     ],
@@ -1524,110 +1504,100 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_7",
-    "source_trace_id": "schematic_port_16-schematic_port_6",
+    "schematic_trace_id": "schematic_trace_6",
+    "source_trace_id": "schematic_port_6-schematic_port_2",
     "edges": [
       {
         "from": {
-          "x": -6,
-          "y": -2.3
+          "x": -1.6,
+          "y": -0.30000000000000004
         },
         "to": {
-          "x": -6,
-          "y": -2.3800000000000003
+          "x": -1.8,
+          "y": -0.30000000000000004
         }
       },
       {
         "from": {
-          "x": -6,
-          "y": -2.3800000000000003
+          "x": -1.8,
+          "y": -0.30000000000000004
         },
         "to": {
-          "x": -6,
-          "y": -2.5800000000000005
+          "x": -1.8,
+          "y": -1.5999999999999999
         }
       },
       {
         "from": {
-          "x": -6,
-          "y": -2.5800000000000005
+          "x": -1.8,
+          "y": -1.5999999999999999
         },
         "to": {
-          "x": -1.5000000000000002,
-          "y": -2.5800000000000005
+          "x": -0.20000000000000018,
+          "y": -1.5999999999999999
         }
       },
       {
         "from": {
-          "x": -1.5000000000000002,
-          "y": -2.5800000000000005
+          "x": -0.20000000000000018,
+          "y": -1.5999999999999999
         },
         "to": {
-          "x": -1.5000000000000002,
-          "y": -0.2999999999999998
-        }
-      },
-      {
-        "from": {
-          "x": -1.5000000000000002,
-          "y": -0.2999999999999998
-        },
-        "to": {
-          "x": -1.3000000000000007,
-          "y": -0.2999999999999998
+          "x": -0.20000000000000018,
+          "y": -1.4
         }
       }
     ],
     "junctions": [
       {
-        "x": -1.5000000000000002,
-        "y": -1.1
+        "x": -0.20000000000000018,
+        "y": -1.5999999999999999
       }
     ],
     "subcircuit_connectivity_map_key": "unnamedsubcircuitsubcircuit_source_group_0_connectivity_net2"
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_8",
+    "schematic_trace_id": "schematic_trace_7",
     "source_trace_id": "schematic_port_11-schematic_port_13",
     "edges": [
       {
         "from": {
-          "x": -10,
+          "x": -6.5,
           "y": 2.3
         },
         "to": {
-          "x": -10,
+          "x": -6.5,
           "y": 2.3800000000000003
         }
       },
       {
         "from": {
-          "x": -10,
+          "x": -6.5,
           "y": 2.3800000000000003
         },
         "to": {
-          "x": -10,
-          "y": 2.5799999999999996
+          "x": -6.5,
+          "y": 2.5800000000000005
         }
       },
       {
         "from": {
-          "x": -10,
-          "y": 2.5799999999999996
+          "x": -6.5,
+          "y": 2.5800000000000005
         },
         "to": {
-          "x": -6,
-          "y": 2.5799999999999996
+          "x": -3.9,
+          "y": 2.5800000000000005
         }
       },
       {
         "from": {
-          "x": -6,
-          "y": 2.5799999999999996
+          "x": -3.9,
+          "y": 2.5800000000000005
         },
         "to": {
-          "x": -6,
+          "x": -3.9,
           "y": 2.3000000000000003
         }
       }
@@ -1637,36 +1607,36 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_9",
+    "schematic_trace_id": "schematic_trace_8",
     "source_trace_id": "schematic_port_7-schematic_port_15",
     "edges": [
       {
         "from": {
-          "x": -1.3000000000000007,
+          "x": -1.6,
           "y": -0.10000000000000009
         },
         "to": {
-          "x": -6,
+          "x": -3.9,
           "y": -0.10000000000000009
         }
       },
       {
         "from": {
-          "x": -6,
+          "x": -3.9,
           "y": -0.10000000000000009
         },
         "to": {
-          "x": -6,
+          "x": -3.9,
           "y": -1.6199999999999997
         }
       },
       {
         "from": {
-          "x": -6,
+          "x": -3.9,
           "y": -1.6199999999999997
         },
         "to": {
-          "x": -6,
+          "x": -3.9,
           "y": -1.7
         }
       }
@@ -1676,33 +1646,33 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_10",
+    "schematic_trace_id": "schematic_trace_9",
     "source_trace_id": "available-net-orientation-0-VOUT",
     "edges": [
       {
         "from": {
-          "x": 1.5000000000000002,
+          "x": 1.8,
           "y": -0.30000000000000004
         },
         "to": {
-          "x": 1.9500000000000004,
+          "x": 2.25,
           "y": -0.30000000000000004
         }
       },
       {
         "from": {
-          "x": 1.9500000000000004,
+          "x": 2.25,
           "y": -0.30000000000000004
         },
         "to": {
-          "x": 1.9500000000000004,
+          "x": 2.25,
           "y": 0.52
         }
       }
     ],
     "junctions": [
       {
-        "x": 1.5000000000000002,
+        "x": 1.8,
         "y": -0.30000000000000004
       }
     ],
@@ -1710,33 +1680,33 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_11",
-    "source_trace_id": "available-net-orientation-9-VIN",
+    "schematic_trace_id": "schematic_trace_10",
+    "source_trace_id": "available-net-orientation-10-VIN",
     "edges": [
       {
         "from": {
-          "x": -1.5000000000000002,
+          "x": -1.8,
           "y": 0.20000000000000004
         },
         "to": {
-          "x": -1.7900000000000003,
+          "x": -2.09,
           "y": 0.20000000000000004
         }
       },
       {
         "from": {
-          "x": -1.7900000000000003,
+          "x": -2.09,
           "y": 0.20000000000000004
         },
         "to": {
-          "x": -1.7900000000000003,
+          "x": -2.09,
           "y": 0.20100000000000004
         }
       }
     ],
     "junctions": [
       {
-        "x": -1.5000000000000002,
+        "x": -1.8,
         "y": 0.20000000000000004
       }
     ],
@@ -1744,36 +1714,36 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_12",
-    "source_trace_id": "available-net-orientation-12-VINA",
+    "schematic_trace_id": "schematic_trace_11",
+    "source_trace_id": "available-net-orientation-13-VINA",
     "edges": [
       {
         "from": {
-          "x": -6,
+          "x": -3.9,
           "y": 1.7
         },
         "to": {
-          "x": -6,
+          "x": -3.9,
           "y": 1.65
         }
       },
       {
         "from": {
-          "x": -6,
+          "x": -3.9,
           "y": 1.65
         },
         "to": {
-          "x": -6.8,
+          "x": -4.7,
           "y": 1.65
         }
       },
       {
         "from": {
-          "x": -6.8,
+          "x": -4.7,
           "y": 1.65
         },
         "to": {
-          "x": -6.8,
+          "x": -4.7,
           "y": 1.751
         }
       }
@@ -1787,11 +1757,11 @@
     "text": "VOUT",
     "source_net_id": "source_net_0",
     "anchor_position": {
-      "x": 1.9500000000000004,
+      "x": 2.25,
       "y": 0.52
     },
     "center": {
-      "x": 1.9500000000000004,
+      "x": 2.25,
       "y": 0.61
     },
     "anchor_side": "bottom",
@@ -1803,12 +1773,12 @@
     "text": "VOUT",
     "source_net_id": "source_net_0",
     "anchor_position": {
-      "x": 8,
-      "y": 2.5799999999999996
+      "x": 7.15,
+      "y": 2.5800000000000005
     },
     "center": {
-      "x": 8,
-      "y": 2.6699999999999995
+      "x": 7.15,
+      "y": 2.6700000000000004
     },
     "anchor_side": "bottom",
     "symbol_name": "rail_up"
@@ -1819,12 +1789,12 @@
     "text": "GND",
     "source_net_id": "source_net_2",
     "anchor_position": {
-      "x": -6,
-      "y": -2.5800000000000005
+      "x": -0.20000000000000018,
+      "y": -1.5999999999999999
     },
     "center": {
-      "x": -6,
-      "y": -2.6700000000000004
+      "x": -0.20000000000000018,
+      "y": -1.69
     },
     "anchor_side": "top",
     "symbol_name": "rail_down"
@@ -1835,11 +1805,11 @@
     "text": "GND",
     "source_net_id": "source_net_2",
     "anchor_position": {
-      "x": -10,
+      "x": -6.5,
       "y": 1.7
     },
     "center": {
-      "x": -10,
+      "x": -6.5,
       "y": 1.6099999999999999
     },
     "anchor_side": "top",
@@ -1851,12 +1821,12 @@
     "text": "GND",
     "source_net_id": "source_net_2",
     "anchor_position": {
-      "x": 8,
-      "y": 1.4200000000000004
+      "x": -3.9,
+      "y": -2.3
     },
     "center": {
-      "x": 8,
-      "y": 1.3300000000000003
+      "x": -3.9,
+      "y": -2.3899999999999997
     },
     "anchor_side": "top",
     "symbol_name": "rail_down"
@@ -1864,18 +1834,18 @@
   {
     "type": "schematic_net_label",
     "schematic_net_label_id": "schematic_net_label_5",
-    "text": "VIN",
-    "source_net_id": "source_net_4",
+    "text": "GND",
+    "source_net_id": "source_net_2",
     "anchor_position": {
-      "x": -1.7900000000000003,
-      "y": 0.20100000000000004
+      "x": 7.15,
+      "y": 1.4199999999999995
     },
     "center": {
-      "x": -1.7900000000000003,
-      "y": 0.29100000000000004
+      "x": 7.15,
+      "y": 1.3299999999999994
     },
-    "anchor_side": "bottom",
-    "symbol_name": "rail_up"
+    "anchor_side": "top",
+    "symbol_name": "rail_down"
   },
   {
     "type": "schematic_net_label",
@@ -1883,12 +1853,12 @@
     "text": "VIN",
     "source_net_id": "source_net_4",
     "anchor_position": {
-      "x": -10,
-      "y": 2.5799999999999996
+      "x": -2.09,
+      "y": 0.20100000000000004
     },
     "center": {
-      "x": -10,
-      "y": 2.6699999999999995
+      "x": -2.09,
+      "y": 0.29100000000000004
     },
     "anchor_side": "bottom",
     "symbol_name": "rail_up"
@@ -1896,15 +1866,15 @@
   {
     "type": "schematic_net_label",
     "schematic_net_label_id": "schematic_net_label_7",
-    "text": "VINA",
-    "source_net_id": "source_net_5",
+    "text": "VIN",
+    "source_net_id": "source_net_4",
     "anchor_position": {
-      "x": -6,
-      "y": -0.10000000000000009
+      "x": -6.5,
+      "y": 2.5800000000000005
     },
     "center": {
-      "x": -6,
-      "y": -0.010000000000000092
+      "x": -6.5,
+      "y": 2.6700000000000004
     },
     "anchor_side": "bottom",
     "symbol_name": "rail_up"
@@ -1915,11 +1885,27 @@
     "text": "VINA",
     "source_net_id": "source_net_5",
     "anchor_position": {
-      "x": -6.8,
+      "x": -3.9,
+      "y": -0.10000000000000009
+    },
+    "center": {
+      "x": -3.9,
+      "y": -0.010000000000000092
+    },
+    "anchor_side": "bottom",
+    "symbol_name": "rail_up"
+  },
+  {
+    "type": "schematic_net_label",
+    "schematic_net_label_id": "schematic_net_label_9",
+    "text": "VINA",
+    "source_net_id": "source_net_5",
+    "anchor_position": {
+      "x": -4.7,
       "y": 1.751
     },
     "center": {
-      "x": -6.8,
+      "x": -4.7,
       "y": 1.841
     },
     "anchor_side": "bottom",
@@ -1927,16 +1913,16 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_13",
+    "schematic_trace_id": "schematic_trace_12",
     "source_trace_id": "source_trace_1",
     "edges": [
       {
         "from": {
-          "x": 1.3000000000000003,
+          "x": 1.6,
           "y": 0.09999999999999998
         },
         "to": {
-          "x": 1.9000000000000004,
+          "x": 2.2,
           "y": 0.09999999999999998
         }
       }
@@ -1951,7 +1937,7 @@
     "source_trace_id": "source_trace_1",
     "anchor": "bottom_left",
     "position": {
-      "x": 1.4000000000000004,
+      "x": 1.7000000000000002,
       "y": 0.09999999999999998
     },
     "rotation": 0,
@@ -1960,16 +1946,16 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_14",
+    "schematic_trace_id": "schematic_trace_13",
     "source_trace_id": "source_trace_18",
     "edges": [
       {
         "from": {
-          "x": 3.5279125000000002,
+          "x": 2.4779125,
           "y": 3.99737545
         },
         "to": {
-          "x": 4.127912500000001,
+          "x": 3.0779125,
           "y": 3.99737545
         }
       }
@@ -1984,7 +1970,7 @@
     "source_trace_id": "source_trace_18",
     "anchor": "bottom_left",
     "position": {
-      "x": 3.6279125000000003,
+      "x": 2.5779125,
       "y": 3.99737545
     },
     "rotation": 0,
@@ -1993,16 +1979,16 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_15",
+    "schematic_trace_id": "schematic_trace_14",
     "source_trace_id": "source_trace_3",
     "edges": [
       {
         "from": {
-          "x": 1.3000000000000003,
+          "x": 1.6,
           "y": 0.30000000000000004
         },
         "to": {
-          "x": 1.9000000000000004,
+          "x": 2.2,
           "y": 0.30000000000000004
         }
       }
@@ -2017,7 +2003,7 @@
     "source_trace_id": "source_trace_3",
     "anchor": "bottom_left",
     "position": {
-      "x": 1.4000000000000004,
+      "x": 1.7000000000000002,
       "y": 0.30000000000000004
     },
     "rotation": 0,
@@ -2026,16 +2012,16 @@
   },
   {
     "type": "schematic_trace",
-    "schematic_trace_id": "schematic_trace_16",
+    "schematic_trace_id": "schematic_trace_15",
     "source_trace_id": "source_trace_17",
     "edges": [
       {
         "from": {
-          "x": 2.4720874999999998,
+          "x": 1.4220875,
           "y": 4.002624549999999
         },
         "to": {
-          "x": 1.8720874999999997,
+          "x": 0.8220874999999999,
           "y": 4.002624549999999
         }
       }
@@ -2050,7 +2036,7 @@
     "source_trace_id": "source_trace_17",
     "anchor": "bottom_right",
     "position": {
-      "x": 2.3720875,
+      "x": 1.3220874999999999,
       "y": 4.002624549999999
     },
     "rotation": 0,

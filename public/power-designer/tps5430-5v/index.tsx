@@ -7,6 +7,9 @@ export default function PowerSupply() {
   return (
     <board width="60mm" height="40mm" pcbDisabled>
       <chip
+        schWidth={2.4}
+        schHeight={2}
+        schPinSpacing={0.45}
         name="U1"
         manufacturerPartNumber="TPS5430DDAR"
         pinLabels={{
@@ -112,7 +115,7 @@ export default function PowerSupply() {
         name="C1"
         capacitance="4.7uF"
         footprint="1812"
-        schX={-6}
+        schX={-3.9}
         schY={2}
         schRotation={270}
       />
@@ -120,7 +123,7 @@ export default function PowerSupply() {
         name="C4"
         capacitance="4.7uF"
         footprint="1812"
-        schX={-9}
+        schX={-5.85}
         schY={2}
         schRotation={270}
       />
@@ -128,7 +131,7 @@ export default function PowerSupply() {
         name="C2"
         capacitance="10nF"
         footprint="0603"
-        schX={4}
+        schX={2.6}
         schY={4}
         schRotation={270}
       />
@@ -136,7 +139,7 @@ export default function PowerSupply() {
         name="L1"
         inductance="22uH"
         footprint="1210"
-        schX={7}
+        schX={4.55}
         schY={4}
         schRotation={0}
       />
@@ -145,7 +148,7 @@ export default function PowerSupply() {
         schottky
         manufacturerPartNumber="B340A"
         footprint="sma"
-        schX={4}
+        schX={2.6}
         schY={1}
         schRotation={90}
       />
@@ -153,7 +156,7 @@ export default function PowerSupply() {
         name="C3"
         capacitance="220uF"
         footprint="2917_p6.2_pw2_ph4"
-        schX={10}
+        schX={6.5}
         schY={1}
         schRotation={270}
       />
@@ -161,7 +164,7 @@ export default function PowerSupply() {
         name="R1"
         resistance="10k"
         footprint="0603"
-        schX={6}
+        schX={3.9}
         schY={-1}
         schRotation={270}
       />
@@ -169,7 +172,7 @@ export default function PowerSupply() {
         name="R2"
         resistance="3.24k"
         footprint="0603"
-        schX={6}
+        schX={3.9}
         schY={-4}
         schRotation={270}
       />
