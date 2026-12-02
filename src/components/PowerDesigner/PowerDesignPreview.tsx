@@ -2,7 +2,6 @@ import { PackagePreviewProvider } from "@/components/PackagePreviewScope"
 import { PackagePreviewToolbar } from "@/components/PackagePreviewToolbar"
 import { PackageCircuitPreview } from "@/components/ViewPackagePage/components/package-circuit-preview"
 import { KeepMountedView } from "@/components/ViewPackagePage/components/keep-mounted-view"
-import BOMView from "@/components/ViewPackagePage/components/tab-views/bom-view"
 import { Button } from "@/components/ui/button"
 import { getCircuitPreviewViews } from "@/lib/get-circuit-preview-views"
 import {
@@ -11,8 +10,12 @@ import {
 } from "@/lib/power-designer/catalog"
 import { AnalogSimulationViewer } from "@tscircuit/schematic-viewer"
 import type { AnyCircuitElement } from "circuit-json"
-import { useState } from "react"
+import { lazy, Suspense, useState } from "react"
 import { useQuery } from "react-query"
+
+const BOMView = lazy(
+  () => import("@/components/ViewPackagePage/components/tab-views/bom-view"),
+)
 
 async function loadPowerDesign(design: PowerDesign) {
   const paths = getPowerDesignArtifactPaths(design.id)
@@ -116,7 +119,15 @@ export default function PowerDesignPreview({
         >
           <PackageCircuitPreview view={view} />
           <KeepMountedView active={view === "bom"}>
-            <BOMView />
+            <Suspense
+              fallback={
+                <p className="flex h-[620px] items-center justify-center text-sm text-slate-500">
+                  Loading BOM view…
+                </p>
+              }
+            >
+              <BOMView />
+            </Suspense>
           </KeepMountedView>
           <KeepMountedView active={view === "simulation"}>
             <AnalogSimulationViewer

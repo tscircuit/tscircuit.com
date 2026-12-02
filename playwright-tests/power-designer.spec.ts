@@ -103,6 +103,14 @@ for (const design of powerDesigns) {
     await preview.getByRole("button", { name: "BOM", exact: true }).click()
     const bom = preview.getByRole("table")
     await expect(bom).toBeVisible({ timeout: 30000 })
+    const tableWidth = await bom.evaluate(
+      (element) => element.getBoundingClientRect().width,
+    )
+    const previewWidth = await preview.evaluate(
+      (element) => element.getBoundingClientRect().width,
+    )
+    // Embedded BOMs must retain the native table layout without an editor mounting its styles first.
+    expect(tableWidth).toBeGreaterThan(previewWidth * 0.8)
     const circuit = await (
       await request.get(`${baseUrl}/power-designer/${design.id}/circuit.json`)
     ).json()

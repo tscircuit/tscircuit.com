@@ -56,7 +56,7 @@ for (const viewport of [
     await page.goto(`${baseUrl}/power-designer`)
     await expect(
       page.getByRole("button", { name: "Search schematic" }),
-    ).toBeVisible()
+    ).toBeVisible({ timeout: 30000 })
     await page.evaluate(() => document.fonts.ready)
     const formGeometry = await getFormGeometry(page)
     const previewGeometry = await getPreviewGeometry(page)

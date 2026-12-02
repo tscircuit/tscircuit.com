@@ -64,3 +64,5 @@ Electrical sign-off remains open: effective MLCC capacitance over DC bias/temper
 ## TI downloads
 
 TI distinguishes **Download datasheet**, which opens the regulator IC datasheet, from **Print Report**, which produces the specific WEBENCH design report. See [TI's official export walkthrough](https://www.ti.com/ja-jp/video/5843980330001). Our datasheet action has the same IC-document scope; the cited EVM guide or application example is a different document. This change does not add a design-report download.
+
+The released native BOM converter currently leaves the Footprint column blank for custom JSX footprints with original JSCAD body models. Their geometry and courtyards are present in the editable TSX and built PCB records, and every populated MPN is shown. The demo does not invent library identifiers or overwrite CAD metadata to fill that column.
