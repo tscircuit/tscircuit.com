@@ -1,0 +1,156 @@
+{
+  "version": 1,
+  "packages": [
+    {
+      "id": "tps62160-3v3",
+      "chip": "TPS62160",
+      "datasheetUrl": "https://www.ti.com/lit/ds/symlink/tps62160.pdf",
+      "inputMinVolts": 3.7,
+      "inputMaxVolts": 17,
+      "outputVolts": 3.3,
+      "maxLoadAmps": 1,
+      "sourceUrl": "https://www.ti.com/lit/pdf/slvu483",
+      "name": "power-reference/tps62160",
+      "rootUrl": "/power-designer/packages/tps62160-3v3",
+      "releaseId": "16fdc0cfb5e91a5abc7c54048814323fabef14030d3db2c186ba5c5db9179e27",
+      "configurations": [
+        {
+          "inputMinVolts": 3.7,
+          "inputMaxVolts": 17,
+          "outputVolts": 1.8,
+          "maxLoadAmps": 1,
+          "values": {
+            "outputVoltage": 1.8
+          },
+          "circuitJsonPath": "dist/output-1-8/circuit.json"
+        },
+        {
+          "inputMinVolts": 3.7,
+          "inputMaxVolts": 17,
+          "outputVolts": 3.3,
+          "maxLoadAmps": 1,
+          "values": {
+            "outputVoltage": 3.3
+          },
+          "circuitJsonPath": "dist/output-3-3/circuit.json"
+        }
+      ]
+    },
+    {
+      "id": "tps5430-5v",
+      "chip": "TPS5430",
+      "datasheetUrl": "https://www.ti.com/lit/ds/symlink/tps5430.pdf",
+      "inputMinVolts": 10,
+      "inputMaxVolts": 35,
+      "outputVolts": 5,
+      "maxLoadAmps": 3,
+      "sourceUrl": "https://www.ti.com/lit/pdf/slvu157",
+      "name": "power-reference/tps5430",
+      "rootUrl": "/power-designer/packages/tps5430-5v",
+      "releaseId": "65f482924d722e738dae798d3f500f89dc33e3ea7a90598799ea96f8c6b01533",
+      "configurations": [
+        {
+          "inputMinVolts": 10,
+          "inputMaxVolts": 24,
+          "outputVolts": 3.3,
+          "maxLoadAmps": 2,
+          "values": {
+            "outputVoltage": 3.3
+          },
+          "circuitJsonPath": "dist/output-3-3/circuit.json"
+        },
+        {
+          "inputMinVolts": 10,
+          "inputMaxVolts": 35,
+          "outputVolts": 5,
+          "maxLoadAmps": 3,
+          "values": {
+            "outputVoltage": 5
+          },
+          "circuitJsonPath": "dist/output-5/circuit.json"
+        }
+      ]
+    },
+    {
+      "id": "tps61023-5v",
+      "chip": "TPS61023",
+      "datasheetUrl": "https://www.ti.com/lit/ds/symlink/tps61023.pdf",
+      "inputMinVolts": 2.7,
+      "inputMaxVolts": 4.35,
+      "outputVolts": 5,
+      "maxLoadAmps": 1.5,
+      "sourceUrl": "https://www.ti.com/lit/ds/symlink/tps61023.pdf",
+      "name": "power-reference/tps61023",
+      "rootUrl": "/power-designer/packages/tps61023-5v",
+      "releaseId": "07c7a4d5dbd14512e7159e8644e805bf5cda9aafde841eb999145f7e43b16bcb",
+      "configurations": [
+        {
+          "inputMinVolts": 2.7,
+          "inputMaxVolts": 3.3,
+          "outputVolts": 3.6,
+          "maxLoadAmps": 1,
+          "values": {
+            "outputVoltage": 3.6
+          },
+          "circuitJsonPath": "dist/output-3-6/circuit.json"
+        },
+        {
+          "inputMinVolts": 2.7,
+          "inputMaxVolts": 4.35,
+          "outputVolts": 5,
+          "maxLoadAmps": 1.5,
+          "values": {
+            "outputVoltage": 5
+          },
+          "circuitJsonPath": "dist/output-5/circuit.json"
+        }
+      ]
+    },
+    {
+      "id": "tps63001-3v3",
+      "chip": "TPS63001",
+      "datasheetUrl": "https://www.ti.com/lit/ds/symlink/tps63001.pdf",
+      "inputMinVolts": 2.5,
+      "inputMaxVolts": 4.2,
+      "outputVolts": 3.3,
+      "maxLoadAmps": 0.5,
+      "sourceUrl": "https://www.ti.com/lit/ds/symlink/tps63001.pdf",
+      "name": "power-reference/tps63001",
+      "rootUrl": "/power-designer/packages/tps63001-3v3",
+      "releaseId": "9b499ee870837f46ccc84344c050a87eaab5284722d5499ff279f2f45e6bbdbc",
+      "configurations": [
+        {
+          "inputMinVolts": 2.5,
+          "inputMaxVolts": 4.2,
+          "outputVolts": 3.3,
+          "maxLoadAmps": 0.5,
+          "values": {},
+          "circuitJsonPath": "dist/default/circuit.json"
+        }
+      ]
+    },
+    {
+      "id": "tps7a2028-2v8",
+      "chip": "TPS7A20",
+      "datasheetUrl": "https://www.ti.com/lit/ds/symlink/tps7a20.pdf",
+      "inputMinVolts": 3.1,
+      "inputMaxVolts": 3.6,
+      "outputVolts": 2.8,
+      "maxLoadAmps": 0.2,
+      "sourceUrl": "https://www.ti.com/lit/ds/symlink/tps7a20.pdf",
+      "name": "power-reference/tps7a20",
+      "rootUrl": "/power-designer/packages/tps7a2028-2v8",
+      "releaseId": "c1ed7f82db46c18a18e9ffe63d53307075e750101e962aff28c5747e950c9ebe",
+      "configurations": [
+        {
+          "inputMinVolts": 3.1,
+          "inputMaxVolts": 3.6,
+          "outputVolts": 2.8,
+          "maxLoadAmps": 0.2,
+          "values": {},
+          "circuitJsonPath": "dist/default/circuit.json"
+        }
+      ]
+    }
+  ]
+}

@@ -14,7 +14,9 @@ export function PackagePreviewToolbar({
   packageUrl,
   disabled = false,
   hidePackageLink = false,
+  className = "",
 }: {
+  className?: string
   views?: { id: string; label: string }[]
   view?: string
   onViewChange?: (view: string) => void
@@ -23,7 +25,9 @@ export function PackagePreviewToolbar({
   hidePackageLink?: boolean
 }) {
   return (
-    <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+    <div
+      className={`mb-4 flex flex-wrap items-center justify-between gap-3 ${className}`}
+    >
       <div
         className="flex flex-wrap gap-1 rounded-md bg-gray-100 p-1"
         role="group"

@@ -1,5 +1,6 @@
+import { gzipSync, gunzipSync } from "node:zlib"
 import { expect, test } from "./fixtures/power-designer-test"
-import { powerDesigns } from "../src/lib/power-designer/catalog"
+import { powerDesigns } from "../scripts/lib/power-reference-designs"
 
 test.use({
   launchOptions: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH
@@ -18,7 +19,7 @@ test("requirements entry: matching, no-match, invalid input and inclusive bounda
   await expect(page.getByRole("combobox", { name: "Preset" })).toHaveCount(0)
   await page.getByRole("button", { name: "Find circuits" }).click()
   await expect(
-    page.getByRole("heading", { name: "1 matching design", exact: true }),
+    page.getByRole("heading", { name: "2 matching designs", exact: true }),
   ).toBeVisible()
   await page.getByLabel("Output voltage (V)", { exact: true }).fill("12")
   await page.getByRole("button", { name: "Find circuits" }).click()
@@ -47,7 +48,7 @@ test("requirements entry: matching, no-match, invalid input and inclusive bounda
     await page.getByRole("button", { name: "Find circuits" }).click()
     const results = page.getByRole("region", { name: /matching design/ })
     await expect(
-      results.locator(`a[href="/power-designer?design=${design.id}"]`),
+      results.locator(`a[data-reference-id="${design.id}"]`),
     ).toHaveAttribute("aria-current", "true")
   }
 })
@@ -71,7 +72,7 @@ for (const design of powerDesigns) {
         packageRequests.push(request.url())
     })
     await page.goto(`${baseUrl}/power-designer`)
-    await page.locator(`a[href="/power-designer?design=${design.id}"]`).click()
+    await page.locator(`a[data-reference-id="${design.id}"]`).click()
     await expect(page).toHaveURL(
       `${baseUrl}/power-designer?design=${design.id}`,
     )
@@ -97,12 +98,23 @@ for (const design of powerDesigns) {
     await preview.getByRole("button", { name: "Copy TSX" }).click()
     await expect(preview.getByRole("status")).toHaveText("TSX copied")
     const copied = await page.evaluate(() => navigator.clipboard.readText())
+    const reference = (
+      await (await request.get(`${baseUrl}/power-designer/catalog.json`)).json()
+    ).packages.find((pkg: { id: string }) => pkg.id === design.id)
+    const release = await (
+      await request.get(`${baseUrl}${reference.rootUrl}/release.json`)
+    ).json()
+    const variant = release.manifest.variants.find(
+      (variant: { values: Record<string, unknown> }) =>
+        JSON.stringify(variant.values) ===
+        JSON.stringify(release.manifest.defaults),
+    )
     const expectedSource = await request.get(
-      `${baseUrl}/power-designer/${design.id}/index.tsx`,
+      `${baseUrl}${reference.rootUrl}/${release.sources[variant.circuitJsonPath]}`,
     )
     expect(expectedSource.ok()).toBe(true)
     expect(copied).toBe(await expectedSource.text())
-    expect(copied).toContain("export default function PowerSupply")
+    expect(copied).toContain("export default function ConfiguredPowerSupply")
     const circuit = await (
       await request.get(`${baseUrl}/power-designer/${design.id}/circuit.json`)
     ).json()
@@ -173,13 +185,16 @@ test("preview failure offers recovery and invalid design stays local", async ({
   page,
 }) => {
   test.setTimeout(60000)
-  await page.route("**/power-designer/tps61023-5v/circuit.json", (route) =>
-    route.fulfill({ status: 503, body: "unavailable" }),
+  await page.route(
+    "**/power-designer/packages/tps61023-5v/dist/preview-circuits.json.gz",
+    (route) => route.fulfill({ status: 503, body: "unavailable" }),
   )
   await page.goto(`${baseUrl}/power-designer?design=tps61023-5v`)
   await expect(page.getByRole("alert")).toContainText("Unable to load")
-  await page.unroute("**/power-designer/tps61023-5v/circuit.json")
-  await page.getByRole("button", { name: "Retry preview" }).click()
+  await page.unroute(
+    "**/power-designer/packages/tps61023-5v/dist/preview-circuits.json.gz",
+  )
+  await page.getByRole("button", { name: "Retry", exact: true }).click()
   await expect(
     page.getByRole("button", { name: "Search schematic" }),
   ).toBeVisible()
@@ -227,7 +242,7 @@ test("workspace keeps one list and uses the standard viewers without extra descr
     exact: true,
   })
   await expect(results.getByRole("link")).toHaveCount(2)
-  await results.locator('a[href="/power-designer?design=tps63001-3v3"]').click()
+  await results.locator('a[data-reference-id="tps63001-3v3"]').click()
   await expect(
     page
       .locator("#design-preview")
@@ -240,7 +255,7 @@ test("workspace keeps one list and uses the standard viewers without extra descr
     exact: true,
   })
   await expect(catalog.getByRole("link")).toHaveCount(5)
-  await catalog.locator('a[href="/power-designer?design=tps5430-5v"]').click()
+  await catalog.locator('a[data-reference-id="tps5430-5v"]').click()
   await expect(
     page.getByRole("note", { name: "Requirements mismatch" }),
   ).toHaveCount(0)
@@ -268,7 +283,7 @@ for (const [id, label] of [
     page,
   }) => {
     await page.goto(`${baseUrl}/power-designer`)
-    await page.locator(`a[href="/power-designer?design=${id}"]`).click()
+    await page.locator(`a[data-reference-id="${id}"]`).click()
     await page.getByRole("button", { name: "Simulation", exact: true }).click()
     const image = page.getByRole("img", {
       name: "Circuit Simulation",
@@ -290,13 +305,30 @@ test("simulation view appears only for supplied result data", async ({
   request,
 }) => {
   const { simulationPreview } = await import("./fixtures/simulation-preview")
-  const response = await request.get(
-    `${baseUrl}/power-designer/tps5430-5v/circuit.json`,
+  const root = `${baseUrl}/power-designer/packages/tps5430-5v`
+  const release = await (await request.get(`${root}/release.json`)).json()
+  const response = await request.get(`${root}/${release.manifest.bundlePath}`)
+  const bytes = await response.body()
+  const bundle = JSON.parse(
+    (bytes[0] === 0x1f && bytes[1] === 0x8b
+      ? gunzipSync(bytes)
+      : bytes
+    ).toString(),
   )
-  const circuit = await response.json()
-  const artifact = "**/power-designer/tps5430-5v/circuit.json"
+  const path = "dist/output-5/circuit.json"
+  const circuit = bundle[path]
+  const artifact =
+    "**/power-designer/packages/tps5430-5v/dist/preview-circuits.json.gz"
   await page.route(artifact, (route) =>
-    route.fulfill({ json: [...circuit, simulationPreview[0]] }),
+    route.fulfill({
+      body: gzipSync(
+        JSON.stringify({
+          ...bundle,
+          [path]: [...circuit, simulationPreview[0]],
+        }),
+      ),
+      contentType: "application/octet-stream",
+    }),
   )
   await page.goto(`${baseUrl}/power-designer?design=tps5430-5v`)
   await expect(
@@ -307,7 +339,15 @@ test("simulation view appears only for supplied result data", async ({
   ).toHaveCount(0)
   await page.unroute(artifact)
   await page.route(artifact, (route) =>
-    route.fulfill({ json: [...circuit, ...simulationPreview] }),
+    route.fulfill({
+      body: gzipSync(
+        JSON.stringify({
+          ...bundle,
+          [path]: [...circuit, ...simulationPreview],
+        }),
+      ),
+      contentType: "application/octet-stream",
+    }),
   )
   await page.reload()
   await page.getByRole("button", { name: "Simulation", exact: true }).click()

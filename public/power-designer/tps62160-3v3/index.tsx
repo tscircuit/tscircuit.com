@@ -1,7 +1,7 @@
 // Original editable tscircuit transcription; official circuit: https://www.ti.com/lit/pdf/slvu483
 // Named parts and rated passives; see docs/power-designer-electrical-review.md for substitutions and limits.
 // PCB routing remains an engineering draft, not hardware-validated.
-// Fixed nominal output: changing components requires a new electrical review.
+// Discrete reviewed output settings; see docs/power-designer-configurations.md.
 // Original copper geometry, dimensions in mm; no vendor CAD assets are embedded.
 function TwoPadFootprint({
   padWidth,
@@ -64,7 +64,13 @@ function getBodyModel({
   }
 }
 
-export default function PowerSupply() {
+export default function PowerSupply({
+  outputVoltage = 3.3,
+}: {
+  outputVoltage?: 1.8 | 3.3
+} = {}) {
+  if (outputVoltage !== 1.8 && outputVoltage !== 3.3)
+    throw new Error("Unsupported output voltage")
   return (
     <board width="32mm" height="24mm" layers={2} defaultTraceWidth="0.25mm">
       <schematicsheet name="Power" />
@@ -351,9 +357,11 @@ export default function PowerSupply() {
         pcbX={3}
         pcbY={-2.5}
         pcbRotation={90}
-        resistance="1.21M"
+        resistance={outputVoltage === 3.3 ? "1.21M" : "475k"}
         tolerance="1%"
-        manufacturerPartNumber="CRCW06031M21FKEA"
+        manufacturerPartNumber={
+          outputVoltage === 3.3 ? "CRCW06031M21FKEA" : "CRCW0603475KFKEA"
+        }
         datasheetUrl="https://www.vishay.com/docs/20035/dcrcwe3.pdf"
         footprint={
           <TwoPadFootprint

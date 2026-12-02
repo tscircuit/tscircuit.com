@@ -1,0 +1,53 @@
+{
+  "version": 2,
+  "parameters": [
+    {
+      "id": "outputVoltage",
+      "label": "Output voltage",
+      "type": "number",
+      "default": 5,
+      "unit": "V",
+      "options": [
+        {
+          "value": 3.3,
+          "number": 3.3
+        },
+        {
+          "value": 5,
+          "number": 5
+        }
+      ]
+    }
+  ],
+  "defaults": {
+    "outputVoltage": 5
+  },
+  "componentPartNumbers": [
+    "TPS5430DDAR",
+    "C4532X7R1H475K200KB",
+    "C1608X7R1H103K080AA",
+    "MSS1278-223MLD",
+    "B340A",
+    "10TPB220M",
+    "CRCW060310K0FKEA",
+    "CRCW06035K90FKEA",
+    "CRCW06033K24FKEA"
+  ],
+  "bundlePath": "dist/preview-circuits.json.gz",
+  "variants": [
+    {
+      "values": {
+        "outputVoltage": 3.3
+      },
+      "circuitJsonPath": "dist/output-3-3/circuit.json",
+      "glbPath": "dist/output-3-3/3d.glb"
+    },
+    {
+      "values": {
+        "outputVoltage": 5
+      },
+      "circuitJsonPath": "dist/output-5/circuit.json",
+      "glbPath": "dist/output-5/3d.glb"
+    }
+  ]
+}

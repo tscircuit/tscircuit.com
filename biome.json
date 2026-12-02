@@ -14,7 +14,8 @@
       "package.json",
       ".vercel",
       "src/index.css",
-      "renovate.json"
+      "renovate.json",
+      "scripts/power-designer-simulations/results"
     ]
   },
   "javascript": {

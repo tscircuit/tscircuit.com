@@ -1,3 +1,7 @@
+import {
+  loadPackageConfigurationSnapshot,
+  type PackageConfigurationArtifactSource,
+} from "@/lib/package-configuration-artifacts"
 import { downloadPackagePreviewGlb } from "@/lib/package-preview-glb"
 import {
   downloadPreviewCircuitBundle,
@@ -16,8 +20,27 @@ import { useApiBaseUrl } from "./use-packages-base-api-url"
 export function usePackageConfiguration({
   name,
   selection,
-}: { name: string; selection: PackagePreviewSelection }) {
-  const pkg = usePackageByName(name)
+  artifactSource,
+}: {
+  name: string
+  selection: PackagePreviewSelection
+  artifactSource?: PackageConfigurationArtifactSource
+}) {
+  const local = useQuery(
+    [
+      "packageConfigurationSnapshot",
+      artifactSource?.rootUrl,
+      artifactSource?.releaseId,
+    ],
+    ({ signal }) => loadPackageConfigurationSnapshot(artifactSource!, signal),
+    {
+      enabled: Boolean(artifactSource),
+      staleTime: Infinity,
+      retry: false,
+      refetchOnWindowFocus: false,
+    },
+  )
+  const pkg = usePackageByName(artifactSource ? null : name)
   const [snapshot, setSnapshot] = useState<{
     name: string
     releaseId: string
@@ -29,19 +52,24 @@ export function usePackageConfiguration({
       setSnapshot({ name, releaseId: builtReleaseId })
   }, [name, builtReleaseId, snapshot?.name])
   const releaseId =
+    artifactSource?.releaseId ||
     selection.release ||
     (snapshot?.name === name ? snapshot.releaseId : builtReleaseId) ||
     undefined
   const release = usePackageRelease(
-    releaseId ? { package_release_id: releaseId } : null,
+    !artifactSource && releaseId ? { package_release_id: releaseId } : null,
     { refetchOnMount: false },
   )
-  const files = usePackageFiles(releaseId, { refetchOnMount: false })
+  const publishedFiles = usePackageFiles(
+    artifactSource ? undefined : releaseId,
+    { refetchOnMount: false },
+  )
+  const files = artifactSource ? local.data?.files : publishedFiles.data
   const manifestQuery = usePackagePreviewManifest({
-    releaseId,
-    files: files.data,
+    releaseId: artifactSource ? undefined : releaseId,
+    files: artifactSource ? undefined : files,
   })
-  const manifest = manifestQuery.data
+  const manifest = artifactSource ? local.data?.manifest : manifestQuery.data
   const variant = manifest
     ? findParameterVariantByPath(manifest, selection.file)
     : undefined
@@ -50,17 +78,24 @@ export function usePackageConfiguration({
   const view = selection.view ?? "schematic"
 
   const circuits = useQuery(
-    ["packageConfigurationCircuits", releaseId, apiBaseUrl, token],
+    [
+      "packageConfigurationCircuits",
+      artifactSource?.rootUrl,
+      releaseId,
+      apiBaseUrl,
+      token,
+    ],
     async ({ signal }) => {
-      const file = files.data!.find(
-        (f) => f.file_path === manifest!.bundlePath,
-      )!
+      const file = files!.find((f) => f.file_path === manifest!.bundlePath)!
       return downloadPreviewCircuitBundle({
         apiBaseUrl,
         packageFileId: file.package_file_id,
         token,
         signal,
         manifest: manifest!,
+        artifactUrl: artifactSource
+          ? `${artifactSource.rootUrl}/${file.file_path}`
+          : undefined,
       })
     },
     {
@@ -71,7 +106,13 @@ export function usePackageConfiguration({
     },
   )
   const models = useQuery(
-    ["packageConfigurationModels", releaseId, apiBaseUrl, token],
+    [
+      "packageConfigurationModels",
+      artifactSource?.rootUrl,
+      releaseId,
+      apiBaseUrl,
+      token,
+    ],
     async ({ signal }) => {
       const buffers: Record<string, ArrayBuffer> = {}
       const pending = [
@@ -81,12 +122,15 @@ export function usePackageConfiguration({
         Array.from({ length: Math.min(3, pending.length) }, async () => {
           while (pending.length) {
             const path = pending.shift()!
-            const file = files.data!.find((f) => f.file_path === path)!
+            const file = files!.find((f) => f.file_path === path)!
             const buffer = await downloadPackagePreviewGlb({
               apiBaseUrl,
               packageFileId: file.package_file_id,
               token,
               signal,
+              artifactUrl: artifactSource
+                ? `${artifactSource.rootUrl}/${file.file_path}`
+                : undefined,
             })
             buffers[file.package_file_id] = buffer
           }
@@ -102,22 +146,46 @@ export function usePackageConfiguration({
     },
   )
 
-  const hasManifest = files.data?.some(
-    (f) => f.file_path === "dist/preview.json",
+  const sources = useQuery(
+    ["packageConfigurationSources", artifactSource?.rootUrl, releaseId],
+    async ({ signal }) =>
+      Object.fromEntries(
+        await Promise.all(
+          Object.entries(local.data!.sources).map(
+            async ([path, sourcePath]) => {
+              const response = await fetch(
+                `${artifactSource!.rootUrl}/${sourcePath}`,
+                { signal },
+              )
+              if (!response.ok) throw new Error("Unable to load configured TSX")
+              return [path, await response.text()]
+            },
+          ),
+        ),
+      ),
+    {
+      enabled: Boolean(artifactSource && local.data),
+      staleTime: Infinity,
+      retry: false,
+      refetchOnWindowFocus: false,
+    },
   )
-  const metadataReady = Boolean(
-    pkg.data && release.data && files.data && (!hasManifest || manifest),
-  )
+  const hasManifest = files?.some((f) => f.file_path === "dist/preview.json")
+  const metadataReady = artifactSource
+    ? Boolean(local.data)
+    : Boolean(pkg.data && release.data && files && (!hasManifest || manifest))
   const mismatchedRelease =
     pkg.data && release.data && pkg.data.package_id !== release.data.package_id
   const error =
     pkg.error ||
     release.error ||
-    files.error ||
+    publishedFiles.error ||
+    local.error ||
+    sources.error ||
     manifestQuery.error ||
     circuits.error ||
     (view === "3d" && models.error) ||
-    (pkg.data && !releaseId
+    (!artifactSource && pkg.data && !releaseId
       ? new Error("This package has no built release.")
       : null) ||
     (mismatchedRelease
@@ -125,6 +193,7 @@ export function usePackageConfiguration({
       : null)
   const ready =
     metadataReady &&
+    (!artifactSource || Boolean(sources.data)) &&
     (!manifest || Boolean(circuits.data && (view !== "3d" || models.data)))
   return {
     name,
@@ -134,29 +203,33 @@ export function usePackageConfiguration({
     manifest,
     variant,
     packageInfo: pkg.data,
+    source: variant ? sources.data?.[variant.circuitJsonPath] : undefined,
     packageRelease: release.data,
     packageError: pkg.error || release.error,
-    files: files.data,
+    files,
     ready,
     metadataReady,
     error,
+    circuitBundle: circuits.data,
     circuitJson: variant ? circuits.data?.[variant.circuitJsonPath] : undefined,
     scope: {
-      releaseId,
+      releaseId: artifactSource ? undefined : releaseId,
       usePublishedArtifacts: metadataReady && !hasManifest,
       previewFilePath: variant?.circuitJsonPath ?? selection.file,
       circuitJson: variant
         ? (circuits.data?.[variant.circuitJsonPath] ?? null)
         : null,
       glb: models.data?.[
-        files.data?.find((f) => f.file_path === variant?.glbPath)
-          ?.package_file_id ?? ""
+        files?.find((f) => f.file_path === variant?.glbPath)?.package_file_id ??
+          ""
       ],
     },
     retry: () => {
       if (pkg.error) void pkg.refetch()
       if (release.error) void release.refetch()
-      if (files.error) void files.refetch()
+      if (publishedFiles.error) void publishedFiles.refetch()
+      if (local.error) void local.refetch()
+      if (sources.error) void sources.refetch()
       if (manifestQuery.error) void manifestQuery.refetch()
       if (circuits.error) void circuits.refetch()
       if (models.error) void models.refetch()

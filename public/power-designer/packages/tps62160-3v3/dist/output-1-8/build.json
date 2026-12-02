@@ -1,0 +1,1 @@
+{"sourceSha256":"276aea20794f4477afedea0da9f2e57c33ed847037bb0ee559e573e486b0675e","parameters":{"outputVoltage":1.8},"limits":{"inputMinVolts":3.7,"inputMaxVolts":17,"outputVolts":1.8,"maxLoadAmps":1,"values":{"outputVoltage":1.8}},"componentsChecked":8,"modelsChecked":8,"drcIssueCount":0}

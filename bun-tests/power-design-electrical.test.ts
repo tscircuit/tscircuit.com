@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test"
 import { runAllChecks } from "@tscircuit/checks"
 import type { AnyCircuitElement } from "circuit-json"
-import { powerDesigns } from "../src/lib/power-designer/catalog"
+import { powerDesigns } from "../scripts/lib/power-reference-designs"
 import { verifyPowerDesignModels } from "../scripts/lib/verify-power-design-models"
 import { verifyPowerDesignComponents } from "../scripts/lib/verify-power-design-components"
 

@@ -1,0 +1,51 @@
+{
+  "version": 2,
+  "parameters": [
+    {
+      "id": "outputVoltage",
+      "label": "Output voltage",
+      "type": "number",
+      "default": 5,
+      "unit": "V",
+      "options": [
+        {
+          "value": 3.6,
+          "number": 3.6
+        },
+        {
+          "value": 5,
+          "number": 5
+        }
+      ]
+    }
+  ],
+  "defaults": {
+    "outputVoltage": 5
+  },
+  "componentPartNumbers": [
+    "TPS61023DRLR",
+    "C2012X5R1E106K125AB",
+    "XEL4030-102MEC",
+    "C2012X5R1E226M125AC",
+    "CRCW0603499KFKEA",
+    "CRCW0603100KFKEA",
+    "CRCW0603732KFKEA"
+  ],
+  "bundlePath": "dist/preview-circuits.json.gz",
+  "variants": [
+    {
+      "values": {
+        "outputVoltage": 3.6
+      },
+      "circuitJsonPath": "dist/output-3-6/circuit.json",
+      "glbPath": "dist/output-3-6/3d.glb"
+    },
+    {
+      "values": {
+        "outputVoltage": 5
+      },
+      "circuitJsonPath": "dist/output-5/circuit.json",
+      "glbPath": "dist/output-5/3d.glb"
+    }
+  ]
+}

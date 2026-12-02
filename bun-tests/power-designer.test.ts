@@ -1,8 +1,6 @@
+import { powerDesigns } from "../scripts/lib/power-reference-designs"
 import { describe, expect, test } from "bun:test"
-import {
-  powerDesigns,
-  type PowerRequirements,
-} from "../src/lib/power-designer/catalog"
+import { type PowerRequirements } from "../src/lib/power-designer/catalog"
 import {
   matchPowerDesigns,
   validatePowerRequirements,

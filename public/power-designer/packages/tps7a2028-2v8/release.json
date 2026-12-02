@@ -1,0 +1,55 @@
+{
+  "name": "power-reference/tps7a20",
+  "releaseId": "c1ed7f82db46c18a18e9ffe63d53307075e750101e962aff28c5747e950c9ebe",
+  "manifest": {
+    "version": 2,
+    "parameters": [],
+    "defaults": {},
+    "componentPartNumbers": ["TPS7A2028PDBVR", "C1608X7R1E105K080AB"],
+    "bundlePath": "dist/preview-circuits.json.gz",
+    "variants": [
+      {
+        "values": {},
+        "circuitJsonPath": "dist/default/circuit.json",
+        "glbPath": "dist/default/3d.glb"
+      }
+    ]
+  },
+  "files": [
+    {
+      "file_path": "dist/default/index.tsx",
+      "package_file_id": "dist/default/index.tsx"
+    },
+    {
+      "file_path": "dist/default/circuit.json",
+      "package_file_id": "dist/default/circuit.json"
+    },
+    {
+      "file_path": "dist/default/3d.glb",
+      "package_file_id": "dist/default/3d.glb"
+    },
+    {
+      "file_path": "dist/default/build.json",
+      "package_file_id": "dist/default/build.json"
+    },
+    {
+      "file_path": "dist/preview-circuits.json.gz",
+      "package_file_id": "dist/preview-circuits.json.gz"
+    },
+    {
+      "file_path": "dist/preview.json",
+      "package_file_id": "dist/preview.json"
+    }
+  ],
+  "sources": {
+    "dist/default/circuit.json": "dist/default/index.tsx"
+  },
+  "artifactSha256": {
+    "dist/default/index.tsx": "ea58c2b50d5818bd23f32bb1073d647c257623a052fce9c5eb730bc624462be9",
+    "dist/default/circuit.json": "3c4a54afd80148d74ce80846885ab6ae50516ce2a2350571a9ec2045b568f143",
+    "dist/default/3d.glb": "5828c0215c4efbe492cfad5891e7e6fcf466c9210a3667267ea0dfa52bfa341a",
+    "dist/default/build.json": "c6673e84a12167594f13783e46789b04d36954dcac4017e60a7c56ada259798c",
+    "dist/preview-circuits.json.gz": "456247b5f84539129356ece7a68f523f1277313742e045418b0b8c9a609dfb38",
+    "dist/preview.json": "2181da9d776f1c4e40cc97c284f09b97597b50b9a970c5aaac72175e631e9c94"
+  }
+}

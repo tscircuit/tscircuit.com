@@ -1,54 +1,53 @@
 import { PackagePreviewProvider } from "@/components/PackagePreviewScope"
-import { PackagePreviewToolbar } from "@/components/PackagePreviewToolbar"
-import { PackageCircuitPreview } from "@/components/ViewPackagePage/components/package-circuit-preview"
-import { KeepMountedView } from "@/components/ViewPackagePage/components/keep-mounted-view"
+import { PackageConfigurationPreview } from "@/components/PackageConfigurationPreview"
 import { Button } from "@/components/ui/button"
+import { usePackageConfiguration } from "@/hooks/use-package-configuration"
 import { getCircuitPreviewViews } from "@/lib/get-circuit-preview-views"
-import {
-  getPowerDesignArtifactPaths,
-  type PowerDesign,
-} from "@/lib/power-designer/catalog"
-import { AnalogSimulationViewer } from "@tscircuit/schematic-viewer"
-import type { AnyCircuitElement } from "circuit-json"
-import { lazy, Suspense, useState } from "react"
-import { useQuery } from "react-query"
-
-const BOMView = lazy(
-  () => import("@/components/ViewPackagePage/components/tab-views/bom-view"),
-)
-
-async function loadPowerDesign(design: PowerDesign) {
-  const paths = getPowerDesignArtifactPaths(design.id)
-  const [sourceResponse, circuitResponse] = await Promise.all([
-    fetch(paths.source),
-    fetch(paths.circuit),
-  ])
-  if (!sourceResponse.ok || !circuitResponse.ok)
-    throw new Error("Unable to load design artifacts.")
-  const source = await sourceResponse.text()
-  const circuitJson: AnyCircuitElement[] = await circuitResponse.json()
-  if (
-    !Array.isArray(circuitJson) ||
-    !getCircuitPreviewViews(circuitJson).length
-  )
-    throw new Error("Invalid circuit preview.")
-  return { source, circuitJson }
-}
+import type { PowerReferencePackage } from "@/lib/power-designer/catalog"
+import type { PackagePreviewSelection } from "@/lib/package-preview-selection"
+import { useEffect, useState } from "react"
 
 export default function PowerDesignPreview({
   design,
-}: { design: PowerDesign }) {
-  const artifacts = useQuery(
-    ["powerDesignerArtifacts", design.id],
-    () => loadPowerDesign(design),
-    { staleTime: Infinity, retry: false, refetchOnWindowFocus: false },
-  )
+  selection,
+  onSelectionChange,
+  revealRequest,
+  onReady,
+}: {
+  revealRequest?: number
+  onReady?: () => void
+  design: PowerReferencePackage
+  selection: PackagePreviewSelection
+  onSelectionChange: (selection: PackagePreviewSelection) => void
+}) {
+  const configuration = usePackageConfiguration({
+    name: design.name,
+    selection,
+    artifactSource: { rootUrl: design.rootUrl, releaseId: design.releaseId },
+  })
   const [copyStatus, setCopyStatus] = useState("")
-  const [selectedView, setSelectedView] = useState("schematic")
-  const views = getCircuitPreviewViews(artifacts.data?.circuitJson ?? [])
-  const view = views.some((item) => item.id === selectedView)
-    ? selectedView
-    : (views[0]?.id ?? "schematic")
+  const views = getCircuitPreviewViews(configuration.circuitJson ?? [])
+  const view = views.some((item) => item.id === configuration.view)
+    ? configuration.view
+    : "schematic"
+  const unknownSelection =
+    configuration.manifest &&
+    selection.file &&
+    !configuration.manifest.variants.some(
+      (variant) => variant.circuitJsonPath === selection.file,
+    )
+  const mismatchedRelease =
+    selection.release && selection.release !== design.releaseId
+  const error =
+    unknownSelection || mismatchedRelease
+      ? new Error(
+          "This configuration is not available in the selected release.",
+        )
+      : configuration.error
+  useEffect(() => setCopyStatus(""), [configuration.variant?.circuitJsonPath])
+  useEffect(() => {
+    if (configuration.ready && !error) onReady?.()
+  }, [configuration.ready, revealRequest, onReady, error])
   return (
     <section
       id="design-preview"
@@ -58,6 +57,7 @@ export default function PowerDesignPreview({
       <div className="grid min-h-[72px] gap-3 px-5 py-4 sm:flex sm:flex-wrap sm:items-center sm:justify-between">
         <h2
           id="design-preview-heading"
+          tabIndex={-1}
           className="text-xl font-semibold tracking-tight"
         >
           {design.chip}
@@ -74,12 +74,14 @@ export default function PowerDesignPreview({
             </a>
           </Button>
           <Button
-            disabled={!artifacts.data}
+            disabled={
+              !configuration.ready || Boolean(error) || !configuration.source
+            }
             aria-label="Copy TSX"
             className="h-9 min-w-24 rounded-md bg-blue-600 px-4 shadow-sm hover:bg-blue-700"
             onClick={async () => {
               try {
-                await navigator.clipboard.writeText(artifacts.data!.source)
+                await navigator.clipboard.writeText(configuration.source!)
                 setCopyStatus("TSX copied")
               } catch {
                 setCopyStatus("Clipboard unavailable.")
@@ -94,50 +96,69 @@ export default function PowerDesignPreview({
         {copyStatus}
       </p>
       <div className="min-h-16 border-t border-slate-200 px-5 pt-3">
-        <PackagePreviewToolbar
-          view={view}
-          views={views}
-          onViewChange={setSelectedView}
-          hidePackageLink
-          disabled={!artifacts.data}
-        />
-      </div>
-      {artifacts.isError ? (
-        <div role="alert" className="space-y-4 p-6 text-sm">
-          <p>Unable to load the circuit preview.</p>
-          <Button variant="outline" onClick={() => artifacts.refetch()}>
-            Retry preview
-          </Button>
-        </div>
-      ) : !artifacts.data ? (
-        <p className="flex h-[620px] items-center justify-center text-sm text-slate-500">
-          Loading circuit preview…
-        </p>
-      ) : (
-        <PackagePreviewProvider
-          value={{ circuitJson: artifacts.data.circuitJson }}
-        >
-          <PackageCircuitPreview view={view} />
-          <KeepMountedView active={view === "bom"}>
-            <Suspense
-              fallback={
-                <p className="flex h-[620px] items-center justify-center text-sm text-slate-500">
-                  Loading BOM view…
-                </p>
+        {unknownSelection || mismatchedRelease ? (
+          <div
+            role="alert"
+            className="flex h-[700px] flex-col items-center justify-center gap-4 text-sm"
+          >
+            <p>
+              This configuration is unavailable in the current reference
+              package.
+            </p>
+            <Button
+              variant="outline"
+              onClick={() =>
+                onSelectionChange({
+                  release: design.releaseId,
+                  view: "schematic",
+                })
               }
             >
-              <BOMView />
-            </Suspense>
-          </KeepMountedView>
-          <KeepMountedView active={view === "simulation"}>
-            <AnalogSimulationViewer
-              circuitJson={artifacts.data.circuitJson}
-              hideSchematic
-              containerStyle={{ height: 620 }}
+              Open current configuration
+            </Button>
+          </div>
+        ) : (
+          <PackagePreviewProvider value={configuration.scope}>
+            <PackageConfigurationPreview
+              configuration={{
+                ...configuration,
+                view,
+                error,
+                ready: configuration.ready && !error,
+              }}
+              layout="inline"
+              showUsage={false}
+              hidePackageLink
+              views={
+                views.length ? views : [{ id: "schematic", label: "Schematic" }]
+              }
+              parameterFallback={
+                <div className="flex min-h-20 items-start pt-1">
+                  <div>
+                    <span className="mb-1 block text-sm font-medium text-slate-600">
+                      Output voltage
+                    </span>
+                    <span className="text-sm tabular-nums">
+                      {design.outputVolts} V
+                    </span>
+                  </div>
+                </div>
+              }
+              onSelectionChange={(next) => {
+                const circuit = configuration.circuitBundle?.[next.file ?? ""]
+                const nextView =
+                  circuit &&
+                  !getCircuitPreviewViews(circuit).some(
+                    (item) => item.id === next.view,
+                  )
+                    ? "schematic"
+                    : next.view
+                onSelectionChange({ ...next, view: nextView })
+              }}
             />
-          </KeepMountedView>
-        </PackagePreviewProvider>
-      )}
+          </PackagePreviewProvider>
+        )}
+      </div>
     </section>
   )
 }

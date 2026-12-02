@@ -170,27 +170,63 @@ export async function downloadPreviewCircuitBundle({
   token,
   signal,
   manifest,
+  artifactUrl,
 }: {
+  artifactUrl?: string
   apiBaseUrl: string
   packageFileId: string
   token?: string
   signal?: AbortSignal
   manifest: PreviewParameterManifest
 }) {
-  const response = await fetchPackageArtifact({
-    apiBaseUrl,
-    packageFileId,
-    token,
-    signal: signal
-      ? AbortSignal.any([signal, AbortSignal.timeout(60_000)])
-      : AbortSignal.timeout(60_000),
-  })
+  const timeoutSignal = signal
+    ? AbortSignal.any([signal, AbortSignal.timeout(60_000)])
+    : AbortSignal.timeout(60_000)
+  const response = artifactUrl
+    ? await fetch(artifactUrl, { signal: timeoutSignal })
+    : await fetchPackageArtifact({
+        apiBaseUrl,
+        packageFileId,
+        token,
+        signal: timeoutSignal,
+      })
   if (!response.ok || !response.body)
     throw new Error("Unable to load parameter circuits")
-  // Bound decoded data before parsing, including gzip decompression.
-  const reader = response.body
-    .pipeThrough(new DecompressionStream("gzip"))
-    .getReader()
+  // Browsers may already decode a static .gz response served with HTTP gzip.
+  // Inspect actual bytes, then preserve the decoded-size bound in both cases.
+  const sourceReader = response.body.getReader()
+  const prefix: Uint8Array[] = []
+  let prefixSize = 0
+  while (prefixSize < 2) {
+    const chunk = await sourceReader.read()
+    if (chunk.done) break
+    prefix.push(chunk.value)
+    prefixSize += chunk.value.byteLength
+  }
+  const header = new Uint8Array(prefixSize)
+  let headerOffset = 0
+  for (const chunk of prefix) {
+    header.set(chunk, headerOffset)
+    headerOffset += chunk.length
+  }
+  const stream = new ReadableStream<BufferSource>({
+    start(controller) {
+      for (const chunk of prefix) controller.enqueue(new Uint8Array(chunk))
+    },
+    async pull(controller) {
+      const chunk = await sourceReader.read()
+      if (chunk.done) controller.close()
+      else controller.enqueue(new Uint8Array(chunk.value))
+    },
+    cancel(reason) {
+      return sourceReader.cancel(reason)
+    },
+  })
+  const reader = (
+    header[0] === 0x1f && header[1] === 0x8b
+      ? stream.pipeThrough(new DecompressionStream("gzip"))
+      : stream
+  ).getReader()
   const chunks: Uint8Array[] = []
   let size = 0
   try {
@@ -200,7 +236,11 @@ export async function downloadPreviewCircuitBundle({
       size += value.byteLength
       if (size > 64 * 1024 * 1024)
         throw new Error("Parameter circuit bundle exceeds 64 MB")
-      chunks.push(value)
+      chunks.push(
+        value instanceof ArrayBuffer
+          ? new Uint8Array(value)
+          : new Uint8Array(value.buffer, value.byteOffset, value.byteLength),
+      )
     }
   } finally {
     await reader.cancel()

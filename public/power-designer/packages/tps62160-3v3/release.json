@@ -1,0 +1,115 @@
+{
+  "name": "power-reference/tps62160",
+  "releaseId": "16fdc0cfb5e91a5abc7c54048814323fabef14030d3db2c186ba5c5db9179e27",
+  "manifest": {
+    "version": 2,
+    "parameters": [
+      {
+        "id": "outputVoltage",
+        "label": "Output voltage",
+        "type": "number",
+        "default": 3.3,
+        "unit": "V",
+        "options": [
+          {
+            "value": 1.8,
+            "number": 1.8
+          },
+          {
+            "value": 3.3,
+            "number": 3.3
+          }
+        ]
+      }
+    ],
+    "defaults": {
+      "outputVoltage": 3.3
+    },
+    "componentPartNumbers": [
+      "TPS62160DSGR",
+      "C2012X5R1E106K125AB",
+      "TPSV686M035R0150",
+      "VLS3012CX-2R2M-1",
+      "C2012X5R1E226M125AC",
+      "CRCW0603475KFKEA",
+      "CRCW0603383KFKEA",
+      "CRCW0603100KFKEA",
+      "CRCW06031M21FKEA"
+    ],
+    "bundlePath": "dist/preview-circuits.json.gz",
+    "variants": [
+      {
+        "values": {
+          "outputVoltage": 1.8
+        },
+        "circuitJsonPath": "dist/output-1-8/circuit.json",
+        "glbPath": "dist/output-1-8/3d.glb"
+      },
+      {
+        "values": {
+          "outputVoltage": 3.3
+        },
+        "circuitJsonPath": "dist/output-3-3/circuit.json",
+        "glbPath": "dist/output-3-3/3d.glb"
+      }
+    ]
+  },
+  "files": [
+    {
+      "file_path": "dist/output-1-8/index.tsx",
+      "package_file_id": "dist/output-1-8/index.tsx"
+    },
+    {
+      "file_path": "dist/output-1-8/circuit.json",
+      "package_file_id": "dist/output-1-8/circuit.json"
+    },
+    {
+      "file_path": "dist/output-1-8/3d.glb",
+      "package_file_id": "dist/output-1-8/3d.glb"
+    },
+    {
+      "file_path": "dist/output-1-8/build.json",
+      "package_file_id": "dist/output-1-8/build.json"
+    },
+    {
+      "file_path": "dist/output-3-3/index.tsx",
+      "package_file_id": "dist/output-3-3/index.tsx"
+    },
+    {
+      "file_path": "dist/output-3-3/circuit.json",
+      "package_file_id": "dist/output-3-3/circuit.json"
+    },
+    {
+      "file_path": "dist/output-3-3/3d.glb",
+      "package_file_id": "dist/output-3-3/3d.glb"
+    },
+    {
+      "file_path": "dist/output-3-3/build.json",
+      "package_file_id": "dist/output-3-3/build.json"
+    },
+    {
+      "file_path": "dist/preview-circuits.json.gz",
+      "package_file_id": "dist/preview-circuits.json.gz"
+    },
+    {
+      "file_path": "dist/preview.json",
+      "package_file_id": "dist/preview.json"
+    }
+  ],
+  "sources": {
+    "dist/output-1-8/circuit.json": "dist/output-1-8/index.tsx",
+    "dist/output-3-3/circuit.json": "dist/output-3-3/index.tsx"
+  },
+  "artifactSha256": {
+    "dist/output-1-8/index.tsx": "276aea20794f4477afedea0da9f2e57c33ed847037bb0ee559e573e486b0675e",
+    "dist/output-1-8/circuit.json": "7fa86d4a64136e55f6f2e2c0f8034ccd469bc08e795a47edd51cb513e753e139",
+    "dist/output-1-8/3d.glb": "af47432693c5b8c96682f7abcac670ceafc77db83510a49d281465190ae0945d",
+    "dist/output-1-8/build.json": "13e724dba2167df46d82989d3a9e07001dc02240f5ad6a6cbf3855f4f6e4dc1a",
+    "dist/output-3-3/index.tsx": "a7c2d1f343f93ae9152137eb5a0f7537c227485d0adf4de396d83adc612d92df",
+    "dist/output-3-3/circuit.json": "dfb44eb1b52cbcfce7dc9dd25661b77b763917e0f4d9939c6e301303a0fafadf",
+    "dist/output-3-3/3d.glb": "af47432693c5b8c96682f7abcac670ceafc77db83510a49d281465190ae0945d",
+    "dist/output-3-3/build.json": "69dc8b479f804d2b551b808b5bdea9baa8edf6eb2ff6fdd935e66fa74eb994e6",
+    "dist/preview-circuits.json.gz": "18a89dc5e43ac42e6f6258f73a7d726b0990e58f374595132f0aa430b725d6d9",
+    "dist/preview.json": "ebaabf634999c7fee3450bd998efef160d65822778cdf7ab378a3599cb80f5a1"
+  }
+}

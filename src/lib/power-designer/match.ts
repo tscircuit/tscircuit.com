@@ -15,10 +15,10 @@ export function validatePowerRequirements(requirements: PowerRequirements) {
   return null
 }
 
-export function matchPowerDesigns({
+export function matchPowerDesigns<T extends PowerDesign>({
   designs,
   requirements,
-}: { designs: PowerDesign[]; requirements: PowerRequirements }) {
+}: { designs: T[]; requirements: PowerRequirements }) {
   if (validatePowerRequirements(requirements)) return []
   return designs.filter(
     (design) =>

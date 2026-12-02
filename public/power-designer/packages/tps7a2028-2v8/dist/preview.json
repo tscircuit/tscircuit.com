@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "parameters": [],
+  "defaults": {},
+  "componentPartNumbers": [
+    "TPS7A2028PDBVR",
+    "C1608X7R1E105K080AB"
+  ],
+  "bundlePath": "dist/preview-circuits.json.gz",
+  "variants": [
+    {
+      "values": {},
+      "circuitJsonPath": "dist/default/circuit.json",
+      "glbPath": "dist/default/3d.glb"
+    }
+  ]
+}

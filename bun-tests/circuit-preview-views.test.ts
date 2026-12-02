@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test"
 import type { AnyCircuitElement } from "circuit-json"
 import { getCircuitPreviewViews } from "../src/lib/get-circuit-preview-views"
-import { powerDesigns } from "../src/lib/power-designer/catalog"
+import { powerDesigns } from "../scripts/lib/power-reference-designs"
 
 const experiment: AnyCircuitElement = {
   type: "simulation_experiment",

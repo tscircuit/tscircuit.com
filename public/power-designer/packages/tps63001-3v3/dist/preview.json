@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "parameters": [],
+  "defaults": {},
+  "componentPartNumbers": [
+    "TPS63001DRCR",
+    "C2012X5R1E106K125AB",
+    "CRCW0603100RFKEA",
+    "C1608X7R1H104K080AA",
+    "VLS3012CX-2R2M-1"
+  ],
+  "bundlePath": "dist/preview-circuits.json.gz",
+  "variants": [
+    {
+      "values": {},
+      "circuitJsonPath": "dist/default/circuit.json",
+      "glbPath": "dist/default/3d.glb"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "version": 2,
+  "parameters": [
+    {
+      "id": "outputVoltage",
+      "label": "Output voltage",
+      "type": "number",
+      "default": 3.3,
+      "unit": "V",
+      "options": [
+        {
+          "value": 1.8,
+          "number": 1.8
+        },
+        {
+          "value": 3.3,
+          "number": 3.3
+        }
+      ]
+    }
+  ],
+  "defaults": {
+    "outputVoltage": 3.3
+  },
+  "componentPartNumbers": [
+    "TPS62160DSGR",
+    "C2012X5R1E106K125AB",
+    "TPSV686M035R0150",
+    "VLS3012CX-2R2M-1",
+    "C2012X5R1E226M125AC",
+    "CRCW0603475KFKEA",
+    "CRCW0603383KFKEA",
+    "CRCW0603100KFKEA",
+    "CRCW06031M21FKEA"
+  ],
+  "bundlePath": "dist/preview-circuits.json.gz",
+  "variants": [
+    {
+      "values": {
+        "outputVoltage": 1.8
+      },
+      "circuitJsonPath": "dist/output-1-8/circuit.json",
+      "glbPath": "dist/output-1-8/3d.glb"
+    },
+    {
+      "values": {
+        "outputVoltage": 3.3
+      },
+      "circuitJsonPath": "dist/output-3-3/circuit.json",
+      "glbPath": "dist/output-3-3/3d.glb"
+    }
+  ]
+}

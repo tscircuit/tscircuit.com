@@ -3,7 +3,7 @@
 Two recorded nominal simulations are shipped through the existing native
 Simulation viewer. They are precomputed results, not live simulation of edited
 requirements. The other three catalog circuits have no simulation artifacts.
-The hardware TSX, schematic, PCB, 3D and BOM data are unchanged.
+The original nominal electrical configurations are unchanged. The adjustable sources now accept reviewed output props; TPS62160 was rerun after that refactor and reproduced its original nominal result. Its other output setting has no recorded simulation. See [configurable reference packages](./power-designer-configurations.md).
 
 | Circuit | Test conditions at 25°C | Result and scope |
 | --- | --- | --- |

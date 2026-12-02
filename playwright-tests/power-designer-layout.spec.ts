@@ -1,6 +1,6 @@
 import type { Page } from "@playwright/test"
 import { expect, test } from "./fixtures/power-designer-test"
-import { powerDesigns } from "../src/lib/power-designer/catalog"
+import { powerDesigns } from "../scripts/lib/power-reference-designs"
 
 test.use({
   launchOptions: {
@@ -62,9 +62,7 @@ for (const viewport of [
     const previewGeometry = await getPreviewGeometry(page)
 
     for (const design of powerDesigns) {
-      await page
-        .locator(`a[href="/power-designer?design=${design.id}"]`)
-        .click()
+      await page.locator(`a[data-reference-id="${design.id}"]`).click()
       await expect(
         page.getByRole("button", { name: "Copy TSX", exact: true }),
       ).toBeEnabled()
@@ -74,7 +72,7 @@ for (const viewport of [
 
     await page.getByRole("button", { name: "Find circuits" }).click()
     await expect(
-      page.getByRole("heading", { name: "1 matching design", exact: true }),
+      page.getByRole("heading", { name: "2 matching designs", exact: true }),
     ).toBeVisible()
     expect(await getFormGeometry(page)).toEqual(formGeometry)
     expect(await getPreviewGeometry(page)).toEqual(previewGeometry)
@@ -148,7 +146,8 @@ test("preview width survives loading, failure and retry with visible scrollbars"
   const pendingRequest = new Promise<void>((resolve) => {
     failRequest = resolve
   })
-  const artifact = "**/power-designer/tps62160-3v3/circuit.json"
+  const artifact =
+    "**/power-designer/packages/tps62160-3v3/dist/preview-circuits.json.gz"
   await page.route(artifact, async (route) => {
     await pendingRequest
     await route.fulfill({ status: 503, body: "unavailable" })
@@ -163,7 +162,7 @@ test("preview width survives loading, failure and retry with visible scrollbars"
   await expect(page.getByRole("alert")).toContainText("Unable to load")
   expect(await getPreviewGeometry(page)).toEqual(previewGeometry)
   await page.unroute(artifact)
-  await page.getByRole("button", { name: "Retry preview" }).click()
+  await page.getByRole("button", { name: "Retry", exact: true }).click()
   await expect(
     page.getByRole("button", { name: "Search schematic" }),
   ).toBeVisible()

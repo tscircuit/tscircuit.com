@@ -1,0 +1,61 @@
+{
+  "name": "power-reference/tps63001",
+  "releaseId": "9b499ee870837f46ccc84344c050a87eaab5284722d5499ff279f2f45e6bbdbc",
+  "manifest": {
+    "version": 2,
+    "parameters": [],
+    "defaults": {},
+    "componentPartNumbers": [
+      "TPS63001DRCR",
+      "C2012X5R1E106K125AB",
+      "CRCW0603100RFKEA",
+      "C1608X7R1H104K080AA",
+      "VLS3012CX-2R2M-1"
+    ],
+    "bundlePath": "dist/preview-circuits.json.gz",
+    "variants": [
+      {
+        "values": {},
+        "circuitJsonPath": "dist/default/circuit.json",
+        "glbPath": "dist/default/3d.glb"
+      }
+    ]
+  },
+  "files": [
+    {
+      "file_path": "dist/default/index.tsx",
+      "package_file_id": "dist/default/index.tsx"
+    },
+    {
+      "file_path": "dist/default/circuit.json",
+      "package_file_id": "dist/default/circuit.json"
+    },
+    {
+      "file_path": "dist/default/3d.glb",
+      "package_file_id": "dist/default/3d.glb"
+    },
+    {
+      "file_path": "dist/default/build.json",
+      "package_file_id": "dist/default/build.json"
+    },
+    {
+      "file_path": "dist/preview-circuits.json.gz",
+      "package_file_id": "dist/preview-circuits.json.gz"
+    },
+    {
+      "file_path": "dist/preview.json",
+      "package_file_id": "dist/preview.json"
+    }
+  ],
+  "sources": {
+    "dist/default/circuit.json": "dist/default/index.tsx"
+  },
+  "artifactSha256": {
+    "dist/default/index.tsx": "3cb2522d32d8ba3d984a965b72441d0f88afec80e0f35e731bb6acc16977d568",
+    "dist/default/circuit.json": "9bc326e4dca45bc318cb75b6b7f13145c1471f18b1460713ee81d404cf576e9f",
+    "dist/default/3d.glb": "f154ba2d20d965ebc521aca3e741c387103f48c66a51f49f2f7038828e01ba24",
+    "dist/default/build.json": "438a35d3393e5a409da2dae24fbcd17015b495171066faf5be8842a10337a44c",
+    "dist/preview-circuits.json.gz": "157bcbf6a00057cfea80e35c37a1ea25d7b225f4c5402d0d0a1ef6b668c6fedc",
+    "dist/preview.json": "ceeb225de41301998c147255765edc0f3867f1c277d30b43f2d91b08cbd3d3d1"
+  }
+}

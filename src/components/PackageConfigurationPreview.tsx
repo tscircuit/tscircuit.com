@@ -1,3 +1,4 @@
+import type { ReactNode } from "react"
 import { findParameterVariant } from "@/lib/package-preview-parameters"
 import { PackagePreviewToolbar } from "@/components/PackagePreviewToolbar"
 import { PackageUsage } from "@/components/PackageUsage"
@@ -14,9 +15,17 @@ export function PackageConfigurationPreview({
   configuration,
   onSelectionChange,
   hidePackageLink = false,
+  layout = "sidebar",
+  parameterFallback,
+  views,
+  showUsage = true,
 }: {
   configuration: ReturnType<typeof usePackageConfiguration>
   onSelectionChange: (selection: PackagePreviewSelection) => void
+  layout?: "sidebar" | "inline"
+  parameterFallback?: ReactNode
+  views?: { id: string; label: string }[]
+  showUsage?: boolean
   hidePackageLink?: boolean
 }) {
   const {
@@ -59,7 +68,35 @@ export function PackageConfigurationPreview({
       selectionKey={`${releaseId}:${variant?.circuitJsonPath}`}
     >
       <div>
+        {layout === "inline" && (
+          <div className="min-h-20">
+            {hasControls && manifest && variant ? (
+              <PackageParameterPanel
+                layout="inline"
+                manifest={manifest}
+                values={variant.values}
+                disabled={!ready || Boolean(error)}
+                onChange={(values) => {
+                  const next = findParameterVariant(manifest, values)
+                  if (next)
+                    onSelectionChange({
+                      ...resolvedSelection,
+                      file: next.circuitJsonPath,
+                    })
+                }}
+              />
+            ) : (
+              parameterFallback
+            )}
+          </div>
+        )}
         <PackagePreviewToolbar
+          className={
+            layout === "inline"
+              ? "min-h-20 items-start min-[420px]:min-h-10"
+              : undefined
+          }
+          views={views}
           view={view}
           onViewChange={changeView}
           disabled={!metadataReady}
@@ -72,12 +109,12 @@ export function PackageConfigurationPreview({
         />
         <div
           className={
-            hasControls || (!metadataReady && !error)
+            layout === "sidebar" && (hasControls || (!metadataReady && !error))
               ? "grid min-h-[620px] items-start gap-4 lg:grid-cols-[260px_minmax(0,1fr)]"
               : "min-h-[620px]"
           }
         >
-          {hasControls && manifest && variant ? (
+          {layout === "sidebar" && hasControls && manifest && variant ? (
             <PackageParameterPanel
               manifest={manifest}
               values={variant.values}
@@ -90,7 +127,7 @@ export function PackageConfigurationPreview({
                 })
               }}
             />
-          ) : !metadataReady && !error ? (
+          ) : layout === "sidebar" && !metadataReady && !error ? (
             <div
               className="h-[620px] rounded-lg bg-gray-50"
               aria-hidden="true"
@@ -109,10 +146,12 @@ export function PackageConfigurationPreview({
               </div>
             ) : !ready ? (
               <div
-                className="h-[620px] rounded-md bg-gray-50"
+                className="flex h-[620px] items-center justify-center rounded-md bg-gray-50 text-sm text-slate-500"
                 aria-busy="true"
-              />
-            ) : hidePackageLink && !hasControls ? (
+              >
+                {layout === "inline" && "Loading circuit preview…"}
+              </div>
+            ) : layout === "sidebar" && hidePackageLink && !hasControls ? (
               <p className="py-8 text-sm text-gray-500">
                 This release has no published configuration fields.
               </p>
@@ -120,6 +159,7 @@ export function PackageConfigurationPreview({
               <PackageCircuitPreview
                 key={releaseId}
                 view={view}
+                circuitJson={circuitJson}
                 packageFiles={configuration.files}
                 schematicController={controller}
                 onViewSchematicComponent={
@@ -133,7 +173,7 @@ export function PackageConfigurationPreview({
             )}
           </div>
         </div>
-        {manifest && variant && (
+        {showUsage && manifest && variant && (
           <PackageUsage
             packageName={configuration.packageInfo?.name ?? name}
             declarationFileId={

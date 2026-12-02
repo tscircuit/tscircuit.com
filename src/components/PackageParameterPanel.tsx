@@ -11,7 +11,9 @@ export function PackageParameterPanel({
   values,
   disabled = false,
   onChange,
+  layout = "sidebar",
 }: {
+  layout?: "sidebar" | "inline"
   manifest: PreviewParameterManifest
   values: PreviewParameterValues
   disabled?: boolean
@@ -20,27 +22,54 @@ export function PackageParameterPanel({
   const panelId = useId()
   return (
     <aside
-      className="h-[620px] min-w-0 overflow-y-auto rounded-lg border bg-white p-4"
+      className={
+        layout === "inline"
+          ? "flex min-h-20 flex-wrap items-end gap-3 bg-white pb-4"
+          : "h-[620px] min-w-0 overflow-y-auto rounded-lg border bg-white p-4"
+      }
       aria-label="Circuit parameters"
       aria-busy={disabled}
     >
-      <div className="mb-3 flex items-center justify-between gap-2">
-        <h4 className="font-semibold">Parameters</h4>
+      <div
+        className={
+          layout === "inline"
+            ? "order-last flex h-9 items-center"
+            : "mb-3 flex items-center justify-between gap-2"
+        }
+      >
+        {layout === "sidebar" && <h4 className="font-semibold">Parameters</h4>}
         <Button
           size="sm"
           variant="ghost"
-          disabled={disabled}
+          disabled={
+            disabled ||
+            (layout === "inline" &&
+              Object.entries(manifest.defaults).every(
+                ([key, setting]) => values[key] === setting,
+              ))
+          }
           onClick={() => onChange(manifest.defaults)}
         >
-          Reset to defaults
+          {layout === "inline" ? "Reset" : "Reset to defaults"}
         </Button>
       </div>
-      <div className={!disabled ? "space-y-5" : "space-y-5 opacity-50"}>
+      <div
+        className={
+          layout === "inline"
+            ? "flex flex-wrap gap-4"
+            : !disabled
+              ? "space-y-5"
+              : "space-y-5 opacity-50"
+        }
+      >
         {manifest.parameters.map((parameter) => {
           const id = `${panelId}-${parameter.id}`
           const value = values[parameter.id]
           return (
-            <div key={parameter.id} className="rounded-md p-2">
+            <div
+              key={parameter.id}
+              className={layout === "inline" ? "min-w-40" : "rounded-md p-2"}
+            >
               <div className="mb-1 flex items-center justify-between gap-3">
                 <label htmlFor={id} className="text-sm font-medium">
                   {parameter.label}
@@ -55,7 +84,7 @@ export function PackageParameterPanel({
                     }
                   />
                 )}
-                {parameter.type === "number" && (
+                {parameter.type === "number" && layout === "sidebar" && (
                   <output
                     htmlFor={id}
                     aria-label={`${parameter.label} value`}
@@ -66,7 +95,32 @@ export function PackageParameterPanel({
                   </output>
                 )}
               </div>
-              {parameter.type === "number" && (
+              {parameter.type === "number" && layout === "inline" && (
+                <select
+                  id={id}
+                  aria-label={parameter.label}
+                  value={JSON.stringify(value)}
+                  disabled={disabled}
+                  className="h-9 w-full rounded-md border border-slate-200 bg-white px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                  onChange={(event) => {
+                    const option = parameter.options.find(
+                      (o) => JSON.stringify(o.value) === event.target.value,
+                    )
+                    if (option)
+                      onChange({ ...values, [parameter.id]: option.value })
+                  }}
+                >
+                  {parameter.options.map((option) => (
+                    <option
+                      key={String(option.value)}
+                      value={JSON.stringify(option.value)}
+                    >
+                      {option.number} {parameter.unit}
+                    </option>
+                  ))}
+                </select>
+              )}
+              {parameter.type === "number" && layout === "sidebar" && (
                 <>
                   <input
                     id={id}
