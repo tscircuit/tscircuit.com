@@ -15,35 +15,16 @@ export function validatePowerRequirements(requirements: PowerRequirements) {
   return null
 }
 
-export function getPowerDesignMismatches({
-  design,
-  requirements,
-}: { design: PowerDesign; requirements: PowerRequirements }) {
-  const reasons: string[] = []
-  if (
-    requirements.inputMinVolts < design.inputMinVolts ||
-    requirements.inputMaxVolts > design.inputMaxVolts
-  )
-    reasons.push(
-      `Input must stay within ${design.inputMinVolts}–${design.inputMaxVolts} V.`,
-    )
-  if (Math.abs(requirements.outputVolts - design.outputVolts) > 1e-9)
-    reasons.push(
-      `This circuit has a fixed nominal ${design.outputVolts} V output.`,
-    )
-  if (requirements.maxLoadAmps > design.maxLoadAmps)
-    reasons.push(
-      `Requested load exceeds this example's ${design.maxLoadAmps} A envelope.`,
-    )
-  return reasons
-}
-
 export function matchPowerDesigns({
   designs,
   requirements,
 }: { designs: PowerDesign[]; requirements: PowerRequirements }) {
   if (validatePowerRequirements(requirements)) return []
   return designs.filter(
-    (design) => !getPowerDesignMismatches({ design, requirements }).length,
+    (design) =>
+      requirements.inputMinVolts >= design.inputMinVolts &&
+      requirements.inputMaxVolts <= design.inputMaxVolts &&
+      Math.abs(requirements.outputVolts - design.outputVolts) <= 1e-9 &&
+      requirements.maxLoadAmps <= design.maxLoadAmps,
   )
 }

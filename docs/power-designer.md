@@ -2,17 +2,17 @@
 
 `/power-designer` is an unlisted route in the existing website. It is absent from navigation and the sitemap; its HTML response sends `X-Robots-Tag: noindex, nofollow`. It is not an access-controlled/private route. Detail links use `?design=<catalog-id>` on the same route.
 
-The form checks the entire requested input window, a fixed nominal output, and maximum load against five curated examples. Bounds are inclusive. It returns every match in catalog order, without performance ranking. An unsupported output or input/load outside an example's envelope produces an honest no-match and per-design reasons. The four fields describe nominal DC requirements, not output tolerance, transients, ambient temperature, efficiency or ripple guarantees.
+The form checks the entire requested input window, a fixed nominal output, and maximum load against five curated examples. Bounds are inclusive. It returns every match in catalog order, without performance ranking. An unsupported output or input/load outside an example's envelope produces an honest no-match. The four fields describe nominal DC requirements, not output tolerance, transients, ambient temperature, efficiency or ripple guarantees.
 
 ## Workspace UI
 
-The workbench uses the site's Geist typography and blue accent. Requirements and an aligned circuit comparison table share a left rail; the selected schematic occupies the main white canvas. Desktop rails scroll independently within the viewport and reserve native scrollbar space so filtering, loading, errors and tab changes do not resize their contents. Source and Details use the right rail’s vertical scroll instead of nested vertical scroll areas. Smaller screens stack the controls and preview with a single document scroll; the route reserves document scrollbar space as well. A single preset selector and four numeric fields drive matching; no decorative page icons or instructional subtitles are used.
+The workbench uses the site's Geist typography and blue accent. Requirements and an aligned circuit table share the left rail. Desktop rails reserve native scrollbar space and scroll independently; smaller screens use document scrolling with a reserved gutter. Narrow screens keep datasheet and Copy TSX actions in a consistent row beneath the selected part number.
 
-Copy TSX and Download TSX stay beside the selected part number on larger screens. On narrow screens they occupy a consistent second row, so different circuit-title lengths do not move the export controls. Schematic, Source and Details use plain tabs. Details includes requested/reference limits, operating conditions, implementation, citations and validation scope. Excluded examples show their specific mismatches.
+The page uses the existing `PackagePreviewToolbar` and `PackageCircuitPreview`. Viewer choices are derived from Circuit JSON: schematic components enable Schematic; a board with PCB components enables PCB; a board with CAD components enables 3D. Simulation requires a simulation experiment and an associated supported analysis result, and uses the released `AnalogSimulationViewer`. Existing schematic, PCB and 3D viewer implementations, palettes and controls are unchanged. The shared toolbar's default views are unchanged for other callers.
 
-The demo uses the existing SchematicView unchanged, including its default colors, controls, size and click-to-interact behavior. The workbench styles only the surrounding requirements, catalog and source/detail panes.
+All five checked-in artifacts currently contain schematic, PCB and CAD elements. None contains simulation experiments or results. The simulation browser regression supplies explicitly labelled test-only waveform data; it does not add simulated performance to any demo design.
 
-The five schematic sources use tighter horizontal spacing and larger chip symbols. Only schematic geometry changed; component values, numeric pin maps, footprints, matching limits and all 94 connectivity contracts are preserved.
+Source/Details tabs, mismatch notices, the citation footer, TSX/SVG download links and descriptive catalog prose are absent. Matching still uses the same reviewed limits; unsupported requirements produce no-match. Copy TSX preserves the editable source. Download datasheet links directly to each reviewed official manufacturer PDF. Cross-origin PDF saving/opening is controlled by the vendor/browser; no vendor PDF is redistributed or proxied by the application.
 
 ## Design references
 
@@ -52,13 +52,13 @@ The original chip pad geometries are expressed as editable `<smtpad>` elements, 
 
 The renderer also emits metadata warnings for missing pin attributes, a schematic sheet and PCB courtyards; the schematic viewer shows the missing-sheet notice. These are not connectivity errors, and this draft does not claim a warning-free engineering package.
 
-Passive footprints are illustrative placeholders, not approved manufacturer land patterns. In particular, the power inductors and bulk capacitors require actual part selection and footprint replacement before PCB work. The reference documents provide the component classes, ratings and example parts; this demo does not claim a procurement BOM. `pcbDisabled` intentionally limits the delivered preview to a schematic. The core renderer also emits pad geometry, used to check chip pin mapping; those elements are not a routed PCB deliverable.
+Passive footprints are illustrative placeholders, not approved manufacturer land patterns. In particular, the power inductors and bulk capacitors require actual part selection and footprint replacement before PCB work. The reference documents provide the component classes, ratings and example parts; this demo does not claim a procurement BOM. The sources retain `pcbDisabled` and the build metadata retains its original `schematicOnly` review scope, but the released renderer’s checked-in JSON also contains generated boards, traces/vias and CAD geometry. PCB/3D tabs expose that existing geometry. These are not reviewed fabrication layouts; the main ICs lack dedicated 3D models, and passive geometry is generic. No circuit source or artifact is changed to enable these views.
 
 ## Artifacts and existing viewer integration
 
-`public/power-designer/<id>/index.tsx` is the editable source served by Copy TSX and Download TSX. `circuit.json`, `schematic.svg` and `build.json` are checked-in build artifacts. `build.json` records the source SHA-256 and released renderer version. The unit test rejects stale artifacts. The build uses the repository's installed released `@tscircuit/core` and `circuit-to-svg`; the detail view supplies Circuit JSON through the existing `PackagePreviewProvider` to the existing `SchematicView`.
+`public/power-designer/<id>/index.tsx` is the editable source served by Copy TSX. `circuit.json`, `schematic.svg` and `build.json` are checked-in build artifacts. `build.json` records the source SHA-256 and released renderer version. The unit test rejects stale artifacts. The build uses the repository's installed released `@tscircuit/core` and `circuit-to-svg`; the detail view supplies Circuit JSON through the existing `PackagePreviewProvider` to the existing package circuit viewers.
 
-No new registry API, package publication or production datasheet mutation is involved. The current public datasheet/reference-package lookup routes are linked from each detail. These demo sources are not claimed to be published registry releases. Existing datasheet and CC2340 code is unchanged. Configuration controls are intentionally absent because each catalog entry is a fixed, source-reviewed circuit; electrical matching limits cannot safely follow arbitrary source edits.
+No new registry API, package publication or production datasheet mutation is involved. Existing public datasheet/reference-package lookup pages remain untouched. These demo sources are not claimed to be published registry releases. Existing datasheet and CC2340 code is unchanged. Configuration controls are intentionally absent because each catalog entry is a fixed, source-reviewed circuit; electrical matching limits cannot safely follow arbitrary source edits.
 
 Rebuild after editing a circuit:
 
@@ -67,7 +67,7 @@ bun run build:power-designer
 bun test bun-tests/power-designer.test.ts
 ```
 
-Use `bun run dev`, then open `/power-designer`. Browser tests start from that same entry point and open each catalog item through its UI link. They exercise matching, no-match, invalid input, boundaries, all five schematic viewers, direct-link reload, exact clipboard/download content, artifact failure/retry, example selection, mobile overflow, and the noindex response. They assert that demo details do not fetch package-release files from the registry.
+Use `bun run dev`, then open `/power-designer`. Browser tests start from that same entry point and open each catalog item through its UI link. They exercise matching, no-match, invalid input, boundaries, all five schematic viewers, direct-link reload, exact clipboard content and datasheet link targets, artifact failure/retry, example selection, mobile overflow, and the noindex response. They assert that demo details do not fetch package-release files from the registry.
 
 ```sh
 bunx playwright test playwright-tests/power-designer.spec.ts playwright-tests/power-designer-layout.spec.ts
@@ -85,16 +85,18 @@ No hardware, fabrication, simulation, efficiency, cost, availability or EMC/ther
 
 ## Verification
 
-The browser suite starts at `/power-designer` and covers matching, no-match, inclusive boundaries, invalid and edited inputs, all five circuit previews, direct-link reloads, exact TSX clipboard/download contents, Source and Details, failed artifact retry, single-list filtering, explicit mismatch reasons, mobile overflow and noindex headers. The two existing reference-design browser tests protect the reused path. Circuit rebuilds reject errors and verify every pin-to-net contract; unit tests check source hashes, pin maps and chip pad geometry.
+The browser suite starts at `/power-designer` and covers matching, no-match, inclusive boundaries, invalid and edited inputs, all five circuit previews, direct-link reloads, exact TSX clipboard contents and datasheet links, PCB/3D views and conditional simulation, failed artifact retry, single-list filtering, mobile overflow and noindex headers. The two existing reference-design browser tests protect the reused path. Circuit rebuilds reject errors and verify every pin-to-net contract; unit tests check source hashes, pin maps and chip pad geometry.
 
 The previous preview was verified anonymously on 2026-12-02. The workspace redesign is verified on the replacement deployment recorded in the PR. These are demo-only checked-in artifacts; none are registered on production.
 
 ## Deployed verification
 
-The current immutable preview URL, application commit and deployed verification are recorded in [PR #6171](https://github.com/tscircuit/tscircuit.com/pull/6171). The seventeen browser checks cover stable control geometry with visible native scrollbars across seven viewport sizes, loading/failure/retry widths, single vertical scrolling per rail, matching, no-match, invalid input, inclusive boundaries, all five previews, exact TSX clipboard/download contents, source and detail tabs, failed artifact recovery, mobile overflow, direct-link reloads and standard viewer rendering.
+The current immutable preview URL, application commit and deployed verification are recorded in [PR #6171](https://github.com/tscircuit/tscircuit.com/pull/6171). The eighteen browser checks cover stable control geometry with visible native scrollbars across seven viewport sizes, loading/failure/retry widths, matching, no-match, invalid input, inclusive boundaries, all five previews, exact TSX clipboard contents and datasheet links, PCB/3D views and conditional simulation, failed artifact recovery, mobile overflow, direct-link reloads and standard viewer rendering.
 
 The Cloud environment's fresh headless browser cannot directly trust its HTTPS proxy certificate. The deployed replay therefore uses a loopback-only test forwarder that validates upstream TLS with the environment's provided CA. The actual shared preview remains the Vercel HTTPS URL. No production packages or datasheets are changed.
 
 The layout suite removes Playwright’s default `--hide-scrollbars` flag. Its geometry checks reproduced the original 15 px form-width change when the catalog shrank to one match; the corrected form remains 304 px wide in both states at 1280 × 720. The shared viewer is unchanged.
 
 The layout checks also switch through all five titles and compare the export controls’ position relative to the preview. They reproduced a 38 px toolbar-row jump for TPS63001 with Geist loaded before the responsive toolbar fix. `POWER_DESIGNER_FONT_PROXY_URL` optionally supplies a TLS-validating font forwarder for Cloud test runs; normal runs load the site’s fonts directly.
+
+3D browser checks in Cloud use `POWER_DESIGNER_ASSET_PROXY_URL` with a test-only forwarder for the viewer’s normal CDN dependencies and fonts. Upstream TLS is validated with the environment CA. The application itself uses the released viewer’s normal asset pipeline. The positive simulation test uses a synthetic labelled regression fixture only.

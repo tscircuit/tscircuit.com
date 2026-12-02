@@ -1,4 +1,5 @@
-import { expect, test, type Page } from "@playwright/test"
+import type { Page } from "@playwright/test"
+import { expect, test } from "./fixtures/power-designer-test"
 import { powerDesigns } from "../src/lib/power-designer/catalog"
 
 test.use({
@@ -12,21 +13,6 @@ test.use({
 })
 
 const baseUrl = process.env.POWER_DESIGNER_BASE_URL ?? "http://127.0.0.1:5177"
-
-test.beforeEach(async ({ page }) => {
-  // Optional TLS-validating font forwarder for Cloud browser environments.
-  const fontProxy = process.env.POWER_DESIGNER_FONT_PROXY_URL
-  if (!fontProxy) return
-  await page.route(
-    /^https:\/\/fonts\.(googleapis|gstatic)\.com\//,
-    async (route) => {
-      const response = await page.request.get(
-        `${fontProxy}?url=${encodeURIComponent(route.request().url())}`,
-      )
-      await route.fulfill({ response })
-    },
-  )
-})
 
 async function getFormGeometry(page: Page) {
   return page
@@ -93,21 +79,10 @@ for (const viewport of [
     expect(await getFormGeometry(page)).toEqual(formGeometry)
     expect(await getPreviewGeometry(page)).toEqual(previewGeometry)
 
-    for (const tab of ["Details", "Source", "Schematic"]) {
-      await page.getByRole("tab", { name: tab, exact: true }).click()
+    for (const view of ["PCB", "Schematic"]) {
+      await page.getByRole("button", { name: view, exact: true }).click()
       expect(await getFormGeometry(page)).toEqual(formGeometry)
       expect(await getPreviewGeometry(page)).toEqual(previewGeometry)
-      if (tab !== "Schematic") {
-        const pane = page.getByRole("tabpanel")
-        const scroll = await pane.evaluate((element) => {
-          const content = element.querySelector("pre") ?? element
-          return {
-            height: content.clientHeight,
-            scrollHeight: content.scrollHeight,
-          }
-        })
-        expect(scroll.scrollHeight).toBeLessThanOrEqual(scroll.height + 1)
-      }
     }
 
     await page

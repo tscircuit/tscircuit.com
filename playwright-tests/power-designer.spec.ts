@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test"
+import { expect, test } from "./fixtures/power-designer-test"
 import { powerDesigns } from "../src/lib/power-designer/catalog"
 
 test.use({
@@ -19,14 +19,7 @@ test("requirements entry: matching, no-match, invalid input and inclusive bounda
   await expect(
     page.getByRole("heading", { name: "1 matching design", exact: true }),
   ).toBeVisible()
-  await page.getByRole("tab", { name: "Details", exact: true }).click()
-  await expect(
-    page.getByRole("table", { name: "Requirement comparison" }),
-  ).toContainText("10–14")
   await page.getByLabel("Output voltage (V)", { exact: true }).fill("12")
-  await expect(
-    page.getByRole("table", { name: "Requirement comparison" }),
-  ).toHaveCount(0)
   await page.getByRole("button", { name: "Find circuits" }).click()
   await expect(
     page.getByText("No reference circuit matches all four requirements."),
@@ -67,7 +60,11 @@ for (const design of powerDesigns) {
     test.setTimeout(60000)
     const packageRequests: string[] = []
     page.on("request", (request) => {
-      if (/\/(?:packages|package_releases|package_files)\//.test(request.url()))
+      if (
+        /^\/(?:api\/)?(?:packages|package_releases|package_files)\//.test(
+          new URL(request.url()).pathname,
+        )
+      )
         packageRequests.push(request.url())
     })
     await page.goto(`${baseUrl}/power-designer`)
@@ -83,8 +80,15 @@ for (const design of powerDesigns) {
       preview.locator("svg").filter({ hasText: design.chip }),
     ).toBeVisible()
     await expect(
-      preview.getByRole("link", { name: /Official design source/ }),
-    ).toHaveAttribute("href", design.sourceUrl)
+      preview.getByRole("link", { name: "Download datasheet", exact: true }),
+    ).toHaveAttribute("href", design.datasheetUrl)
+    await expect(
+      preview.getByRole("button", { name: "Simulation", exact: true }),
+    ).toHaveCount(0)
+    await expect(preview.getByRole("tab")).toHaveCount(0)
+    await expect(
+      preview.getByRole("link", { name: "Download SVG", exact: true }),
+    ).toHaveCount(0)
     await context.grantPermissions(["clipboard-read", "clipboard-write"])
     await preview.getByRole("button", { name: "Copy TSX" }).click()
     await expect(preview.getByRole("status")).toHaveText("TSX copied")
@@ -95,29 +99,23 @@ for (const design of powerDesigns) {
     expect(expectedSource.ok()).toBe(true)
     expect(copied).toBe(await expectedSource.text())
     expect(copied).toContain("export default function PowerSupply")
-    const downloadPromise = page.waitForEvent("download")
-    await preview
-      .getByRole("link", { name: "Download TSX", exact: true })
-      .click()
-    const download = await downloadPromise
-    // Static hosts may supply Content-Disposition: attachment; filename=index.tsx.
-    expect([`${design.id}.tsx`, "index.tsx"]).toContain(
-      download.suggestedFilename(),
-    )
-    const downloadedPath = await download.path()
-    expect(
-      await (await import("node:fs/promises")).readFile(
-        downloadedPath!,
-        "utf8",
-      ),
-    ).toBe(copied)
-    await preview.getByRole("tab", { name: "Source", exact: true }).click()
-    await expect(preview.locator("pre code")).toHaveText(copied)
-    await preview.getByRole("tab", { name: "Details", exact: true }).click()
+    await preview.getByRole("button", { name: "PCB", exact: true }).click()
+    await expect(preview.locator("canvas:visible").first()).toBeVisible({
+      timeout: 30000,
+    })
+    await preview.getByRole("button", { name: "3D", exact: true }).click()
+    await expect(preview.locator("canvas:visible").first()).toBeVisible({
+      timeout: 30000,
+    })
     await expect(
-      preview.getByText("Operating conditions", { exact: true }),
-    ).toBeVisible()
-    await expect(preview.getByText(design.scopeNote)).toBeVisible()
+      preview.getByText("Loading 3D view...", { exact: true }),
+    ).toHaveCount(0)
+    await page.screenshot({
+      path: test.info().outputPath(`${design.id}-3d.png`),
+    })
+    await preview
+      .getByRole("button", { name: "Schematic", exact: true })
+      .click()
     expect(packageRequests).toEqual([])
     await page.reload()
     await expect(
@@ -166,7 +164,7 @@ test("example selection and mobile entry remain usable", async ({ page }) => {
   expect(response.headers()["x-robots-tag"]).toContain("noindex")
 })
 
-test("workspace keeps one list, explains excluded designs and uses the standard viewer", async ({
+test("workspace keeps one list and uses the standard viewers without extra descriptions", async ({
   page,
 }) => {
   await page.goto(`${baseUrl}/power-designer`)
@@ -194,9 +192,9 @@ test("workspace keeps one list, explains excluded designs and uses the standard 
   await catalog.locator('a[href="/power-designer?design=tps5430-5v"]').click()
   await expect(
     page.getByRole("note", { name: "Requirements mismatch" }),
-  ).toContainText("fixed nominal 5 V output")
+  ).toHaveCount(0)
   await expect(
-    page.getByRole("table", { name: "Requirement comparison" }),
+    page.getByText("Outside requirements.", { exact: true }),
   ).toHaveCount(0)
   await expect(
     page.getByRole("button", { name: "Search schematic" }),
@@ -209,4 +207,44 @@ test("workspace keeps one list, explains excluded designs and uses the standard 
   await expect(
     page.getByRole("note", { name: "Requirements mismatch" }),
   ).toHaveCount(0)
+})
+
+test("simulation view appears only for supplied result data", async ({
+  page,
+  request,
+}) => {
+  const { simulationPreview } = await import("./fixtures/simulation-preview")
+  const response = await request.get(
+    `${baseUrl}/power-designer/tps7a2028-2v8/circuit.json`,
+  )
+  const circuit = await response.json()
+  const artifact = "**/power-designer/tps7a2028-2v8/circuit.json"
+  await page.route(artifact, (route) =>
+    route.fulfill({ json: [...circuit, simulationPreview[0]] }),
+  )
+  await page.goto(`${baseUrl}/power-designer?design=tps7a2028-2v8`)
+  await expect(
+    page.getByRole("button", { name: "Copy TSX", exact: true }),
+  ).toBeEnabled()
+  await expect(
+    page.getByRole("button", { name: "Simulation", exact: true }),
+  ).toHaveCount(0)
+  await page.unroute(artifact)
+  await page.route(artifact, (route) =>
+    route.fulfill({ json: [...circuit, ...simulationPreview] }),
+  )
+  await page.reload()
+  await page.getByRole("button", { name: "Simulation", exact: true }).click()
+  await expect(
+    page.getByRole("button", { name: "Simulation", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true")
+  const image = page.getByRole("img", {
+    name: "Circuit Simulation",
+    exact: true,
+  })
+  await expect(image).toBeVisible({ timeout: 30000 })
+  const renderedSvg = await image.evaluate(async (element: HTMLImageElement) =>
+    (await fetch(element.src)).text(),
+  )
+  expect(renderedSvg).toContain("Viewer test waveform")
 })

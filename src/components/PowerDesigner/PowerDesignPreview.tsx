@@ -1,21 +1,17 @@
 import { PackagePreviewProvider } from "@/components/PackagePreviewScope"
-import SchematicView from "@/components/ViewPackagePage/components/tab-views/schematic-view"
+import { PackagePreviewToolbar } from "@/components/PackagePreviewToolbar"
+import { PackageCircuitPreview } from "@/components/ViewPackagePage/components/package-circuit-preview"
+import { KeepMountedView } from "@/components/ViewPackagePage/components/keep-mounted-view"
 import { Button } from "@/components/ui/button"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { getCircuitPreviewViews } from "@/lib/get-circuit-preview-views"
 import {
   getPowerDesignArtifactPaths,
   type PowerDesign,
-  type PowerRequirements,
 } from "@/lib/power-designer/catalog"
-import { getPowerDesignMismatches } from "@/lib/power-designer/match"
+import { AnalogSimulationViewer } from "@tscircuit/schematic-viewer"
 import type { AnyCircuitElement } from "circuit-json"
 import { useState } from "react"
 import { useQuery } from "react-query"
-import { Link } from "wouter"
-
-const tabStyle =
-  "h-12 rounded-none border-b-2 border-transparent px-0 text-sm text-slate-500 shadow-none data-[state=active]:border-slate-900 data-[state=active]:bg-transparent data-[state=active]:text-slate-900 data-[state=active]:shadow-none"
-const previewHeight = 620
 
 async function loadPowerDesign(design: PowerDesign) {
   const paths = getPowerDesignArtifactPaths(design.id)
@@ -29,7 +25,7 @@ async function loadPowerDesign(design: PowerDesign) {
   const circuitJson: AnyCircuitElement[] = await circuitResponse.json()
   if (
     !Array.isArray(circuitJson) ||
-    !circuitJson.some((element) => element.type === "schematic_component")
+    !getCircuitPreviewViews(circuitJson).length
   )
     throw new Error("Invalid circuit preview.")
   return { source, circuitJson }
@@ -37,38 +33,18 @@ async function loadPowerDesign(design: PowerDesign) {
 
 export default function PowerDesignPreview({
   design,
-  requirements,
-}: { design: PowerDesign; requirements?: PowerRequirements }) {
+}: { design: PowerDesign }) {
   const artifacts = useQuery(
     ["powerDesignerArtifacts", design.id],
     () => loadPowerDesign(design),
     { staleTime: Infinity, retry: false, refetchOnWindowFocus: false },
   )
   const [copyStatus, setCopyStatus] = useState("")
-  const [activeTab, setActiveTab] = useState("schematic")
-  const paths = getPowerDesignArtifactPaths(design.id)
-  const mismatches = requirements
-    ? getPowerDesignMismatches({ design, requirements })
-    : []
-  const comparison = requirements
-    ? [
-        {
-          label: "Input (V)",
-          requested: `${requirements.inputMinVolts}–${requirements.inputMaxVolts}`,
-          reference: `${design.inputMinVolts}–${design.inputMaxVolts}`,
-        },
-        {
-          label: "Output (V)",
-          requested: requirements.outputVolts,
-          reference: design.outputVolts,
-        },
-        {
-          label: "Load (A)",
-          requested: requirements.maxLoadAmps,
-          reference: design.maxLoadAmps,
-        },
-      ]
-    : []
+  const [selectedView, setSelectedView] = useState("schematic")
+  const views = getCircuitPreviewViews(artifacts.data?.circuitJson ?? [])
+  const view = views.some((item) => item.id === selectedView)
+    ? selectedView
+    : (views[0]?.id ?? "schematic")
   return (
     <section
       id="design-preview"
@@ -82,14 +58,17 @@ export default function PowerDesignPreview({
         >
           {design.chip}
         </h2>
-        <div className="flex items-center justify-end gap-4">
-          <a
-            href={paths.source}
-            download={`${design.id}.tsx`}
-            className="text-sm text-slate-600 underline-offset-4 hover:text-slate-950 hover:underline"
-          >
-            Download TSX
-          </a>
+        <div className="flex flex-wrap items-center justify-end gap-2">
+          <Button variant="outline" className="h-9" asChild>
+            <a
+              href={design.datasheetUrl}
+              download={`${design.chip}-datasheet.pdf`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Download datasheet
+            </a>
+          </Button>
           <Button
             disabled={!artifacts.data}
             aria-label="Copy TSX"
@@ -99,9 +78,7 @@ export default function PowerDesignPreview({
                 await navigator.clipboard.writeText(artifacts.data!.source)
                 setCopyStatus("TSX copied")
               } catch {
-                setCopyStatus(
-                  "Clipboard unavailable. Download TSX or copy from Source.",
-                )
+                setCopyStatus("Clipboard unavailable.")
               }
             }}
           >
@@ -112,174 +89,39 @@ export default function PowerDesignPreview({
       <p role="status" className="sr-only">
         {copyStatus}
       </p>
-      {copyStatus && copyStatus !== "TSX copied" && (
-        <p className="border-t border-slate-200 px-4 py-3 text-sm text-red-700">
-          {copyStatus}
-        </p>
-      )}
-      {!!mismatches.length && (
-        <p
-          role="note"
-          aria-label="Requirements mismatch"
-          className="border-t border-slate-200 bg-amber-50 px-4 py-3 text-sm leading-6 text-amber-900"
-        >
-          <span className="font-medium">Outside requirements.</span>{" "}
-          {mismatches.join(" ")}
-        </p>
-      )}
-      <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-        <div className="flex items-center justify-between gap-3 border-y border-slate-200 px-5">
-          <TabsList className="h-12 justify-start gap-4 rounded-none bg-transparent p-0">
-            <TabsTrigger value="schematic" className={tabStyle}>
-              Schematic
-            </TabsTrigger>
-            <TabsTrigger value="source" className={tabStyle}>
-              Source
-            </TabsTrigger>
-            <TabsTrigger value="notes" className={tabStyle}>
-              Details
-            </TabsTrigger>
-          </TabsList>
-        </div>
-        {artifacts.isError ? (
-          <div role="alert" className="space-y-4 p-6 text-sm">
-            <p>Unable to load the circuit preview.</p>
-            <Button variant="outline" onClick={() => artifacts.refetch()}>
-              Retry preview
-            </Button>
-          </div>
-        ) : !artifacts.data ? (
-          <p
-            style={{ height: previewHeight }}
-            className="flex items-center justify-center text-sm text-slate-500"
-          >
-            Loading circuit preview…
-          </p>
-        ) : (
-          <>
-            <TabsContent value="schematic" className="mt-0">
-              <PackagePreviewProvider
-                value={{ circuitJson: artifacts.data.circuitJson }}
-              >
-                <SchematicView />
-              </PackagePreviewProvider>
-            </TabsContent>
-            <TabsContent value="source" className="mt-0">
-              <pre
-                style={{ minHeight: previewHeight }}
-                className="max-w-full overflow-x-auto bg-slate-950 p-5 text-xs leading-6 text-slate-100"
-              >
-                <code>{artifacts.data.source}</code>
-              </pre>
-            </TabsContent>
-            <TabsContent
-              value="notes"
-              className="m-0 space-y-6 p-5 text-sm leading-6 text-slate-600"
-              style={{ minHeight: previewHeight }}
-            >
-              {!!comparison.length && (
-                <table
-                  aria-label="Requirement comparison"
-                  className="w-full border-collapse text-sm tabular-nums"
-                >
-                  <thead>
-                    <tr className="border-b border-slate-200 text-left font-medium text-slate-900">
-                      <th className="pb-2 pr-4">Requirement</th>
-                      <th className="pb-2 pr-4">Requested</th>
-                      <th className="pb-2">Reference</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {comparison.map((row) => (
-                      <tr key={row.label} className="border-b border-slate-100">
-                        <th className="py-2 pr-4 text-left font-normal">
-                          {row.label}
-                        </th>
-                        <td className="py-2 pr-4">{row.requested}</td>
-                        <td className="py-2">{row.reference}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              )}
-              <dl className="space-y-5">
-                <div>
-                  <dt className="mb-1 font-medium text-slate-900">Topology</dt>
-                  <dd>{design.topology}</dd>
-                </div>
-                <div>
-                  <dt className="mb-1 font-medium text-slate-900">
-                    Operating conditions
-                  </dt>
-                  <dd>{design.scopeNote}</dd>
-                </div>
-                <div>
-                  <dt className="mb-1 font-medium text-slate-900">
-                    Implementation
-                  </dt>
-                  <dd>{design.circuitNote}</dd>
-                </div>
-                <div>
-                  <dt className="mb-1 font-medium text-slate-900">Reference</dt>
-                  <dd>
-                    <a
-                      href={design.sourceUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="underline underline-offset-4"
-                    >
-                      {design.sourceSection}
-                    </a>
-                  </dd>
-                </div>
-                <div>
-                  <dt className="mb-1 font-medium text-slate-900">
-                    Validation scope
-                  </dt>
-                  <dd>
-                    Schematic transcription only; no measured performance or
-                    hardware validation. PCB layout, rated component selection
-                    and thermal review are required. Chip pad geometry is
-                    included; passive footprints are illustrative.
-                  </dd>
-                </div>
-              </dl>
-              <div className="flex flex-wrap gap-x-5 gap-y-2">
-                <Link
-                  href={`/datasheets/${design.chip}`}
-                  className="underline underline-offset-4"
-                >
-                  Datasheet lookup
-                </Link>
-                <Link
-                  href={`/datasheets/${design.chip}/reference-designs`}
-                  className="underline underline-offset-4"
-                >
-                  Public reference packages
-                </Link>
-              </div>
-            </TabsContent>
-          </>
-        )}
-      </Tabs>
-      <div className="flex items-center justify-between gap-3 border-t border-slate-200 bg-slate-50/60 px-5 py-3 text-[13px] text-slate-600">
-        <a
-          href={design.sourceUrl}
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Official design source"
-          className="underline-offset-4 hover:text-slate-950 hover:underline"
-        >
-          TI · {design.sourceSection.split(" ")[0]}
-        </a>
-        <a
-          href={paths.schematic}
-          download
-          className="underline-offset-4 hover:text-slate-950 hover:underline"
-        >
-          Download SVG
-        </a>
+      <div className="min-h-16 border-t border-slate-200 px-5 pt-3">
+        <PackagePreviewToolbar
+          view={view}
+          views={views}
+          onViewChange={setSelectedView}
+          hidePackageLink
+          disabled={!artifacts.data}
+        />
       </div>
+      {artifacts.isError ? (
+        <div role="alert" className="space-y-4 p-6 text-sm">
+          <p>Unable to load the circuit preview.</p>
+          <Button variant="outline" onClick={() => artifacts.refetch()}>
+            Retry preview
+          </Button>
+        </div>
+      ) : !artifacts.data ? (
+        <p className="flex h-[620px] items-center justify-center text-sm text-slate-500">
+          Loading circuit preview…
+        </p>
+      ) : (
+        <PackagePreviewProvider
+          value={{ circuitJson: artifacts.data.circuitJson }}
+        >
+          <PackageCircuitPreview view={view} />
+          <KeepMountedView active={view === "simulation"}>
+            <AnalogSimulationViewer
+              circuitJson={artifacts.data.circuitJson}
+              containerStyle={{ height: 620 }}
+            />
+          </KeepMountedView>
+        </PackagePreviewProvider>
+      )}
     </section>
   )
 }

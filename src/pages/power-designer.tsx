@@ -304,11 +304,7 @@ export default function PowerDesignerPage() {
                   </p>
                 }
               >
-                <PowerDesignPreview
-                  key={selected.id}
-                  design={selected}
-                  requirements={requirements}
-                />
+                <PowerDesignPreview key={selected.id} design={selected} />
               </Suspense>
             )}
             {!selected && !selectedId && (
