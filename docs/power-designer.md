@@ -6,7 +6,7 @@ The form checks the entire requested input window, a fixed nominal output, and m
 
 ## Workspace UI
 
-The workbench uses the site's Geist typography and blue accent. Requirements and an aligned circuit comparison table share a left rail; the selected schematic occupies the main white canvas. Desktop rails scroll independently within the viewport. Mobile stacks the same controls and preview. A single preset selector and four numeric fields drive matching; no decorative page icons or instructional subtitles are used.
+The workbench uses the site's Geist typography and blue accent. Requirements and an aligned circuit comparison table share a left rail; the selected schematic occupies the main white canvas. Desktop rails scroll independently within the viewport and reserve native scrollbar space so filtering, loading, errors and tab changes do not resize their contents. Source and Details use the right rail’s vertical scroll instead of nested vertical scroll areas. Smaller screens stack the controls and preview with a single document scroll; the route reserves document scrollbar space as well. A single preset selector and four numeric fields drive matching; no decorative page icons or instructional subtitles are used.
 
 Copy TSX and Download TSX stay beside the selected part number. Schematic, Source and Details use plain tabs. Details includes requested/reference limits, operating conditions, implementation, citations and validation scope. Excluded examples show their specific mismatches.
 
@@ -70,7 +70,7 @@ bun test bun-tests/power-designer.test.ts
 Use `bun run dev`, then open `/power-designer`. Browser tests start from that same entry point and open each catalog item through its UI link. They exercise matching, no-match, invalid input, boundaries, all five schematic viewers, direct-link reload, exact clipboard/download content, artifact failure/retry, example selection, mobile overflow, and the noindex response. They assert that demo details do not fetch package-release files from the registry.
 
 ```sh
-bunx playwright test playwright-tests/power-designer.spec.ts
+bunx playwright test playwright-tests/power-designer.spec.ts playwright-tests/power-designer-layout.spec.ts
 ```
 
 For a system Chromium or a deployed preview:
@@ -78,7 +78,7 @@ For a system Chromium or a deployed preview:
 ```sh
 PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium \
 POWER_DESIGNER_BASE_URL=https://YOUR-PR-PREVIEW.vercel.app \
-bunx playwright test playwright-tests/power-designer.spec.ts
+bunx playwright test playwright-tests/power-designer.spec.ts playwright-tests/power-designer-layout.spec.ts
 ```
 
 No hardware, fabrication, simulation, efficiency, cost, availability or EMC/thermal validation is claimed. An engineer must review real component ratings/derating, land patterns, layout, startup, compensation and thermal behavior before building hardware.
@@ -91,6 +91,8 @@ The previous preview was verified anonymously on 2026-12-02. The workspace redes
 
 ## Deployed verification
 
-The current immutable preview URL, application commit and deployed verification are recorded in [PR #6171](https://github.com/tscircuit/tscircuit.com/pull/6171). The nine browser checks cover matching, no-match, invalid input, inclusive boundaries, all five previews, exact TSX clipboard/download contents, source and detail tabs, failed artifact recovery, mobile overflow, direct-link reloads and standard viewer rendering.
+The current immutable preview URL, application commit and deployed verification are recorded in [PR #6171](https://github.com/tscircuit/tscircuit.com/pull/6171). The sixteen browser checks cover stable control geometry with visible native scrollbars across six viewport sizes, loading/failure/retry widths, single vertical scrolling per rail, matching, no-match, invalid input, inclusive boundaries, all five previews, exact TSX clipboard/download contents, source and detail tabs, failed artifact recovery, mobile overflow, direct-link reloads and standard viewer rendering.
 
 The Cloud environment's fresh headless browser cannot directly trust its HTTPS proxy certificate. The deployed replay therefore uses a loopback-only test forwarder that validates upstream TLS with the environment's provided CA. The actual shared preview remains the Vercel HTTPS URL. No production packages or datasheets are changed.
+
+The layout suite removes Playwright’s default `--hide-scrollbars` flag. Its geometry checks reproduced the original 15 px form-width change when the catalog shrank to one match; the corrected form remains 304 px wide in both states at 1280 × 720. The shared viewer is unchanged.

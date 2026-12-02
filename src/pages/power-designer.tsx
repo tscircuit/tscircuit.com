@@ -96,7 +96,10 @@ export default function PowerDesignerPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#f5f6f8] text-slate-900">
+    <div
+      data-power-designer-page
+      className="min-h-screen bg-[#f5f6f8] text-slate-900"
+    >
       <Helmet>
         <title>Power Designer Demo - tscircuit</title>
       </Helmet>
@@ -111,7 +114,7 @@ export default function PowerDesignerPage() {
           </h1>
         </div>
         <div className="grid overflow-hidden rounded-md border border-slate-200 bg-white lg:h-[calc(100dvh-174px)] lg:grid-cols-[360px_minmax(0,1fr)]">
-          <div className="overflow-y-auto border-b border-slate-200 bg-[#fafbfc] lg:border-b-0 lg:border-r">
+          <div className="min-h-0 min-w-0 border-b border-slate-200 bg-[#fafbfc] lg:overflow-y-auto lg:border-b-0 lg:border-r lg:[scrollbar-gutter:stable]">
             <section
               aria-label="Power requirements"
               className="border-b border-slate-200 p-5"
@@ -287,7 +290,7 @@ export default function PowerDesignerPage() {
               </div>
             </section>
           </div>
-          <div className="min-h-0 min-w-0 overflow-y-auto bg-white">
+          <div className="min-h-0 min-w-0 bg-white lg:overflow-y-auto lg:[scrollbar-gutter:stable]">
             {selectedId && !selected && (
               <p role="alert" className="p-6 text-sm">
                 That demo design is not in this catalog.

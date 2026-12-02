@@ -166,16 +166,16 @@ export default function PowerDesignPreview({
             </TabsContent>
             <TabsContent value="source" className="mt-0">
               <pre
-                style={{ height: previewHeight }}
-                className="overflow-auto bg-slate-950 p-5 text-xs leading-6 text-slate-100"
+                style={{ minHeight: previewHeight }}
+                className="max-w-full overflow-x-auto bg-slate-950 p-5 text-xs leading-6 text-slate-100"
               >
                 <code>{artifacts.data.source}</code>
               </pre>
             </TabsContent>
             <TabsContent
               value="notes"
-              className="m-0 space-y-6 overflow-auto p-5 text-sm leading-6 text-slate-600"
-              style={{ height: previewHeight }}
+              className="m-0 space-y-6 p-5 text-sm leading-6 text-slate-600"
+              style={{ minHeight: previewHeight }}
             >
               {!!comparison.length && (
                 <table
