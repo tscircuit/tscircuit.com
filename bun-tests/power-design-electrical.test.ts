@@ -2,6 +2,7 @@ import { expect, test } from "bun:test"
 import { runAllChecks } from "@tscircuit/checks"
 import type { AnyCircuitElement } from "circuit-json"
 import { powerDesigns } from "../src/lib/power-designer/catalog"
+import { verifyPowerDesignModels } from "../scripts/lib/verify-power-design-models"
 import { verifyPowerDesignComponents } from "../scripts/lib/verify-power-design-components"
 
 for (const design of powerDesigns) {
@@ -21,6 +22,8 @@ for (const design of powerDesigns) {
     ).toBe(build.componentsChecked)
     expect(await runAllChecks(circuitJson)).toEqual([])
     expect(build.drcIssueCount).toBe(0)
+    expect(verifyPowerDesignModels(circuitJson)).toBe(build.modelsChecked)
+    expect(build.modelsChecked).toBeGreaterThan(0)
   })
 }
 
@@ -88,4 +91,20 @@ test("BOM audit rejects an unknown replacement and input voltage beyond the sele
       connections,
     }),
   ).toThrow("unreviewed manufacturer")
+})
+
+test("body audit rejects a cube operation with rectangular dimensions before it reaches the viewer", async () => {
+  const circuitJson: AnyCircuitElement[] = await Bun.file(
+    "public/power-designer/tps62160-3v3/circuit.json",
+  ).json()
+  const model = circuitJson.find(
+    (element) => element.type === "cad_component" && element.model_jscad,
+  )
+  if (model?.type !== "cad_component") throw new Error("Missing body model")
+  model.model_jscad = {
+    type: "colorize",
+    color: [0.1, 0.1, 0.1],
+    shape: { type: "cube", size: [2, 2, 0.8], center: [0, 0, 0.4] },
+  }
+  expect(() => verifyPowerDesignModels(circuitJson)).toThrow()
 })

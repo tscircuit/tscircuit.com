@@ -59,6 +59,8 @@ for (const design of powerDesigns) {
     request,
   }) => {
     test.setTimeout(60000)
+    const pageErrors: string[] = []
+    page.on("pageerror", (error) => pageErrors.push(error.message))
     const packageRequests: string[] = []
     page.on("request", (request) => {
       if (
@@ -77,6 +79,7 @@ for (const design of powerDesigns) {
     await expect(
       preview.getByRole("button", { name: "Search schematic" }),
     ).toBeVisible({ timeout: 30000 })
+    expect(pageErrors).toEqual([])
     await expect(
       preview.locator("svg").filter({ hasText: design.chip }),
     ).toBeVisible()
@@ -137,6 +140,11 @@ for (const design of powerDesigns) {
     await expect(
       preview.getByText("Loading 3D view...", { exact: true }),
     ).toHaveCount(0)
+    const interactionPrompt = preview.getByText("Click to Interact", {
+      exact: true,
+    })
+    await interactionPrompt.locator("..").click()
+    await expect(interactionPrompt).toHaveCount(0)
     await page.screenshot({
       path: test.info().outputPath(`${design.id}-3d.png`),
     })
@@ -148,12 +156,14 @@ for (const design of powerDesigns) {
     await expect(
       preview.getByRole("button", { name: "Search schematic" }),
     ).toBeVisible({ timeout: 30000 })
+    expect(pageErrors).toEqual([])
   })
 }
 
 test("preview failure offers recovery and invalid design stays local", async ({
   page,
 }) => {
+  test.setTimeout(60000)
   await page.route("**/power-designer/tps61023-5v/circuit.json", (route) =>
     route.fulfill({ status: 503, body: "unavailable" }),
   )

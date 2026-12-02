@@ -3288,7 +3288,7 @@
       "type": "colorize",
       "color": [0.12, 0.12, 0.14],
       "shape": {
-        "type": "cube",
+        "type": "cuboid",
         "size": [3.9, 4.9, 1.75],
         "center": [0, 0, 0.875]
       }
@@ -3315,7 +3315,7 @@
       "type": "colorize",
       "color": [0.55, 0.4, 0.22],
       "shape": {
-        "type": "cube",
+        "type": "cuboid",
         "size": [4.5, 3.2, 2],
         "center": [0, 0, 1]
       }
@@ -3342,7 +3342,7 @@
       "type": "colorize",
       "color": [0.55, 0.4, 0.22],
       "shape": {
-        "type": "cube",
+        "type": "cuboid",
         "size": [4.5, 3.2, 2],
         "center": [0, 0, 1]
       }
@@ -3369,7 +3369,7 @@
       "type": "colorize",
       "color": [0.55, 0.4, 0.22],
       "shape": {
-        "type": "cube",
+        "type": "cuboid",
         "size": [1.6, 0.8, 0.8],
         "center": [0, 0, 0.4]
       }
@@ -3396,7 +3396,7 @@
       "type": "colorize",
       "color": [0.12, 0.12, 0.14],
       "shape": {
-        "type": "cube",
+        "type": "cuboid",
         "size": [12.3, 12.3, 8],
         "center": [0, 0, 4]
       }
@@ -3447,7 +3447,7 @@
       "type": "colorize",
       "color": [0.25, 0.22, 0.18],
       "shape": {
-        "type": "cube",
+        "type": "cuboid",
         "size": [7.3, 4.3, 3.8],
         "center": [0, 0, 1.9]
       }
@@ -3474,7 +3474,7 @@
       "type": "colorize",
       "color": [0.12, 0.12, 0.14],
       "shape": {
-        "type": "cube",
+        "type": "cuboid",
         "size": [1.55, 0.85, 0.45],
         "center": [0, 0, 0.225]
       }
@@ -3501,7 +3501,7 @@
       "type": "colorize",
       "color": [0.12, 0.12, 0.14],
       "shape": {
-        "type": "cube",
+        "type": "cuboid",
         "size": [1.55, 0.85, 0.45],
         "center": [0, 0, 0.225]
       }

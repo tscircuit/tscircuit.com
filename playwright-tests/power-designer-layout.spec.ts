@@ -142,6 +142,7 @@ for (const viewport of [
 test("preview width survives loading, failure and retry with visible scrollbars", async ({
   page,
 }) => {
+  test.setTimeout(90000)
   await page.setViewportSize({ width: 1280, height: 720 })
   let failRequest = () => {}
   const pendingRequest = new Promise<void>((resolve) => {

@@ -7,6 +7,7 @@ import { pathToFileURL } from "node:url"
 import { powerDesigns } from "../src/lib/power-designer/catalog"
 import { verifyPowerDesignConnections } from "./lib/verify-power-design-connections"
 import { verifyPowerDesignComponents } from "./lib/verify-power-design-components"
+import { verifyPowerDesignModels } from "./lib/verify-power-design-models"
 
 for (const design of powerDesigns) {
   const directory = resolve(`public/power-designer/${design.id}`)
@@ -30,6 +31,7 @@ for (const design of powerDesigns) {
   const drcIssues = await runAllChecks(circuitJson)
   if (drcIssues.length)
     throw new Error(`${design.id}: ${JSON.stringify(drcIssues)}`)
+  const modelsChecked = verifyPowerDesignModels(circuitJson)
   await Bun.write(
     `${directory}/circuit.json`,
     `${JSON.stringify(circuitJson, null, 2)}\n`,
@@ -52,6 +54,7 @@ for (const design of powerDesigns) {
         sourceConnectionsChecked: Object.keys(connections).length,
         componentsChecked,
         drcIssueCount: drcIssues.length,
+        modelsChecked,
       },
       null,
       2,

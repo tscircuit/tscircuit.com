@@ -58,7 +58,7 @@ PCB sources now specify component positions, power-net nominal widths, top/botto
 
 ## Artifacts and existing viewer integration
 
-`public/power-designer/<id>/index.tsx` is the editable source served by Copy TSX. `circuit.json`, `schematic.svg` and `build.json` are checked-in build artifacts. `build.json` records the source SHA-256 and released renderer version. The unit test rejects stale artifacts. The build records component-audit and DRC issue counts and uses the repository's installed released `@tscircuit/core`, `@tscircuit/checks` and `circuit-to-svg`; the detail view supplies Circuit JSON through the existing `PackagePreviewProvider` to the existing package circuit viewers.
+`public/power-designer/<id>/index.tsx` is the editable source served by Copy TSX. `circuit.json`, `schematic.svg` and `build.json` are checked-in build artifacts. `build.json` records the source SHA-256 and released renderer version. The unit test rejects stale artifacts. The build records component-audit, executed body-model and DRC issue counts and uses the repository's installed released `@tscircuit/core`, `@tscircuit/checks` and `circuit-to-svg`; the detail view supplies Circuit JSON through the existing `PackagePreviewProvider` to the existing package circuit viewers.
 
 No new registry API, package publication or production datasheet mutation is involved. Existing public datasheet/reference-package lookup pages remain untouched. These demo sources are not claimed to be published registry releases. Existing datasheet and CC2340 code is unchanged. Configuration controls are intentionally absent because each catalog entry is a fixed, source-reviewed circuit; electrical matching limits cannot safely follow arbitrary source edits.
 

@@ -56,7 +56,7 @@ function getBodyModel({
       type: "colorize",
       color,
       shape: {
-        type: "cube",
+        type: "cuboid",
         size: [width, length, height],
         center: [0, 0, height / 2],
       },
