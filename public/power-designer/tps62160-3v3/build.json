@@ -1,0 +1,10 @@
+{
+  "sourceSha256": "f6a7daddb19a58f525fd2c2fde97628237817627d03e998ce9f6ef2fd55564fb",
+  "renderer": {
+    "type": "source_project_metadata",
+    "source_project_metadata_id": "source_project_metadata_0",
+    "software_used_string": "@tscircuit/core@0.0.2293"
+  },
+  "sourceConnectionsChecked": 23,
+  "schematicOnly": true
+}

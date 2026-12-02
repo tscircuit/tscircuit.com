@@ -1,0 +1,10 @@
+{
+  "U1.pin1": "VIN",
+  "U1.pin2": "GND",
+  "U1.pin3": "VIN",
+  "U1.pin5": "VOUT",
+  "C1.pin1": "VIN",
+  "C1.pin2": "GND",
+  "C2.pin1": "VOUT",
+  "C2.pin2": "GND"
+}

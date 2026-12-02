@@ -260,6 +260,20 @@ function handleSolutionPage(path, res) {
   res.status(200).send(html)
 }
 
+function handlePowerDesignerPage(res) {
+  const html = getHtmlWithModifiedSeoTags({
+    title: "Power Designer Demo - tscircuit",
+    description:
+      "Select an editable power-supply reference circuit from documented example requirements.",
+    canonicalUrl: `${BASE_URL}/power-designer`,
+  })
+  res.setHeader("Content-Type", "text/html; charset=utf-8")
+  res.setHeader("Cache-Control", cacheControlHeader)
+  res.setHeader("X-Robots-Tag", "noindex, nofollow")
+  res.setHeader("Vary", "Accept-Encoding")
+  res.status(200).send(html)
+}
+
 function handleDatasheetsIndex(req, res) {
   const html = getHtmlWithModifiedSeoTags({
     title: "Electronic Component Datasheets - tscircuit",
@@ -1174,6 +1188,10 @@ export async function handleAvatarRedirect(req, res) {
 export default async function handler(req, res) {
   const urlPath = req.url.split("?")[0]
   const solutionPath = urlPath.replace(/\/$/, "")
+  if (solutionPath === "/power-designer") {
+    handlePowerDesignerPage(res)
+    return
+  }
   if (Object.hasOwn(solutionPages, solutionPath)) {
     handleSolutionPage(solutionPath, res)
     return
