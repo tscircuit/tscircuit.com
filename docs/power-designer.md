@@ -30,6 +30,8 @@ The original chip pad geometries are expressed as editable `<smtpad>` elements, 
 | TPS63001 DRC | [SLVS520C](https://www.ti.com/lit/ds/symlink/tps63001.pdf), §5 and DRC0010J land pattern | Ten 0.60 × 0.24 pads at 0.50 pitch, row centers ±1.40; 1.65 × 2.40 exposed pad (pin 11), grounded. |
 | TPS7A20 DBV | [SBVS338H](https://www.ti.com/lit/ds/symlink/tps7a20.pdf), Figure 4-4 and DBV0005A land pattern | Five 1.10 × 0.60 pads, row centers ±1.30, 0.95 pitch; 1 IN, 2 GND, 3 EN, 4 NC, 5 OUT. |
 
+The renderer also emits metadata warnings for missing pin attributes, a schematic sheet and PCB courtyards; the schematic viewer shows the missing-sheet notice. These are not connectivity errors, and this draft does not claim a warning-free engineering package.
+
 Passive footprints are illustrative placeholders, not approved manufacturer land patterns. In particular, the power inductors and bulk capacitors require actual part selection and footprint replacement before PCB work. The reference documents provide the component classes, ratings and example parts; this demo does not claim a procurement BOM. `pcbDisabled` intentionally limits the delivered preview to a schematic. The core renderer also emits pad geometry, used to check chip pin mapping; those elements are not a routed PCB deliverable.
 
 ## Artifacts and existing viewer integration
@@ -60,3 +62,13 @@ bunx playwright test playwright-tests/power-designer.spec.ts
 ```
 
 No hardware, fabrication, simulation, efficiency, cost, availability or EMC/thermal validation is claimed. An engineer must review real component ratings/derating, land patterns, layout, startup, compensation and thermal behavior before building hardware.
+
+## Deployed verification (2026-12-02)
+
+[Open the verified PR preview](https://tscircuit-cz17nppxq-tscircuit.vercel.app/power-designer). Vercel deployment `7v7WCex7duTf2fdGKq5JvCfJnvXo` built implementation commit `b3d4023d66416cebc845b1a10e9a61b75e3a3345`. Later changes only document verification and allow the static host's `index.tsx` download filename; application code and circuit artifacts are unchanged.
+
+The route returned anonymous HTTP 200 with `X-Robots-Tag: noindex, nofollow`. Shared Chrome directly exercised requirements submission, the match explanation, the TPS62160 schematic and Copy TSX. All 20 deployed source, Circuit JSON, SVG and provenance files matched the checked-in files byte for byte.
+
+The eight browser tests also passed against the deployed application through a loopback-only test forwarder. That forwarder fetched this Vercel deployment using the environment's HTTPS proxy and provided CA with TLS verification enabled. The fresh headless Chromium process could not directly trust that proxy's certificate; direct shared Chrome worked. The replay covered all five rendered details, clipboard and downloaded-file equality, matching/no-match/boundaries, reload, recovery and mobile entry. Vercel's attachment header names downloads `index.tsx`, which is accepted alongside the link's suggested design-specific filename; file-content equality is always required.
+
+Local validation: full production build, TypeScript, Biome, 448 passing Bun tests (5 skipped), the eight demo browser tests, and both existing reference-design browser tests. GitHub's type, format and Bun checks passed for the implementation commit. No production publish or merge was performed.

@@ -92,7 +92,10 @@ for (const design of powerDesigns) {
       .getByRole("link", { name: "Download TSX", exact: true })
       .click()
     const download = await downloadPromise
-    expect(download.suggestedFilename()).toBe(`${design.id}.tsx`)
+    // Static hosts may supply Content-Disposition: attachment; filename=index.tsx.
+    expect([`${design.id}.tsx`, "index.tsx"]).toContain(
+      download.suggestedFilename(),
+    )
     const downloadedPath = await download.path()
     expect(
       await (await import("node:fs/promises")).readFile(
