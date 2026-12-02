@@ -75,14 +75,14 @@ export default function PowerDesignPreview({
       aria-labelledby="design-preview-heading"
       className="min-w-0 bg-white"
     >
-      <div className="flex min-h-[72px] flex-wrap items-center justify-between gap-3 px-5 py-4">
+      <div className="grid min-h-[72px] gap-3 px-5 py-4 sm:flex sm:flex-wrap sm:items-center sm:justify-between">
         <h2
           id="design-preview-heading"
           className="text-xl font-semibold tracking-tight"
         >
           {design.chip}
         </h2>
-        <div className="flex items-center gap-4">
+        <div className="flex items-center justify-end gap-4">
           <a
             href={paths.source}
             download={`${design.id}.tsx`}

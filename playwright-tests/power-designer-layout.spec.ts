@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test"
+import { powerDesigns } from "../src/lib/power-designer/catalog"
 
 test.use({
   launchOptions: {
@@ -11,6 +12,21 @@ test.use({
 })
 
 const baseUrl = process.env.POWER_DESIGNER_BASE_URL ?? "http://127.0.0.1:5177"
+
+test.beforeEach(async ({ page }) => {
+  // Optional TLS-validating font forwarder for Cloud browser environments.
+  const fontProxy = process.env.POWER_DESIGNER_FONT_PROXY_URL
+  if (!fontProxy) return
+  await page.route(
+    /^https:\/\/fonts\.(googleapis|gstatic)\.com\//,
+    async (route) => {
+      const response = await page.request.get(
+        `${fontProxy}?url=${encodeURIComponent(route.request().url())}`,
+      )
+      await route.fulfill({ response })
+    },
+  )
+})
 
 async function getFormGeometry(page: Page) {
   return page
@@ -30,8 +46,8 @@ async function getPreviewGeometry(page: Page) {
   return page.locator("#design-preview").evaluate((section) =>
     [section, section.querySelector('[aria-label="Copy TSX"]')!].map(
       (element) => {
-        const { x, width } = element.getBoundingClientRect()
-        return { x, width }
+        const { x, y, width } = element.getBoundingClientRect()
+        return { x, width, offsetTop: y - section.getBoundingClientRect().y }
       },
     ),
   )
@@ -44,6 +60,7 @@ for (const viewport of [
   { width: 1023, height: 900 },
   { width: 768, height: 1024 },
   { width: 390, height: 844 },
+  { width: 320, height: 740 },
 ]) {
   test(`scrollbars keep controls aligned at ${viewport.width}×${viewport.height}`, async ({
     page,
@@ -57,6 +74,17 @@ for (const viewport of [
     await page.evaluate(() => document.fonts.ready)
     const formGeometry = await getFormGeometry(page)
     const previewGeometry = await getPreviewGeometry(page)
+
+    for (const design of powerDesigns) {
+      await page
+        .locator(`a[href="/power-designer?design=${design.id}"]`)
+        .click()
+      await expect(
+        page.getByRole("button", { name: "Copy TSX", exact: true }),
+      ).toBeEnabled()
+      expect(await getFormGeometry(page)).toEqual(formGeometry)
+      expect(await getPreviewGeometry(page)).toEqual(previewGeometry)
+    }
 
     await page.getByRole("button", { name: "Find circuits" }).click()
     await expect(

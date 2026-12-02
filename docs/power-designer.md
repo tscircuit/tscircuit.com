@@ -8,7 +8,7 @@ The form checks the entire requested input window, a fixed nominal output, and m
 
 The workbench uses the site's Geist typography and blue accent. Requirements and an aligned circuit comparison table share a left rail; the selected schematic occupies the main white canvas. Desktop rails scroll independently within the viewport and reserve native scrollbar space so filtering, loading, errors and tab changes do not resize their contents. Source and Details use the right rail’s vertical scroll instead of nested vertical scroll areas. Smaller screens stack the controls and preview with a single document scroll; the route reserves document scrollbar space as well. A single preset selector and four numeric fields drive matching; no decorative page icons or instructional subtitles are used.
 
-Copy TSX and Download TSX stay beside the selected part number. Schematic, Source and Details use plain tabs. Details includes requested/reference limits, operating conditions, implementation, citations and validation scope. Excluded examples show their specific mismatches.
+Copy TSX and Download TSX stay beside the selected part number on larger screens. On narrow screens they occupy a consistent second row, so different circuit-title lengths do not move the export controls. Schematic, Source and Details use plain tabs. Details includes requested/reference limits, operating conditions, implementation, citations and validation scope. Excluded examples show their specific mismatches.
 
 The demo uses the existing SchematicView unchanged, including its default colors, controls, size and click-to-interact behavior. The workbench styles only the surrounding requirements, catalog and source/detail panes.
 
@@ -91,8 +91,10 @@ The previous preview was verified anonymously on 2026-12-02. The workspace redes
 
 ## Deployed verification
 
-The current immutable preview URL, application commit and deployed verification are recorded in [PR #6171](https://github.com/tscircuit/tscircuit.com/pull/6171). The sixteen browser checks cover stable control geometry with visible native scrollbars across six viewport sizes, loading/failure/retry widths, single vertical scrolling per rail, matching, no-match, invalid input, inclusive boundaries, all five previews, exact TSX clipboard/download contents, source and detail tabs, failed artifact recovery, mobile overflow, direct-link reloads and standard viewer rendering.
+The current immutable preview URL, application commit and deployed verification are recorded in [PR #6171](https://github.com/tscircuit/tscircuit.com/pull/6171). The seventeen browser checks cover stable control geometry with visible native scrollbars across seven viewport sizes, loading/failure/retry widths, single vertical scrolling per rail, matching, no-match, invalid input, inclusive boundaries, all five previews, exact TSX clipboard/download contents, source and detail tabs, failed artifact recovery, mobile overflow, direct-link reloads and standard viewer rendering.
 
 The Cloud environment's fresh headless browser cannot directly trust its HTTPS proxy certificate. The deployed replay therefore uses a loopback-only test forwarder that validates upstream TLS with the environment's provided CA. The actual shared preview remains the Vercel HTTPS URL. No production packages or datasheets are changed.
 
 The layout suite removes Playwright’s default `--hide-scrollbars` flag. Its geometry checks reproduced the original 15 px form-width change when the catalog shrank to one match; the corrected form remains 304 px wide in both states at 1280 × 720. The shared viewer is unchanged.
+
+The layout checks also switch through all five titles and compare the export controls’ position relative to the preview. They reproduced a 38 px toolbar-row jump for TPS63001 with Geist loaded before the responsive toolbar fix. `POWER_DESIGNER_FONT_PROXY_URL` optionally supplies a TLS-validating font forwarder for Cloud test runs; normal runs load the site’s fonts directly.
