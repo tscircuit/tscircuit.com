@@ -6,7 +6,9 @@ The form checks the entire requested input window, a fixed nominal output, and m
 
 ## Workspace UI
 
-The compact requirements panel includes three example presets. A single circuit list switches between matches and the complete catalog; the selected schematic stays beside it on desktop. Selecting a circuit updates the shareable detail URL. Copy TSX and Download TSX remain beside the title, while Source and Design notes tabs hold the longer content. Expand opens the same shared viewer in an accessible dialog with Escape and focus restoration. Mobile uses paired fields and a bounded circuit list. Editing a field clears stale match explanations. Browsing an excluded example shows the exact mismatch reasons.
+The page uses one bordered workspace, with an aligned circuit comparison table and a schematic pane. The header contains only the title and preset selector; four labelled numeric fields and Find circuits form the requirements toolbar. Circuit, input, output and load headings appear once above the comparison rows. There are no decorative page icons, subtitle hints, repeated row labels or success banners.
+
+Copy TSX and the labelled Download TSX action stay beside the selected part number. Schematic, Source and Details use plain underline tabs. Details includes a quantitative requested/reference comparison, operating conditions, implementation, official citations and validation limits. An excluded example shows its specific mismatches before reuse. The shared schematic viewer adapts to the viewport and opens in an accessible expanded dialog. Mobile stacks the same comparison and preview panes. Editing a requirement removes stale comparisons.
 
 The five schematic sources use tighter horizontal spacing and larger chip symbols. Only schematic geometry changed; component values, numeric pin maps, footprints, matching limits and all 94 connectivity contracts are preserved.
 
@@ -71,16 +73,12 @@ No hardware, fabrication, simulation, efficiency, cost, availability or EMC/ther
 
 ## Verification
 
-The browser suite starts at `/power-designer` and covers matching, no-match, inclusive boundaries, invalid and edited inputs, all five circuit previews, direct-link reloads, exact TSX clipboard/download contents, Source and Design notes, failed artifact retry, single-list filtering, explicit mismatch reasons, expanded-view Escape/focus restoration, mobile overflow and noindex headers. The two existing reference-design browser tests protect the reused path. Circuit rebuilds reject errors and verify every pin-to-net contract; unit tests check source hashes, pin maps and chip pad geometry.
+The browser suite starts at `/power-designer` and covers matching, no-match, inclusive boundaries, invalid and edited inputs, all five circuit previews, direct-link reloads, exact TSX clipboard/download contents, Source and Details, failed artifact retry, single-list filtering, explicit mismatch reasons, expanded-view Escape/focus restoration, mobile overflow and noindex headers. The two existing reference-design browser tests protect the reused path. Circuit rebuilds reject errors and verify every pin-to-net contract; unit tests check source hashes, pin maps and chip pad geometry.
 
 The previous preview was verified anonymously on 2026-12-02. The workspace redesign is verified on the replacement deployment recorded in the PR. These are demo-only checked-in artifacts; none are registered on production.
 
-## Deployed workspace verification (2026-12-02)
+## Deployed verification
 
-[Open the redesigned preview](https://tscircuit-8geyczgss-tscircuit.vercel.app/power-designer). Vercel deployment `BR337oS3JKwuYopjLuwPRnvHVycP` / GitHub deployment `8225998347` built application commit `195c1afe96352a78c5821b61f88284f71e8a8ab9`. The follow-up changes only test waits and verification documentation; the deployed application and artifacts remain identical.
+The current immutable preview URL, application commit and deployed verification are recorded in [PR #6171](https://github.com/tscircuit/tscircuit.com/pull/6171). The nine browser checks cover matching, no-match, invalid input, inclusive boundaries, all five previews, exact TSX clipboard/download contents, source and detail tabs, failed artifact recovery, mobile overflow, direct-link reloads and expanded-view keyboard behavior.
 
-Anonymous HTTP 200 and `X-Robots-Tag: noindex, nofollow` were verified. All 20 deployed TSX, Circuit JSON, SVG and provenance files matched the checked-in files byte for byte. Desktop and mobile screenshots were visually reviewed. All nine deployed browser tests passed with retries disabled after giving cold detail reloads the same 30-second preview wait as initial loads. The test run used a loopback-only forwarder that validated upstream TLS with the environment's provided CA; fresh headless Chromium could not directly trust the Cloud HTTPS proxy certificate. External fonts, analytics, chat and Vercel feedback scripts were unavailable in that headless environment.
-
-One initial deployed TPS62160 attempt reached the site's application error boundary. It passed on retry and did not recur in five targeted attempts or the final complete run; the cause was not established. A separate reload trace showed only a preview still loading after the old five-second assertion, which prompted the test wait adjustment.
-
-Local production build, Biome, all 448 Bun tests (5 skipped), all nine demo browser tests, both existing reference-design browser tests and the 94-connection artifact rebuild passed. GitHub type, format and unit checks passed on the application commit. No production publish or merge was performed.
+The Cloud environment's fresh headless browser cannot directly trust its HTTPS proxy certificate. The deployed replay therefore uses a loopback-only test forwarder that validates upstream TLS with the environment's provided CA. The actual shared preview remains the Vercel HTTPS URL. No production packages or datasheets are changed.

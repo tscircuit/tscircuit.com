@@ -19,9 +19,14 @@ test("requirements entry: matching, no-match, invalid input and inclusive bounda
   await expect(
     page.getByRole("heading", { name: "1 matching design", exact: true }),
   ).toBeVisible()
-  await expect(page.getByText("Why it matches:")).toContainText("10–14 V")
+  await page.getByRole("tab", { name: "Details", exact: true }).click()
+  await expect(
+    page.getByRole("table", { name: "Requirement comparison" }),
+  ).toContainText("10–14")
   await page.getByLabel("Output voltage (V)", { exact: true }).fill("12")
-  await expect(page.getByText("Why it matches:")).toHaveCount(0)
+  await expect(
+    page.getByRole("table", { name: "Requirement comparison" }),
+  ).toHaveCount(0)
   await page.getByRole("button", { name: "Find circuits" }).click()
   await expect(
     page.getByText("No reference circuit matches all four requirements."),
@@ -106,9 +111,9 @@ for (const design of powerDesigns) {
     ).toBe(copied)
     await preview.getByRole("tab", { name: "Source", exact: true }).click()
     await expect(preview.locator("pre code")).toHaveText(copied)
-    await preview.getByRole("tab", { name: "Design notes" }).click()
+    await preview.getByRole("tab", { name: "Details", exact: true }).click()
     await expect(
-      preview.getByRole("heading", { name: "Documented operating range" }),
+      preview.getByText("Operating conditions", { exact: true }),
     ).toBeVisible()
     await expect(preview.getByText(design.scopeNote)).toBeVisible()
     expect(packageRequests).toEqual([])
@@ -139,7 +144,9 @@ test("preview failure offers recovery and invalid design stays local", async ({
 test("example selection and mobile entry remain usable", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto(`${baseUrl}/power-designer`)
-  await page.getByRole("button", { name: "3.3 V → 2.8 V" }).click()
+  await page
+    .getByRole("combobox", { name: "Preset", exact: true })
+    .selectOption("3v3-2v8")
   await expect(
     page.getByRole("heading", { name: "1 matching design", exact: true }),
   ).toBeVisible()
@@ -162,8 +169,8 @@ test("workspace keeps one list, explains excluded designs and expands the schema
 }) => {
   await page.goto(`${baseUrl}/power-designer`)
   await page
-    .getByRole("button", { name: "Battery → 3.3 V", exact: true })
-    .click()
+    .getByRole("combobox", { name: "Preset", exact: true })
+    .selectOption("battery-3v3")
   const results = page.getByRole("region", {
     name: "2 matching designs",
     exact: true,
@@ -184,9 +191,11 @@ test("workspace keeps one list, explains excluded designs and expands the schema
   await expect(catalog.getByRole("link")).toHaveCount(5)
   await catalog.locator('a[href="/power-designer?design=tps5430-5v"]').click()
   await expect(
-    page.getByText("Browsing an example outside your requirements."),
+    page.getByRole("note", { name: "Requirements mismatch" }),
   ).toContainText("fixed nominal 5 V output")
-  await expect(page.getByText("Why it matches:")).toHaveCount(0)
+  await expect(
+    page.getByRole("table", { name: "Requirement comparison" }),
+  ).toHaveCount(0)
   await page.getByRole("button", { name: "Expand schematic" }).click()
   const dialog = page.getByRole("dialog", { name: "TPS5430 schematic" })
   await expect(
@@ -199,6 +208,6 @@ test("workspace keeps one list, explains excluded designs and expands the schema
   ).toBeFocused()
   await page.getByLabel("Output voltage (V)", { exact: true }).fill("12")
   await expect(
-    page.getByText("Browsing an example outside your requirements."),
+    page.getByRole("note", { name: "Requirements mismatch" }),
   ).toHaveCount(0)
 })
