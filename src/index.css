@@ -165,8 +165,9 @@ body {
   overflow-y: auto;
 }
 
-/* Keep reference-design navigation stable when the preview needs scrolling. */
-html:has([data-reference-design-page]) {
+/* Keep page navigation stable when previews or results need scrolling. */
+html:has([data-reference-design-page]),
+html:has([data-power-designer-page]) {
   scrollbar-gutter: stable;
 }
 

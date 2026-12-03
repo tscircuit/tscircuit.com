@@ -1,7 +1,7 @@
 import { ExternalLink } from "lucide-react"
 import { Button } from "./ui/button"
 
-const views = [
+const defaultViews = [
   { id: "3d", label: "3D" },
   { id: "pcb", label: "PCB" },
   { id: "schematic", label: "Schematic" },
@@ -9,11 +9,15 @@ const views = [
 
 export function PackagePreviewToolbar({
   view = "schematic",
+  views = defaultViews,
   onViewChange,
   packageUrl,
   disabled = false,
   hidePackageLink = false,
+  className = "",
 }: {
+  className?: string
+  views?: { id: string; label: string }[]
   view?: string
   onViewChange?: (view: string) => void
   packageUrl?: string
@@ -21,9 +25,11 @@ export function PackagePreviewToolbar({
   hidePackageLink?: boolean
 }) {
   return (
-    <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+    <div
+      className={`mb-4 flex flex-wrap items-center justify-between gap-3 ${className}`}
+    >
       <div
-        className="flex gap-1 rounded-md bg-gray-100 p-1"
+        className="flex flex-wrap gap-1 rounded-md bg-gray-100 p-1"
         role="group"
         aria-label="Circuit view"
       >

@@ -23,7 +23,7 @@ export default function BOMView() {
   }
 
   return (
-    <div className="border border-gray-200 dark:border-[#30363d] rounded-md p-4 mb-4 bg-white dark:bg-[#0d1117] w-full h-[620px] overflow-y-scroll">
+    <div className="border border-gray-200 dark:border-[#30363d] rounded-md p-4 mb-4 bg-white dark:bg-[#0d1117] w-full h-[620px] overflow-y-scroll [&>div]:overflow-x-auto [&_table]:w-full [&_table]:text-left [&_table]:text-sm [&_th]:p-2 [&_th]:whitespace-nowrap [&_td]:p-2 [&_td]:whitespace-nowrap [&_tr]:border-b [&_tr]:border-gray-200 dark:[&_tr]:border-[#30363d]">
       <BomTable circuitJson={circuitJson} />
     </div>
   )
