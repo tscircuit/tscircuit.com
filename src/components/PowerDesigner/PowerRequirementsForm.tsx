@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import type { PowerRequirements } from "@/lib/power-designer/power-reference-metadata-schema"
+import type { PowerRequirements } from "@/lib/power-designer/power-requirements"
 
 export const powerRequirementFields = [
   {

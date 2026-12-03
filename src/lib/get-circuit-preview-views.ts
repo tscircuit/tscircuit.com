@@ -1,6 +1,6 @@
-import type { AnyCircuitElement, SimulationAnalysisResult } from "circuit-json"
+import type { AnyCircuitElement } from "circuit-json"
 
-const resultTypes: SimulationAnalysisResult["type"][] = [
+const resultTypes = [
   "simulation_transient_voltage_graph",
   "simulation_transient_current_graph",
   "simulation_dc_sweep_voltage_graph",
@@ -9,7 +9,7 @@ const resultTypes: SimulationAnalysisResult["type"][] = [
   "simulation_ac_sweep_current_graph",
   "simulation_dc_operating_point_voltage",
   "simulation_dc_operating_point_current",
-]
+] satisfies AnyCircuitElement["type"][]
 
 export function getCircuitPreviewViews(circuitJson: AnyCircuitElement[]) {
   const hasBoard = circuitJson.some((element) => element.type === "pcb_board")

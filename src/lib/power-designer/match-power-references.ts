@@ -1,27 +1,16 @@
-import type {
-  PowerReference,
-  PowerRequirements,
-} from "./power-reference-metadata-schema"
-
-export function validatePowerRequirements(requirements: PowerRequirements) {
-  if (
-    [
-      requirements.inputMinVolts,
-      requirements.inputMaxVolts,
-      requirements.outputVolts,
-      requirements.maxLoadAmps,
-    ].some((quantity) => !Number.isFinite(quantity) || quantity <= 0)
-  )
-    return "Enter a positive number in every field."
-  if (requirements.inputMinVolts > requirements.inputMaxVolts)
-    return "Input minimum must be less than or equal to input maximum."
-  return null
-}
+import type { discoverPowerReferences } from "./discover-power-references"
+import {
+  validatePowerRequirements,
+  type PowerRequirements,
+} from "./power-requirements"
 
 export function matchPowerReferences({
   references,
   requirements,
-}: { references: PowerReference[]; requirements: PowerRequirements }) {
+}: {
+  references: Awaited<ReturnType<typeof discoverPowerReferences>>
+  requirements: PowerRequirements
+}) {
   if (validatePowerRequirements(requirements)) return []
   return references.filter((reference) =>
     findMatchingPowerConfiguration({ reference, requirements }),
@@ -31,7 +20,10 @@ export function matchPowerReferences({
 export function findMatchingPowerConfiguration({
   reference,
   requirements,
-}: { reference: PowerReference; requirements: PowerRequirements }) {
+}: {
+  reference: Awaited<ReturnType<typeof discoverPowerReferences>>[number]
+  requirements: PowerRequirements
+}) {
   return reference.configurations.find(
     (configuration) =>
       requirements.inputMinVolts >= configuration.inputMinVolts &&

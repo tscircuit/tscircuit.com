@@ -3,7 +3,7 @@ import { useAxios } from "./use-axios"
 import { useGlobalStore } from "./use-global-store"
 import { useApiBaseUrl } from "./use-packages-base-api-url"
 
-type ReferenceDesign = { name: string; package_release_id: string }
+export type ReferenceDesign = { name: string; package_release_id: string }
 
 export function useDatasheetReferenceDesignPackages(chipName: string) {
   const axios = useAxios()

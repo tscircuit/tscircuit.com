@@ -1,11 +1,11 @@
 import type { PackagePreviewSelection } from "../package-preview-selection"
-import type { PowerReference } from "./power-reference-metadata-schema"
+import type { ReferenceDesign } from "@/hooks/use-datasheet-reference-design-packages"
 import { getPackagePreviewUrl } from "../package-file-routes"
 
 export function getPowerReferencePackageUrl({
   reference,
   selection,
-}: { reference: PowerReference; selection: PackagePreviewSelection }) {
+}: { reference: ReferenceDesign; selection: PackagePreviewSelection }) {
   const [author, packageName] = reference.name.split("/")
   const path = getPackagePreviewUrl({
     author,

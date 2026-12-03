@@ -5,11 +5,13 @@ import {
 } from "@/components/PowerDesigner/PowerRequirementsForm"
 import Header from "@/components/Header"
 import { Button } from "@/components/ui/button"
-import { type PowerRequirements } from "@/lib/power-designer/power-reference-metadata-schema"
+import {
+  validatePowerRequirements,
+  type PowerRequirements,
+} from "@/lib/power-designer/power-requirements"
 import {
   matchPowerReferences,
   findMatchingPowerConfiguration,
-  validatePowerRequirements,
 } from "@/lib/power-designer/match-power-references"
 import { usePackagePreviewSelection } from "@/hooks/use-package-preview-selection"
 import { updatePackagePreviewSelection } from "@/lib/package-preview-selection"

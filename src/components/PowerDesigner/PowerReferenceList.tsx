@@ -1,9 +1,7 @@
 import { Link } from "wouter"
 import { Button } from "@/components/ui/button"
-import type {
-  PowerReference,
-  PowerRequirements,
-} from "@/lib/power-designer/power-reference-metadata-schema"
+import type { PowerRequirements } from "@/lib/power-designer/power-requirements"
+import type { discoverPowerReferences } from "@/lib/power-designer/discover-power-references"
 import { findMatchingPowerConfiguration } from "@/lib/power-designer/match-power-references"
 import { getPowerReferenceUrl } from "@/lib/power-designer/get-power-reference-url"
 
@@ -22,7 +20,7 @@ export function PowerReferenceList({
   onSelect,
   onToggleShowAll,
 }: {
-  references: PowerReference[]
+  references: Awaited<ReturnType<typeof discoverPowerReferences>>
   requirements?: PowerRequirements
   matchingCount: number
   totalCount: number

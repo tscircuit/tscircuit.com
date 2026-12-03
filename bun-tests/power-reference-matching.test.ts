@@ -3,10 +3,7 @@ import {
   findMatchingPowerConfiguration,
   matchPowerReferences,
 } from "../src/lib/power-designer/match-power-references"
-import type {
-  PowerReference,
-  PowerRequirements,
-} from "../src/lib/power-designer/power-reference-metadata-schema"
+import type { PowerRequirements } from "../src/lib/power-designer/power-requirements"
 
 const limits = {
   inputMinVolts: 4,
@@ -14,7 +11,7 @@ const limits = {
   outputVolts: 3.3,
   maxLoadAmps: 1,
 }
-const reference: PowerReference = {
+const reference = {
   version: 1,
   name: "publisher/regulator",
   package_release_id: "11111111-1111-4111-8111-111111111111",

@@ -3,7 +3,7 @@ import { PackageConfigurationPreview } from "@/components/PackageConfigurationPr
 import { Button } from "@/components/ui/button"
 import { usePackageConfiguration } from "@/hooks/use-package-configuration"
 import { getCircuitPreviewViews } from "@/lib/get-circuit-preview-views"
-import type { PowerReference } from "@/lib/power-designer/power-reference-metadata-schema"
+import type { discoverPowerReferences } from "@/lib/power-designer/discover-power-references"
 import type { PackagePreviewSelection } from "@/lib/package-preview-selection"
 import { useEffect } from "react"
 import { getPowerReferencePackageUrl } from "@/lib/power-designer/get-power-reference-url"
@@ -17,7 +17,7 @@ export default function PowerReferencePreview({
 }: {
   revealRequest?: number
   onReady?: () => void
-  reference: PowerReference
+  reference: Awaited<ReturnType<typeof discoverPowerReferences>>[number]
   selection: PackagePreviewSelection
   onSelectionChange: (selection: PackagePreviewSelection) => void
 }) {

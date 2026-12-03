@@ -3,7 +3,7 @@ import {
   discoverPowerReferences,
   type RegistryRequest,
 } from "../src/lib/power-designer/discover-power-references"
-import { powerReferenceMetadataSchema } from "../src/lib/power-designer/power-reference-metadata-schema"
+import { readPackagePowerMetadata } from "../src/lib/power-designer/read-package-power-metadata"
 import { matchPowerReferences } from "../src/lib/power-designer/match-power-references"
 
 const released = "11111111-1111-4111-8111-111111111111"
@@ -161,20 +161,24 @@ test("registry errors and malformed metadata cannot become a successful no-match
     }),
   ).rejects.toThrow("Registry unavailable")
   expect(() =>
-    powerReferenceMetadataSchema.parse({
-      ...metadata,
-      datasheetUrl: "javascript:alert(1)",
-    }),
+    readPackagePowerMetadata(
+      JSON.stringify({
+        ...metadata,
+        datasheetUrl: "javascript:alert(1)",
+      }),
+    ),
   ).toThrow()
   expect(() =>
-    powerReferenceMetadataSchema.parse({
-      ...metadata,
-      configurations: [
-        {
-          ...metadata.configurations[0],
-          circuitJsonPath: "dist/a/../circuit.json",
-        },
-      ],
-    }),
+    readPackagePowerMetadata(
+      JSON.stringify({
+        ...metadata,
+        configurations: [
+          {
+            ...metadata.configurations[0],
+            circuitJsonPath: "dist/a/../circuit.json",
+          },
+        ],
+      }),
+    ),
   ).toThrow()
 })
