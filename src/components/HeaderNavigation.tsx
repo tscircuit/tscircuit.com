@@ -8,7 +8,6 @@ import {
   SquarePen,
 } from "lucide-react"
 import { Link } from "wouter"
-import { PowerDesignerIcon } from "./PowerDesigner/PowerDesignerIcon"
 import { useGlobalStore } from "@/hooks/use-global-store"
 import { cn } from "@/lib/utils"
 import { type ComponentType, useEffect, useRef } from "react"
@@ -48,7 +47,6 @@ const productLinks = [
     Icon: GitHubLogoIcon,
   },
   { label: "Datasheets", href: "/datasheets", Icon: FileText },
-  { label: "Power Designer", href: "/power-designer", Icon: PowerDesignerIcon },
   { label: "tscircuit Desktop", href: "/desktop", Icon: Monitor },
   { label: "tscircuit Enterprise", href: "/enterprise", Icon: Building2 },
 ]

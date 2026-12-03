@@ -200,7 +200,7 @@ test("registry failures and an empty registry have distinct recovery states", as
   ).toBeDisabled()
 })
 
-test("Product navigation uses the regulator icon after Datasheets and opens Power Designer", async ({
+test("Power Designer remains unlisted in desktop and mobile navigation", async ({
   page,
 }) => {
   for (const width of [1440, 390]) {
@@ -216,22 +216,13 @@ test("Product navigation uses the regulator icon after Datasheets and opens Powe
     else await product.locator("summary").hover()
     const labels = await product.locator("a").allTextContents()
     const normalized = labels.map((label) => label.trim())
-    expect(normalized.indexOf("Power Designer")).toBe(
-      normalized.indexOf("Datasheets") + 1,
-    )
+    expect(normalized).not.toContain("Power Designer")
+    expect(normalized).toContain("Datasheets")
     expect(normalized[0]).toBe("Online Playground")
-    const link = product.getByRole("link", {
-      name: "Power Designer",
-      exact: true,
-    })
-    await expect(link.locator("svg rect")).toHaveAttribute("width", "12")
-    await expect(link.locator("svg path")).toHaveAttribute(
-      "d",
-      "M2 9h4m12 0h4M12 16v5M9 21h6M9 7h6M9 11h1m4 0h1",
-    )
-    await link.click()
     await expect(
-      page.getByRole("heading", { name: "Power Designer", exact: true }),
-    ).toBeVisible()
+      page
+        .getByRole("navigation", { name: "Primary navigation" })
+        .locator('a[href="/power-designer"]'),
+    ).toHaveCount(0)
   }
 })
