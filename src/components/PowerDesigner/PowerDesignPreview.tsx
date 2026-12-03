@@ -74,20 +74,6 @@ export default function PowerDesignPreview({
           >
             <a
               href={design.datasheetUrl}
-              onClick={(event) => {
-                event.preventDefault()
-                if (
-                  configuration.circuitReady &&
-                  !error &&
-                  configuration.source
-                )
-                  saveAs(
-                    new Blob([configuration.source], {
-                      type: "text/plain;charset=utf-8",
-                    }),
-                    event.currentTarget.download,
-                  )
-              }}
               download={`${design.chip}-datasheet.pdf`}
               target="_blank"
               rel="noreferrer"
