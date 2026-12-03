@@ -45,7 +45,7 @@ export function PackageParameterPanel({
           </Button>
         )}
       </div>
-      <div className={disabled ? "space-y-5 opacity-50" : "space-y-5"}>
+      <div className={!disabled ? "space-y-5" : "space-y-5 opacity-50"}>
         {manifest.parameters.map((parameter) => {
           const id = `${panelId}-${parameter.id}`
           const value = values[parameter.id]
