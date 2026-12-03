@@ -270,7 +270,7 @@ export default function PowerSupply({
             height={1.9}
           />
         }
-        schX={5.85}
+        schX={4.05}
         schY={2}
         schRotation={270}
       />
@@ -294,7 +294,7 @@ export default function PowerSupply({
             height={1.9}
           />
         }
-        schX={7.8}
+        schX={6}
         schY={2}
         schRotation={270}
       />

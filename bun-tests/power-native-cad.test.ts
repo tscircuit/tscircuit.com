@@ -39,4 +39,11 @@ for (const design of powerDesigns)
     if (sheet.type !== "schematic_sheet") throw new Error("Missing sheet")
     expect(sheet.sheet_width).toBeLessThan(200)
     expect(sheet.sheet_height).toBeLessThan(150)
+    expect(
+      circuit.filter(
+        (element) =>
+          element.type === "schematic_element_outside_sheet_warning" ||
+          element.type === "schematic_component_overlap_warning",
+      ),
+    ).toEqual([])
   })

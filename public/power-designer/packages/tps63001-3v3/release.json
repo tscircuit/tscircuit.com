@@ -1,6 +1,6 @@
 {
   "name": "shibosoftwaredev/power-reference-tps63001",
-  "releaseId": "a991dff4ed98bf306923ce21ac897c11bb50c7603ff281f9a3ad5c08c65e7b0f",
+  "releaseId": "05931732145c4e2fb8acdb5179f665498503e69f6647f15c5de7c49c2a4aa9b9",
   "manifest": {
     "version": 2,
     "parameters": [],
@@ -55,11 +55,11 @@
     "dist/default/circuit.json": "dist/default/index.tsx"
   },
   "artifactSha256": {
-    "dist/default/index.tsx": "ee3d48e257194e0cada95a4af694f709f778d6b281519253dc48ecd44f106e1d",
-    "dist/default/circuit.json": "6077509520fd06bda4e6a3b07dcb6ac1fd5bd85a78e0556c7cd82ad44b59ca16",
+    "dist/default/index.tsx": "e9a793d1c0d5dc895b0fbf8327a3f4c2fc8d885fb9e54348efb88a16bd8549f0",
+    "dist/default/circuit.json": "6b6b9cbaf25fdb3bd7881549946417b35222e3a8eb5411e7d6af118a3b1dbd45",
     "dist/default/3d.glb": "2af74df422a283a86a24f0e34803e00de9002e58b399309ccc3c9d55760722e6",
-    "dist/default/build.json": "60d5bb0ef28546448bf0a90fa5c12882c2b5b9e6c99a95b26a485dff134bfec3",
-    "dist/preview-circuits.json.gz": "f490cecf5682367a1f891a456e477c2505c5756229c659aa9f0203a4f61a2e53",
+    "dist/default/build.json": "69097758727c223dc071930d18c6394a7e523adcf7c7cb514cf3ce965f8c3cff",
+    "dist/preview-circuits.json.gz": "8957b99c351b2ba830c1672c44e174075ef1c749cd28b7dcf2f9183e223a025d",
     "dist/preview.json": "ceeb225de41301998c147255765edc0f3867f1c277d30b43f2d91b08cbd3d3d1",
     "dist/power-reference.json": "62dd8b09c5c6ff1f3bd9244b32c72504939a82f17a8af02786d0ab3d2c88d6fa"
   }

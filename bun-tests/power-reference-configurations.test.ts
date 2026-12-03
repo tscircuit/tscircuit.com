@@ -96,6 +96,13 @@ for (const pkg of packages)
           parameterStateKey(configuration.values),
         )
         const circuit = bundle[configuration.circuitJsonPath]
+        expect(
+          circuit.filter(
+            (element) =>
+              element.type === "schematic_element_outside_sheet_warning" ||
+              element.type === "schematic_component_overlap_warning",
+          ),
+        ).toEqual([])
         expect(circuit).toEqual(
           await Bun.file(`${root}/${configuration.circuitJsonPath}`).json(),
         )

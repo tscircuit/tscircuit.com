@@ -348,7 +348,7 @@ export function PowerSupply() {
           />
         }
         schX={1.95}
-        schY={4}
+        schY={3}
         schRotation={0}
       />
       <capacitor

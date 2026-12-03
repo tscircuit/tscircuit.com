@@ -1,6 +1,6 @@
 {
   "name": "shibosoftwaredev/power-reference-tps61023",
-  "releaseId": "5542d06ed947bce7ca3ebee18951df1d5cfc1cac16520cdb601fe31f49f44bf7",
+  "releaseId": "33c6205b86d8566199eb9d352d12a5b3fda8d4d14b456e669e02134de4572a49",
   "manifest": {
     "version": 2,
     "parameters": [
@@ -103,15 +103,15 @@
     "dist/output-5/circuit.json": "dist/output-5/index.tsx"
   },
   "artifactSha256": {
-    "dist/output-3-6/index.tsx": "1eb90e51f8ac2c72adeb5fdc794f20e47c9bbb41f2e0b232f0091f20a830f3d8",
-    "dist/output-3-6/circuit.json": "4a92a01396bcd27a89821cb990210d8443ff0a7189fd67263022d7e068ba5349",
+    "dist/output-3-6/index.tsx": "7f71858255d15d707ff1705cfd5381ef048ad8343b4a09248f83d47725854cf0",
+    "dist/output-3-6/circuit.json": "0285ce59c60a8f5a1be0439557a99218267845e4b29eb1b9993803d01c60a3d1",
     "dist/output-3-6/3d.glb": "40edd04724c63d6f8d5ee790ffef5853cb44f29fdf8c073c45ae885ed5cd5672",
-    "dist/output-3-6/build.json": "712a20cf50243522e7bdc67351bd74969628b858377744a85b5e9ff4cd880a99",
-    "dist/output-5/index.tsx": "1bae39e68ab6b044d9de3d0b5411d0fc75041e2363ebb4b5816b7877035361ee",
-    "dist/output-5/circuit.json": "ff41a0a203fe9693cbb67418c96a72c9e9c6ae1435168c2cd9c7eaeec3bcdd34",
+    "dist/output-3-6/build.json": "52be79b9a89464fbadeaf789fdaecd7040ae9d391810f85679481fd979de60c8",
+    "dist/output-5/index.tsx": "8255c25b7a389d6aba5997b9c1c94a910a22863874a7901308afe796b7e666fa",
+    "dist/output-5/circuit.json": "c81b2e6807abcfc8590760428bdf612385c5f6b172fdc885387ca552d62340ee",
     "dist/output-5/3d.glb": "40edd04724c63d6f8d5ee790ffef5853cb44f29fdf8c073c45ae885ed5cd5672",
-    "dist/output-5/build.json": "ea4f074e5a1a8377aff7015430cfff8102d5ef6f2c8dc59ed9be2981c48fd848",
-    "dist/preview-circuits.json.gz": "cf6f19286ad34b1c5ebc3b4d5598f50e208eab847cb24180d9a445e84329d09b",
+    "dist/output-5/build.json": "c613193c5c34b953fc50cf9f3d42ec58dc114eebef01272514ba09c4432d976b",
+    "dist/preview-circuits.json.gz": "2d0e5a72b5948460cb151c47088b78ef345c651854d76cb017f7689f1fa74502",
     "dist/preview.json": "faf71472cbd4052a51d229e6a064e9d27982e2efb1e5d4d526f79586d051b8a7",
     "dist/power-reference.json": "a033ae80e4fb4dccb19a52c99dbc94517abc2edf551ddd3da43df3e08d391ccf"
   }

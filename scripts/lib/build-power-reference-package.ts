@@ -69,8 +69,11 @@ export async function buildPowerReferencePackage(design: PowerDesign) {
     circuit.add(createElement(Supply))
     await circuit.renderUntilSettled()
     const circuitJson = circuit.getCircuitJson()
-    const errors = circuitJson.filter((element) =>
-      element.type.endsWith("_error"),
+    const errors = circuitJson.filter(
+      (element) =>
+        element.type.endsWith("_error") ||
+        element.type === "schematic_element_outside_sheet_warning" ||
+        element.type === "schematic_component_overlap_warning",
     )
     if (errors.length)
       throw new Error(`${design.id}/${slug}: ${JSON.stringify(errors)}`)

@@ -676,7 +676,7 @@
     "type": "schematic_component",
     "schematic_component_id": "schematic_component_3",
     "center": {
-      "x": 5.85,
+      "x": 4.05,
       "y": 2
     },
     "size": {
@@ -694,7 +694,7 @@
     "type": "schematic_component",
     "schematic_component_id": "schematic_component_4",
     "center": {
-      "x": 7.8,
+      "x": 6,
       "y": 2
     },
     "size": {
@@ -937,7 +937,7 @@
     "schematic_port_id": "schematic_port_10",
     "schematic_component_id": "schematic_component_3",
     "center": {
-      "x": 5.85,
+      "x": 4.05,
       "y": 2.3
     },
     "source_port_id": "source_port_14",
@@ -952,7 +952,7 @@
     "schematic_port_id": "schematic_port_11",
     "schematic_component_id": "schematic_component_3",
     "center": {
-      "x": 5.85,
+      "x": 4.05,
       "y": 1.7
     },
     "source_port_id": "source_port_15",
@@ -967,7 +967,7 @@
     "schematic_port_id": "schematic_port_12",
     "schematic_component_id": "schematic_component_4",
     "center": {
-      "x": 7.8,
+      "x": 6,
       "y": 2.3
     },
     "source_port_id": "source_port_16",
@@ -982,7 +982,7 @@
     "schematic_port_id": "schematic_port_13",
     "schematic_component_id": "schematic_component_4",
     "center": {
-      "x": 7.8,
+      "x": 6,
       "y": 1.7
     },
     "source_port_id": "source_port_17",
@@ -1158,51 +1158,51 @@
     "edges": [
       {
         "from": {
-          "x": 7.8,
+          "x": 6,
           "y": 1.7
         },
         "to": {
-          "x": 7.8,
+          "x": 6,
           "y": 1.6199999999999997
         }
       },
       {
         "from": {
-          "x": 7.8,
+          "x": 6,
           "y": 1.6199999999999997
         },
         "to": {
-          "x": 7.8,
+          "x": 6,
           "y": 1.4199999999999995
         }
       },
       {
         "from": {
-          "x": 7.8,
+          "x": 6,
           "y": 1.4199999999999995
         },
         "to": {
-          "x": 5.85,
+          "x": 4.05,
           "y": 1.4199999999999995
         }
       },
       {
         "from": {
-          "x": 5.85,
+          "x": 4.05,
           "y": 1.4199999999999995
         },
         "to": {
-          "x": 5.85,
+          "x": 4.05,
           "y": 1.6199999999999997
         }
       },
       {
         "from": {
-          "x": 5.85,
+          "x": 4.05,
           "y": 1.6199999999999997
         },
         "to": {
-          "x": 5.85,
+          "x": 4.05,
           "y": 1.7
         }
       }
@@ -1218,51 +1218,51 @@
     "edges": [
       {
         "from": {
-          "x": 7.8,
+          "x": 6,
           "y": 2.3
         },
         "to": {
-          "x": 7.8,
+          "x": 6,
           "y": 2.3800000000000003
         }
       },
       {
         "from": {
-          "x": 7.8,
+          "x": 6,
           "y": 2.3800000000000003
         },
         "to": {
-          "x": 7.8,
+          "x": 6,
           "y": 2.5800000000000005
         }
       },
       {
         "from": {
-          "x": 7.8,
+          "x": 6,
           "y": 2.5800000000000005
         },
         "to": {
-          "x": 5.85,
+          "x": 4.05,
           "y": 2.5800000000000005
         }
       },
       {
         "from": {
-          "x": 5.85,
+          "x": 4.05,
           "y": 2.5800000000000005
         },
         "to": {
-          "x": 5.85,
+          "x": 4.05,
           "y": 2.3800000000000003
         }
       },
       {
         "from": {
-          "x": 5.85,
+          "x": 4.05,
           "y": 2.3800000000000003
         },
         "to": {
-          "x": 5.85,
+          "x": 4.05,
           "y": 2.3
         }
       }
@@ -1580,11 +1580,11 @@
     "text": "GND",
     "source_net_id": "source_net_2",
     "anchor_position": {
-      "x": 7.8,
+      "x": 6,
       "y": 1.4199999999999995
     },
     "center": {
-      "x": 7.8,
+      "x": 6,
       "y": 1.3299999999999994
     },
     "anchor_side": "top",
@@ -1648,11 +1648,11 @@
     "text": "VOUT",
     "source_net_id": "source_net_1",
     "anchor_position": {
-      "x": 7.8,
+      "x": 6,
       "y": 2.5800000000000005
     },
     "center": {
-      "x": 7.8,
+      "x": 6,
       "y": 2.6700000000000004
     },
     "anchor_side": "bottom",
@@ -1708,51 +1708,6 @@
     "font_size": 0.12,
     "color": "rgb(132, 0, 0)",
     "schematic_sheet_id": "schematic_sheet_0"
-  },
-  {
-    "type": "schematic_element_outside_sheet_warning",
-    "schematic_element_outside_sheet_warning_id": "schematic_element_outside_sheet_warning_0",
-    "warning_type": "schematic_element_outside_sheet_warning",
-    "message": "schematic_component schematic_component_4 extends outside the drawing area of schematic sheet \"Power\"",
-    "schematic_sheet_id": "schematic_sheet_0",
-    "schematic_element_type": "schematic_component",
-    "schematic_element_id": "schematic_component_4"
-  },
-  {
-    "type": "schematic_element_outside_sheet_warning",
-    "schematic_element_outside_sheet_warning_id": "schematic_element_outside_sheet_warning_1",
-    "warning_type": "schematic_element_outside_sheet_warning",
-    "message": "schematic_net_label schematic_net_label_4 extends outside the drawing area of schematic sheet \"Power\"",
-    "schematic_sheet_id": "schematic_sheet_0",
-    "schematic_element_type": "schematic_net_label",
-    "schematic_element_id": "schematic_net_label_4"
-  },
-  {
-    "type": "schematic_element_outside_sheet_warning",
-    "schematic_element_outside_sheet_warning_id": "schematic_element_outside_sheet_warning_2",
-    "warning_type": "schematic_element_outside_sheet_warning",
-    "message": "schematic_net_label schematic_net_label_8 extends outside the drawing area of schematic sheet \"Power\"",
-    "schematic_sheet_id": "schematic_sheet_0",
-    "schematic_element_type": "schematic_net_label",
-    "schematic_element_id": "schematic_net_label_8"
-  },
-  {
-    "type": "schematic_element_outside_sheet_warning",
-    "schematic_element_outside_sheet_warning_id": "schematic_element_outside_sheet_warning_3",
-    "warning_type": "schematic_element_outside_sheet_warning",
-    "message": "schematic_trace schematic_trace_2 extends outside the drawing area of schematic sheet \"Power\"",
-    "schematic_sheet_id": "schematic_sheet_0",
-    "schematic_element_type": "schematic_trace",
-    "schematic_element_id": "schematic_trace_2"
-  },
-  {
-    "type": "schematic_element_outside_sheet_warning",
-    "schematic_element_outside_sheet_warning_id": "schematic_element_outside_sheet_warning_4",
-    "warning_type": "schematic_element_outside_sheet_warning",
-    "message": "schematic_trace schematic_trace_3 extends outside the drawing area of schematic sheet \"Power\"",
-    "schematic_sheet_id": "schematic_sheet_0",
-    "schematic_element_type": "schematic_trace",
-    "schematic_element_id": "schematic_trace_3"
   },
   {
     "type": "pcb_component",

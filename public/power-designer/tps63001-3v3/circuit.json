@@ -814,7 +814,7 @@
     "schematic_component_id": "schematic_component_4",
     "center": {
       "x": 1.95,
-      "y": 4
+      "y": 3
     },
     "size": {
       "width": 1.0555194999999997,
@@ -1178,7 +1178,7 @@
     "schematic_component_id": "schematic_component_4",
     "center": {
       "x": 1.4220875,
-      "y": 4.002624549999999
+      "y": 3.0026245499999993
     },
     "source_port_id": "source_port_21",
     "facing_direction": "left",
@@ -1194,7 +1194,7 @@
     "schematic_component_id": "schematic_component_4",
     "center": {
       "x": 2.4779125,
-      "y": 3.99737545
+      "y": 2.99737545
     },
     "source_port_id": "source_port_22",
     "facing_direction": "right",
@@ -1817,21 +1817,21 @@
       {
         "from": {
           "x": 2.4779125,
-          "y": 3.99737545
+          "y": 2.99737545
         },
         "to": {
           "x": 2.7789124999999997,
-          "y": 3.99737545
+          "y": 2.99737545
         }
       },
       {
         "from": {
           "x": 2.7789124999999997,
-          "y": 3.99737545
+          "y": 2.99737545
         },
         "to": {
           "x": 2.7789124999999997,
-          "y": 4.4483754499999995
+          "y": 3.4483754499999995
         }
       }
     ],
@@ -1898,21 +1898,21 @@
       {
         "from": {
           "x": 1.4220875,
-          "y": 4.002624549999999
+          "y": 3.0026245499999993
         },
         "to": {
           "x": 1.1210875,
-          "y": 4.002624549999999
+          "y": 3.0026245499999993
         }
       },
       {
         "from": {
           "x": 1.1210875,
-          "y": 4.002624549999999
+          "y": 3.0026245499999993
         },
         "to": {
           "x": 1.1210875,
-          "y": 4.45362455
+          "y": 3.453624549999999
         }
       }
     ],
@@ -2053,11 +2053,11 @@
     "source_net_id": "source_net_4",
     "anchor_position": {
       "x": 2.7789124999999997,
-      "y": 4.4483754499999995
+      "y": 3.4483754499999995
     },
     "center": {
       "x": 2.7789124999999997,
-      "y": 4.538375449999999
+      "y": 3.5383754499999993
     },
     "anchor_side": "bottom",
     "schematic_sheet_id": "schematic_sheet_0",
@@ -2155,11 +2155,11 @@
     "source_net_id": "source_net_3",
     "anchor_position": {
       "x": 1.1210875,
-      "y": 4.45362455
+      "y": 3.453624549999999
     },
     "center": {
       "x": 1.1210875,
-      "y": 4.54362455
+      "y": 3.5436245499999988
     },
     "anchor_side": "bottom",
     "schematic_sheet_id": "schematic_sheet_0",
@@ -2232,24 +2232,6 @@
     "anchor_side": "bottom",
     "schematic_sheet_id": "schematic_sheet_0",
     "symbol_name": "rail_up"
-  },
-  {
-    "type": "schematic_element_outside_sheet_warning",
-    "schematic_element_outside_sheet_warning_id": "schematic_element_outside_sheet_warning_0",
-    "warning_type": "schematic_element_outside_sheet_warning",
-    "message": "schematic_net_label schematic_net_label_3 extends outside the drawing area of schematic sheet \"Power\"",
-    "schematic_sheet_id": "schematic_sheet_0",
-    "schematic_element_type": "schematic_net_label",
-    "schematic_element_id": "schematic_net_label_3"
-  },
-  {
-    "type": "schematic_element_outside_sheet_warning",
-    "schematic_element_outside_sheet_warning_id": "schematic_element_outside_sheet_warning_1",
-    "warning_type": "schematic_element_outside_sheet_warning",
-    "message": "schematic_net_label schematic_net_label_9 extends outside the drawing area of schematic sheet \"Power\"",
-    "schematic_sheet_id": "schematic_sheet_0",
-    "schematic_element_type": "schematic_net_label",
-    "schematic_element_id": "schematic_net_label_9"
   },
   {
     "type": "pcb_component",

@@ -98,7 +98,7 @@
       },
       "name": "shibosoftwaredev/power-reference-tps61023",
       "rootUrl": "/power-designer/packages/tps61023-5v",
-      "releaseId": "5542d06ed947bce7ca3ebee18951df1d5cfc1cac16520cdb601fe31f49f44bf7",
+      "releaseId": "33c6205b86d8566199eb9d352d12a5b3fda8d4d14b456e669e02134de4572a49",
       "configurations": [
         {
           "inputMinVolts": 2.7,
@@ -139,7 +139,7 @@
       },
       "name": "shibosoftwaredev/power-reference-tps63001",
       "rootUrl": "/power-designer/packages/tps63001-3v3",
-      "releaseId": "a991dff4ed98bf306923ce21ac897c11bb50c7603ff281f9a3ad5c08c65e7b0f",
+      "releaseId": "05931732145c4e2fb8acdb5179f665498503e69f6647f15c5de7c49c2a4aa9b9",
       "configurations": [
         {
           "inputMinVolts": 2.5,

@@ -19,8 +19,11 @@ for (const design of powerDesigns) {
   circuit.add(createElement(PowerSupply))
   await circuit.renderUntilSettled()
   const circuitJson = circuit.getCircuitJson()
-  const errors = circuitJson.filter((element) =>
-    element.type.endsWith("_error"),
+  const errors = circuitJson.filter(
+    (element) =>
+      element.type.endsWith("_error") ||
+      element.type === "schematic_element_outside_sheet_warning" ||
+      element.type === "schematic_component_overlap_warning",
   )
   if (errors.length) throw new Error(`${design.id}: ${JSON.stringify(errors)}`)
   const connections = await Bun.file(`${directory}/connections.json`).json()
