@@ -419,6 +419,7 @@ for (const width of [1440, 390]) {
 
 test("reference detail preserves the selected configuration, downloads TSX and handles missing references", async ({
   page,
+  context,
 }) => {
   await page.goto(`${baseUrl}/power-designer?design=tps62160-3v3`)
   await page
@@ -442,6 +443,20 @@ test("reference detail preserves the selected configuration, downloads TSX and h
   expect(await readFile((await download.path())!, "utf8")).toContain(
     "return <PowerSupply outputVoltage={1.8} />",
   )
+  const datasheetUrl = "https://www.ti.com/lit/ds/symlink/tps62160.pdf"
+  await context.route(datasheetUrl, (route) =>
+    route.fulfill({
+      contentType: "application/pdf",
+      body: "%PDF-1.7\n% Synthetic navigation fixture\n%%EOF",
+    }),
+  )
+  const datasheetRequest = context.waitForEvent("request", {
+    predicate: (request) => request.url() === datasheetUrl,
+  })
+  await page
+    .getByRole("link", { name: "Download datasheet", exact: true })
+    .click()
+  await datasheetRequest
   await page.reload()
   await expect(
     page.getByRole("slider", { name: "Output voltage slider", exact: true }),
