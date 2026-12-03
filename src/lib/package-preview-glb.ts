@@ -49,17 +49,14 @@ export async function downloadPackagePreviewGlb({
   packageFileId,
   token,
   signal,
-  artifactUrl,
 }: {
-  artifactUrl?: string
   apiBaseUrl: string
   packageFileId: string
   token?: string
   signal?: AbortSignal
 }): Promise<ArrayBuffer> {
   const response = await fetch(
-    artifactUrl ??
-      `${apiBaseUrl.replace(/\/$/, "")}/package_files/download?${new URLSearchParams({ package_file_id: packageFileId })}`,
+    `${apiBaseUrl.replace(/\/$/, "")}/package_files/download?${new URLSearchParams({ package_file_id: packageFileId })}`,
     {
       signal: signal
         ? AbortSignal.any([signal, AbortSignal.timeout(30_000)])

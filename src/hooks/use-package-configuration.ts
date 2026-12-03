@@ -16,10 +16,7 @@ import { useApiBaseUrl } from "./use-packages-base-api-url"
 export function usePackageConfiguration({
   name,
   selection,
-}: {
-  name: string
-  selection: PackagePreviewSelection
-}) {
+}: { name: string; selection: PackagePreviewSelection }) {
   const pkg = usePackageByName(name)
   const [snapshot, setSnapshot] = useState<{
     name: string
@@ -39,11 +36,10 @@ export function usePackageConfiguration({
     releaseId ? { package_release_id: releaseId } : null,
     { refetchOnMount: false },
   )
-  const publishedFiles = usePackageFiles(releaseId, { refetchOnMount: false })
-  const files = publishedFiles.data
+  const files = usePackageFiles(releaseId, { refetchOnMount: false })
   const manifestQuery = usePackagePreviewManifest({
     releaseId,
-    files,
+    files: files.data,
   })
   const manifest = manifestQuery.data
   const variant = manifest
@@ -56,7 +52,9 @@ export function usePackageConfiguration({
   const circuits = useQuery(
     ["packageConfigurationCircuits", releaseId, apiBaseUrl, token],
     async ({ signal }) => {
-      const file = files!.find((f) => f.file_path === manifest!.bundlePath)!
+      const file = files.data!.find(
+        (f) => f.file_path === manifest!.bundlePath,
+      )!
       return downloadPreviewCircuitBundle({
         apiBaseUrl,
         packageFileId: file.package_file_id,
@@ -83,7 +81,7 @@ export function usePackageConfiguration({
         Array.from({ length: Math.min(3, pending.length) }, async () => {
           while (pending.length) {
             const path = pending.shift()!
-            const file = files!.find((f) => f.file_path === path)!
+            const file = files.data!.find((f) => f.file_path === path)!
             const buffer = await downloadPackagePreviewGlb({
               apiBaseUrl,
               packageFileId: file.package_file_id,
@@ -104,16 +102,18 @@ export function usePackageConfiguration({
     },
   )
 
-  const hasManifest = files?.some((f) => f.file_path === "dist/preview.json")
+  const hasManifest = files.data?.some(
+    (f) => f.file_path === "dist/preview.json",
+  )
   const metadataReady = Boolean(
-    pkg.data && release.data && files && (!hasManifest || manifest),
+    pkg.data && release.data && files.data && (!hasManifest || manifest),
   )
   const mismatchedRelease =
     pkg.data && release.data && pkg.data.package_id !== release.data.package_id
   const error =
     pkg.error ||
     release.error ||
-    publishedFiles.error ||
+    files.error ||
     manifestQuery.error ||
     circuits.error ||
     (view === "3d" && models.error) ||
@@ -136,12 +136,12 @@ export function usePackageConfiguration({
     packageInfo: pkg.data,
     packageRelease: release.data,
     packageError: pkg.error || release.error,
-    files,
+    files: files.data,
     ready,
     circuitReady,
+    circuitBundle: circuits.data,
     metadataReady,
     error,
-    circuitBundle: circuits.data,
     circuitJson: variant ? circuits.data?.[variant.circuitJsonPath] : undefined,
     scope: {
       releaseId,
@@ -151,14 +151,14 @@ export function usePackageConfiguration({
         ? (circuits.data?.[variant.circuitJsonPath] ?? null)
         : null,
       glb: models.data?.[
-        files?.find((f) => f.file_path === variant?.glbPath)?.package_file_id ??
-          ""
+        files.data?.find((f) => f.file_path === variant?.glbPath)
+          ?.package_file_id ?? ""
       ],
     },
     retry: () => {
       if (pkg.error) void pkg.refetch()
       if (release.error) void release.refetch()
-      if (publishedFiles.error) void publishedFiles.refetch()
+      if (files.error) void files.refetch()
       if (manifestQuery.error) void manifestQuery.refetch()
       if (circuits.error) void circuits.refetch()
       if (models.error) void models.refetch()

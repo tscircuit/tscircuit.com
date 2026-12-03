@@ -1,49 +1,26 @@
+import { PowerReferenceList } from "@/components/PowerDesigner/PowerReferenceList"
+import {
+  PowerRequirementsForm,
+  powerRequirementFields,
+} from "@/components/PowerDesigner/PowerRequirementsForm"
 import Header from "@/components/Header"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { type PowerRequirements } from "@/lib/power-designer/catalog"
+import { type PowerRequirements } from "@/lib/power-designer/power-reference-metadata-schema"
 import {
-  matchPowerReferencePackages,
+  matchPowerReferences,
+  findMatchingPowerConfiguration,
   validatePowerRequirements,
-} from "@/lib/power-designer/match"
-import { getPowerReferenceUrl } from "@/lib/power-designer/links"
+} from "@/lib/power-designer/match-power-references"
 import { usePackagePreviewSelection } from "@/hooks/use-package-preview-selection"
 import { updatePackagePreviewSelection } from "@/lib/package-preview-selection"
-import { usePowerReferenceCatalog } from "@/hooks/use-power-reference-catalog"
+import { usePowerReferences } from "@/hooks/use-power-references"
 import { lazy, Suspense, useState, useEffect, useRef, useCallback } from "react"
 import { Helmet } from "react-helmet-async"
-import { Link, useSearch } from "wouter"
+import { useSearch } from "wouter"
 
-const PowerDesignPreview = lazy(
-  () => import("@/components/PowerDesigner/PowerDesignPreview"),
+const PowerReferencePreview = lazy(
+  () => import("@/components/PowerDesigner/PowerReferencePreview"),
 )
-const fields = [
-  {
-    id: "inputMinVolts",
-    label: "Input minimum (V)",
-    shortLabel: "Input min",
-    unit: "V",
-  },
-  {
-    id: "inputMaxVolts",
-    label: "Input maximum (V)",
-    shortLabel: "Input max",
-    unit: "V",
-  },
-  {
-    id: "outputVolts",
-    label: "Output voltage (V)",
-    shortLabel: "Output",
-    unit: "V",
-  },
-  {
-    id: "maxLoadAmps",
-    label: "Maximum load (A)",
-    shortLabel: "Max load",
-    unit: "A",
-  },
-] as const
 
 export default function PowerDesignerPage() {
   const search = useSearch()
@@ -67,10 +44,12 @@ export default function PowerDesignerPage() {
       .getElementById("design-preview-heading")
       ?.focus({ preventScroll: true })
   }, [])
-  const catalog = usePowerReferenceCatalog()
-  const powerDesigns = catalog.data ?? []
-  const selectedId = searchParams.get("design")
-  const linkedPackage = powerDesigns.find((design) => design.id === selectedId)
+  const powerReferences = usePowerReferences()
+  const references = powerReferences.data ?? []
+  const selectedName = searchParams.get("design")
+  const linkedPackage = references.find(
+    (reference) => reference.name === selectedName,
+  )
   const linkedConfiguration = linkedPackage?.configurations.find(
     (configuration) => configuration.circuitJsonPath === selection.file,
   )
@@ -86,7 +65,7 @@ export default function PowerDesignerPage() {
   const previousUrlForm = useRef(urlForm)
   useEffect(() => {
     const updates = Object.fromEntries(
-      fields
+      powerRequirementFields
         .filter(({ id }) => previousUrlForm.current[id] !== urlForm[id])
         .map(({ id }) => [id, urlForm[id]]),
     )
@@ -124,32 +103,35 @@ export default function PowerDesignerPage() {
     urlForm.maxLoadAmps,
   ])
   const matches = requirements
-    ? matchPowerReferencePackages({
-        packages: powerDesigns,
+    ? matchPowerReferences({
+        references,
         requirements,
       })
     : []
-  const visibleDesigns = showAll || !requirements ? powerDesigns : matches
-  const selected = selectedId
-    ? powerDesigns.find((design) => design.id === selectedId)
-    : visibleDesigns[0]
+  const visibleReferences = showAll || !requirements ? references : matches
+  const selected = selectedName
+    ? references.find((reference) => reference.name === selectedName)
+    : visibleReferences[0]
 
-  function findDesigns(next: PowerRequirements) {
+  function findReferences(next: PowerRequirements) {
     const validationError = validatePowerRequirements(next)
     setError(validationError)
     setRequirements(validationError ? undefined : next)
     if (validationError) return
-    const nextMatches = matchPowerReferencePackages({
-      packages: powerDesigns,
+    const nextMatches = matchPowerReferences({
+      references,
       requirements: next,
     })
     setShowAll(false)
     const match = nextMatches[0]
+    const configuration = match
+      ? findMatchingPowerConfiguration({ reference: match, requirements: next })
+      : undefined
     if (match) requestPreview()
     updatePackagePreviewSelection(
-      { file: match?.circuitJsonPath, view: "schematic" },
+      { file: configuration?.circuitJsonPath, view: "schematic" },
       {
-        design: match?.id,
+        design: match?.name,
         matched: "1",
         browse: undefined,
         ...Object.fromEntries(
@@ -189,195 +171,44 @@ export default function PowerDesignerPage() {
               <h2 className="mb-4 text-sm font-semibold text-slate-900">
                 Requirements
               </h2>
-              <form
-                noValidate
-                onSubmit={(event) => {
-                  event.preventDefault()
-                  findDesigns({
-                    inputMinVolts: Number(form.inputMinVolts),
-                    inputMaxVolts: Number(form.inputMaxVolts),
-                    outputVolts: Number(form.outputVolts),
-                    maxLoadAmps: Number(form.maxLoadAmps),
-                  })
+              <PowerRequirementsForm
+                form={form}
+                onChange={(next) => {
+                  setForm(next)
+                  setRequirements(undefined)
+                  setShowAll(true)
+                  setError(null)
                 }}
-              >
-                <div className="grid grid-cols-2 items-end gap-x-3 gap-y-4">
-                  {fields.map(({ id, label, shortLabel, unit }) => (
-                    <div key={id}>
-                      <Label
-                        htmlFor={id}
-                        className="mb-2 block text-sm font-medium text-slate-600"
-                      >
-                        {shortLabel}
-                      </Label>
-                      <div className="relative">
-                        <Input
-                          id={id}
-                          name={id}
-                          aria-label={label}
-                          type="number"
-                          min="0"
-                          step="any"
-                          required
-                          value={form[id]}
-                          aria-invalid={Boolean(error)}
-                          aria-describedby={
-                            error ? "requirements-error" : undefined
-                          }
-                          className="h-10 rounded-md border-slate-200 bg-white pr-9 text-sm tabular-nums shadow-sm focus-visible:ring-blue-600"
-                          onChange={(event) => {
-                            setForm({ ...form, [id]: event.target.value })
-                            setRequirements(undefined)
-                            setShowAll(true)
-                            setError(null)
-                          }}
-                        />
-                        <span className="pointer-events-none absolute right-3 top-2.5 text-sm text-slate-500">
-                          {unit}
-                        </span>
-                      </div>
-                    </div>
-                  ))}
-                  <Button
-                    disabled={catalog.isLoading || !powerDesigns.length}
-                    type="submit"
-                    className="col-span-2 mt-1 h-10 rounded-md bg-blue-600 px-5 shadow-none hover:bg-blue-700"
-                  >
-                    Find circuits
-                  </Button>
-                </div>
-                {error && (
-                  <p
-                    id="requirements-error"
-                    role="alert"
-                    className="mt-3 text-sm text-red-700"
-                  >
-                    {error}
-                  </p>
-                )}
-              </form>
+                onSubmit={findReferences}
+                disabled={powerReferences.isLoading || !references.length}
+                error={error}
+              />
             </section>
-            <section aria-labelledby="matching-heading">
-              <div className="flex h-14 items-center justify-between gap-3 border-b border-slate-200 px-5">
-                <h2
-                  id="matching-heading"
-                  aria-live="polite"
-                  className="text-sm font-semibold"
-                >
-                  {requirements && !showAll
-                    ? `${matches.length} matching ${matches.length === 1 ? "design" : "designs"}`
-                    : "Reference circuits"}
-                </h2>
-                {requirements && (
-                  <button
-                    type="button"
-                    className="rounded px-1 py-2 text-sm text-slate-600 underline-offset-4 hover:text-slate-950 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
-                    onClick={() => {
-                      setShowAll(!showAll)
-                      updatePackagePreviewSelection(selection, {
-                        browse: showAll ? undefined : "all",
-                      })
-                    }}
-                  >
-                    {showAll
-                      ? `Matches (${matches.length})`
-                      : `Browse all ${powerDesigns.length}`}
-                  </button>
-                )}
-              </div>
-              {!!visibleDesigns.length && (
-                <div
-                  aria-hidden="true"
-                  className="grid grid-cols-[1.2fr_1fr_.8fr_.65fr] gap-2 border-b border-slate-200 bg-slate-50/80 px-5 py-2.5 text-xs font-medium text-slate-600"
-                >
-                  <span>Chip</span>
-                  <span className="text-right">Input (V)</span>
-                  <span className="text-right">Output (V)</span>
-                  <span className="text-right">Load (A)</span>
-                </div>
-              )}
-              <div>
-                {visibleDesigns.map((reference) => {
-                  const active =
-                    reference.id === selected?.id && selection.file
-                      ? reference.configurations.find(
-                          (configuration) =>
-                            configuration.circuitJsonPath === selection.file,
-                        )
-                      : undefined
-                  const design = { ...reference, ...active }
-                  return (
-                    <Link
-                      key={design.id}
-                      data-reference-id={design.id}
-                      onClick={requestPreview}
-                      href={getPowerReferenceUrl({
-                        id: design.id,
-                        file:
-                          "circuitJsonPath" in design
-                            ? String(design.circuitJsonPath)
-                            : undefined,
-                        search,
-                      })}
-                      aria-label={`${design.chip}, input ${design.inputMinVolts} to ${design.inputMaxVolts} volts, output ${design.outputVolts} volts, maximum load ${design.maxLoadAmps} amps`}
-                      aria-current={
-                        selected?.id === design.id ? "true" : undefined
-                      }
-                      className={`grid min-h-12 grid-cols-[1.2fr_1fr_.8fr_.65fr] items-center gap-2 border-b border-slate-100 px-5 py-3.5 text-[13px] tabular-nums transition-colors last:border-b-0 hover:bg-slate-50 focus-visible:relative focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-600 ${selected?.id === design.id ? "bg-blue-50 font-medium text-slate-900 shadow-[inset_3px_0_0_0_#2563eb]" : "text-slate-600"}`}
-                    >
-                      <span
-                        className={`font-medium ${selected?.id === design.id ? "text-blue-700" : "text-slate-700"}`}
-                      >
-                        {design.chip}
-                      </span>
-                      <span className="text-right">
-                        {design.inputMinVolts}–{design.inputMaxVolts}
-                      </span>
-                      <span className="text-right">
-                        {selected?.id === design.id && selection.file
-                          ? (design.configurations.find(
-                              (configuration) =>
-                                configuration.circuitJsonPath ===
-                                selection.file,
-                            )?.outputVolts ?? design.outputVolts)
-                          : design.outputVolts}
-                      </span>
-                      <span className="text-right">{design.maxLoadAmps}</span>
-                    </Link>
-                  )
-                })}
-                {catalog.isLoading && (
-                  <p
-                    role="status"
-                    className="px-5 py-10 text-sm text-slate-600"
-                  >
-                    Loading reference circuits…
-                  </p>
-                )}
-                {catalog.isError && (
-                  <div role="alert" className="space-y-3 px-5 py-6 text-sm">
-                    <p>Unable to load reference circuits.</p>
-                    <Button variant="outline" onClick={() => catalog.refetch()}>
-                      Retry catalog
-                    </Button>
-                  </div>
-                )}
-                {!catalog.isLoading &&
-                  !catalog.isError &&
-                  !visibleDesigns.length && (
-                    <p className="px-4 py-10 text-sm text-slate-600">
-                      {powerDesigns.length
-                        ? "No reference circuit matches all four requirements."
-                        : "No published power references were found."}
-                    </p>
-                  )}
-              </div>
-            </section>
+            <PowerReferenceList
+              references={visibleReferences}
+              requirements={requirements}
+              matchingCount={matches.length}
+              totalCount={references.length}
+              showAll={showAll}
+              selectedName={selected?.name}
+              selectedFile={selection.file}
+              search={search}
+              isLoading={powerReferences.isLoading}
+              isError={powerReferences.isError}
+              onRetry={() => void powerReferences.refetch()}
+              onSelect={requestPreview}
+              onToggleShowAll={() => {
+                setShowAll(!showAll)
+                updatePackagePreviewSelection(selection, {
+                  browse: showAll ? undefined : "all",
+                })
+              }}
+            />
           </div>
           <div className="min-h-0 min-w-0 bg-white lg:overflow-y-auto lg:[scrollbar-gutter:stable]">
-            {!catalog.isLoading &&
-              !catalog.isError &&
-              selectedId &&
+            {!powerReferences.isLoading &&
+              !powerReferences.isError &&
+              selectedName &&
               !selected && (
                 <p role="alert" className="p-6 text-sm">
                   That reference package is not in these registry results.
@@ -391,9 +222,9 @@ export default function PowerDesignerPage() {
                   </p>
                 }
               >
-                <PowerDesignPreview
-                  key={selected.id}
-                  design={selected}
+                <PowerReferencePreview
+                  key={selected.name}
+                  reference={selected}
                   selection={selection}
                   revealRequest={revealRequest}
                   onReady={revealSelectedPreview}
@@ -420,7 +251,7 @@ export default function PowerDesignerPage() {
                       setShowAll(true)
                     }
                     updatePackagePreviewSelection(next, {
-                      design: selected.id,
+                      design: selected.name,
                       ...(changed && configuration
                         ? {
                             outputVolts: String(configuration.outputVolts),
@@ -433,24 +264,24 @@ export default function PowerDesignerPage() {
                 />
               </Suspense>
             )}
-            {catalog.isLoading && (
+            {powerReferences.isLoading && (
               <div
                 className="h-[760px] animate-pulse bg-slate-50"
                 role="status"
                 aria-label="Loading reference circuit"
               />
             )}
-            {!catalog.isLoading &&
-              !catalog.isError &&
+            {!powerReferences.isLoading &&
+              !powerReferences.isError &&
               !selected &&
-              !selectedId && (
+              !selectedName && (
                 <div className="flex min-h-[560px] flex-col items-center justify-center gap-5 p-8">
                   <h2 className="text-lg font-medium text-slate-800">
-                    {powerDesigns.length
+                    {references.length
                       ? "No matching circuit"
                       : "No published references"}
                   </h2>
-                  {powerDesigns.length > 0 && (
+                  {references.length > 0 && (
                     <Button
                       variant="outline"
                       onClick={() => {

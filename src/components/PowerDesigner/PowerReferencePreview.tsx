@@ -3,13 +3,13 @@ import { PackageConfigurationPreview } from "@/components/PackageConfigurationPr
 import { Button } from "@/components/ui/button"
 import { usePackageConfiguration } from "@/hooks/use-package-configuration"
 import { getCircuitPreviewViews } from "@/lib/get-circuit-preview-views"
-import type { PowerReferencePackage } from "@/lib/power-designer/catalog"
+import type { PowerReference } from "@/lib/power-designer/power-reference-metadata-schema"
 import type { PackagePreviewSelection } from "@/lib/package-preview-selection"
 import { useEffect } from "react"
-import { getPowerReferencePackageUrl } from "@/lib/power-designer/links"
+import { getPowerReferencePackageUrl } from "@/lib/power-designer/get-power-reference-url"
 
-export default function PowerDesignPreview({
-  design,
+export default function PowerReferencePreview({
+  reference,
   selection,
   onSelectionChange,
   revealRequest,
@@ -17,13 +17,16 @@ export default function PowerDesignPreview({
 }: {
   revealRequest?: number
   onReady?: () => void
-  design: PowerReferencePackage
+  reference: PowerReference
   selection: PackagePreviewSelection
   onSelectionChange: (selection: PackagePreviewSelection) => void
 }) {
   const configuration = usePackageConfiguration({
-    name: design.name,
-    selection: { ...selection, release: selection.release || design.releaseId },
+    name: reference.name,
+    selection: {
+      ...selection,
+      release: selection.release || reference.package_release_id,
+    },
   })
   const views = getCircuitPreviewViews(configuration.circuitJson ?? [])
   const view = views.some((item) => item.id === configuration.view)
@@ -38,7 +41,7 @@ export default function PowerDesignPreview({
   const mismatchedRelease =
     configuration.metadataReady &&
     selection.release &&
-    selection.release !== design.releaseId
+    selection.release !== reference.package_release_id
   const error =
     unknownSelection || mismatchedRelease
       ? new Error(
@@ -46,7 +49,7 @@ export default function PowerDesignPreview({
         )
       : configuration.error
   const packageUrl = getPowerReferencePackageUrl({
-    design,
+    reference,
     selection: { file: configuration.variant?.circuitJsonPath, view },
   })
   useEffect(() => {
@@ -65,7 +68,7 @@ export default function PowerDesignPreview({
           tabIndex={-1}
           className="text-xl font-semibold tracking-tight"
         >
-          {design.chip}
+          {reference.chip}
         </h2>
         <div className="flex flex-wrap items-center gap-2">
           <Button
@@ -74,8 +77,8 @@ export default function PowerDesignPreview({
             asChild
           >
             <a
-              href={design.datasheetUrl}
-              download={`${design.chip}-datasheet.pdf`}
+              href={reference.datasheetUrl}
+              download={`${reference.chip}-datasheet.pdf`}
               target="_blank"
               rel="noreferrer"
             >
@@ -109,7 +112,7 @@ export default function PowerDesignPreview({
               variant="outline"
               onClick={() =>
                 onSelectionChange({
-                  release: design.releaseId,
+                  release: reference.package_release_id,
                   file: configuration.variant?.circuitJsonPath,
                   view: "schematic",
                 })
@@ -128,8 +131,8 @@ export default function PowerDesignPreview({
                 ready: configuration.ready && !error,
               }}
               layout="workspace"
-              showUsage={false}
-              hasConfigurableParameters={design.configurations.length > 1}
+              hideUsage
+              hasConfigurableParameters={reference.configurations.length > 1}
               hidePackageLink
               views={
                 views.length ? views : [{ id: "schematic", label: "Schematic" }]

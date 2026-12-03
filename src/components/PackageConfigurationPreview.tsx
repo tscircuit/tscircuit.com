@@ -17,14 +17,14 @@ export function PackageConfigurationPreview({
   layout = "sidebar",
   hasConfigurableParameters = false,
   views,
-  showUsage = true,
+  hideUsage = false,
 }: {
   configuration: ReturnType<typeof usePackageConfiguration>
   onSelectionChange: (selection: PackagePreviewSelection) => void
   layout?: "sidebar" | "workspace"
   hasConfigurableParameters?: boolean
   views?: { id: string; label: string }[]
-  showUsage?: boolean
+  hideUsage?: boolean
   hidePackageLink?: boolean
 }) {
   const {
@@ -108,7 +108,7 @@ export function PackageConfigurationPreview({
                   ? "h-auto min-h-40 [@container(min-width:760px)]:h-[620px]"
                   : undefined
               }
-              showReset={layout !== "workspace"}
+              hideReset={layout === "workspace"}
               manifest={manifest}
               values={variant.values}
               disabled={!circuitReady || Boolean(error)}
@@ -179,7 +179,7 @@ export function PackageConfigurationPreview({
             )}
           </div>
         </div>
-        {showUsage && manifest && variant && (
+        {!hideUsage && manifest && variant && (
           <PackageUsage
             packageName={configuration.packageInfo?.name ?? name}
             declarationFileId={

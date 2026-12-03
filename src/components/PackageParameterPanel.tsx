@@ -13,10 +13,10 @@ export function PackageParameterPanel({
   disabled = false,
   onChange,
   className,
-  showReset = true,
+  hideReset = false,
 }: {
   className?: string
-  showReset?: boolean
+  hideReset?: boolean
   manifest: PreviewParameterManifest
   values: PreviewParameterValues
   disabled?: boolean
@@ -34,7 +34,7 @@ export function PackageParameterPanel({
     >
       <div className="mb-3 flex items-center justify-between gap-2">
         <h4 className="font-semibold">Parameters</h4>
-        {showReset && (
+        {!hideReset && (
           <Button
             size="sm"
             variant="ghost"

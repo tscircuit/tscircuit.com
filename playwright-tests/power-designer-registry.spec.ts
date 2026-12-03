@@ -157,6 +157,40 @@ for (const width of [1440, 390]) {
         )
       }
     }
+    await page.getByLabel("Input minimum (V)", { exact: true }).fill("6")
+    await page.getByLabel("Input maximum (V)", { exact: true }).fill("4")
+    await page
+      .getByRole("button", { name: "Find circuits", exact: true })
+      .click()
+    await expect(
+      page.getByText(
+        "Input minimum must be less than or equal to input maximum.",
+        { exact: true },
+      ),
+    ).toBeVisible()
+    await page.getByLabel("Input minimum (V)", { exact: true }).fill("4")
+    await page.getByLabel("Input maximum (V)", { exact: true }).fill("5")
+    await page.getByLabel("Output voltage (V)", { exact: true }).fill("1.8")
+    await page.getByLabel("Maximum load (A)", { exact: true }).fill("0.5")
+    await page
+      .getByRole("button", { name: "Find circuits", exact: true })
+      .click()
+    const selectedReference = page.locator(
+      'a[data-reference-id][aria-current="true"]',
+    )
+    await expect(selectedReference.locator("span").nth(2)).toHaveText("1.8")
+    await expect(
+      page.locator('#design-preview[aria-busy="false"]'),
+    ).toBeVisible({ timeout: 45000 })
+    const matchedPackage = new URL(
+      (await page
+        .getByRole("link", { name: "Open reference", exact: true })
+        .getAttribute("href"))!,
+    )
+    expect(matchedPackage.searchParams.get("preview_file")).toBe(
+      new URL(page.url()).searchParams.get("preview_file"),
+    )
+    await expectDrawingInsideFrame(page)
     await page.getByLabel("Output voltage (V)", { exact: true }).fill("1000000")
     await page
       .getByRole("button", { name: "Find circuits", exact: true })

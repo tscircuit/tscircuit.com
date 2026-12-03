@@ -2,9 +2,9 @@ import { expect, test } from "bun:test"
 import {
   discoverPowerReferences,
   type RegistryRequest,
-} from "../src/lib/power-designer/discover"
-import { powerReferenceMetadataSchema } from "../src/lib/power-designer/schema"
-import { matchPowerReferencePackages } from "../src/lib/power-designer/match"
+} from "../src/lib/power-designer/discover-power-references"
+import { powerReferenceMetadataSchema } from "../src/lib/power-designer/power-reference-metadata-schema"
+import { matchPowerReferences } from "../src/lib/power-designer/match-power-references"
 
 const released = "11111111-1111-4111-8111-111111111111"
 const newer = "22222222-2222-4222-8222-222222222222"
@@ -82,16 +82,12 @@ test("discovers arbitrary registry package names and uses verified built release
   expect(
     requests.filter((route) => route === "package_files/get"),
   ).toHaveLength(1)
-  const packages = references.map((reference) => ({
-    ...reference,
-    id: reference.name,
-  }))
   expect(
-    matchPowerReferencePackages({ packages, requirements: limits }),
+    matchPowerReferences({ references, requirements: limits }),
   ).toHaveLength(1)
   expect(
-    matchPowerReferencePackages({
-      packages,
+    matchPowerReferences({
+      references,
       requirements: { ...limits, maxLoadAmps: 1.001 },
     }),
   ).toEqual([])
@@ -131,7 +127,7 @@ test("reloads metadata when the reference association advances to a new built re
     request,
     isNotFound: () => false,
   })
-  expect(references[0].releaseId).toBe(newer)
+  expect(references[0].package_release_id).toBe(newer)
   expect(references[0].configurations[0].maxLoadAmps).toBe(0.5)
 })
 

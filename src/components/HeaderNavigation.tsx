@@ -78,9 +78,7 @@ function HeaderNavigationDropdown({
       <div className="header-nav-panel">
         {links.map(({ label: linkLabel, href, Icon }) => (
           <a key={href} href={href} onClick={onNavigate}>
-            {Icon ? (
-              <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-            ) : null}
+            {Icon && <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />}
             {linkLabel}
           </a>
         ))}

@@ -51,5 +51,5 @@ export const powerReferenceMetadataSchema = z.object({
 export type PowerRequirements = z.infer<typeof powerRequirementsSchema>
 export type PowerReference = z.infer<typeof powerReferenceMetadataSchema> & {
   name: string
-  releaseId: string
+  package_release_id: string
 }
