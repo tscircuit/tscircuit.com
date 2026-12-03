@@ -10,9 +10,13 @@
       "outputVolts": 3.3,
       "maxLoadAmps": 1,
       "sourceUrl": "https://www.ti.com/lit/pdf/slvu483",
+      "repository": {
+        "url": "https://github.com/tscircuit/tscircuit.com",
+        "path": "public/power-designer/tps62160-3v3/index.tsx"
+      },
       "name": "power-reference/tps62160",
       "rootUrl": "/power-designer/packages/tps62160-3v3",
-      "releaseId": "6b456c4e22548f62d99e120f1fd8c15a5026d345c8fed289f895d0b0cce3cf1e",
+      "releaseId": "78310930ef8b82f73f99f0ff6f29b5ab77f728e349d0583a9a33c7fdcf021160",
       "configurations": [
         {
           "inputMinVolts": 3.7,
@@ -22,7 +26,8 @@
           "values": {
             "outputVoltage": 1.8
           },
-          "circuitJsonPath": "dist/output-1-8/circuit.json"
+          "circuitJsonPath": "dist/output-1-8/circuit.json",
+          "sourcePath": "dist/output-1-8/index.tsx"
         },
         {
           "inputMinVolts": 3.7,
@@ -32,7 +37,8 @@
           "values": {
             "outputVoltage": 3.3
           },
-          "circuitJsonPath": "dist/output-3-3/circuit.json"
+          "circuitJsonPath": "dist/output-3-3/circuit.json",
+          "sourcePath": "dist/output-3-3/index.tsx"
         }
       ]
     },
@@ -45,9 +51,13 @@
       "outputVolts": 5,
       "maxLoadAmps": 3,
       "sourceUrl": "https://www.ti.com/lit/pdf/slvu157",
+      "repository": {
+        "url": "https://github.com/tscircuit/tscircuit.com",
+        "path": "public/power-designer/tps5430-5v/index.tsx"
+      },
       "name": "power-reference/tps5430",
       "rootUrl": "/power-designer/packages/tps5430-5v",
-      "releaseId": "65f482924d722e738dae798d3f500f89dc33e3ea7a90598799ea96f8c6b01533",
+      "releaseId": "c078d9145df28aa20a7d0a5f7a5bac808c608adcab484691a6e785a4cdd2ca63",
       "configurations": [
         {
           "inputMinVolts": 10,
@@ -57,7 +67,8 @@
           "values": {
             "outputVoltage": 3.3
           },
-          "circuitJsonPath": "dist/output-3-3/circuit.json"
+          "circuitJsonPath": "dist/output-3-3/circuit.json",
+          "sourcePath": "dist/output-3-3/index.tsx"
         },
         {
           "inputMinVolts": 10,
@@ -67,7 +78,8 @@
           "values": {
             "outputVoltage": 5
           },
-          "circuitJsonPath": "dist/output-5/circuit.json"
+          "circuitJsonPath": "dist/output-5/circuit.json",
+          "sourcePath": "dist/output-5/index.tsx"
         }
       ]
     },
@@ -80,9 +92,13 @@
       "outputVolts": 5,
       "maxLoadAmps": 1.5,
       "sourceUrl": "https://www.ti.com/lit/ds/symlink/tps61023.pdf",
+      "repository": {
+        "url": "https://github.com/tscircuit/tscircuit.com",
+        "path": "public/power-designer/tps61023-5v/index.tsx"
+      },
       "name": "power-reference/tps61023",
       "rootUrl": "/power-designer/packages/tps61023-5v",
-      "releaseId": "07c7a4d5dbd14512e7159e8644e805bf5cda9aafde841eb999145f7e43b16bcb",
+      "releaseId": "0d8d18b60ee1274a8021d9b00b51f46c5f3db28e773837401efb15735e6caaac",
       "configurations": [
         {
           "inputMinVolts": 2.7,
@@ -92,7 +108,8 @@
           "values": {
             "outputVoltage": 3.6
           },
-          "circuitJsonPath": "dist/output-3-6/circuit.json"
+          "circuitJsonPath": "dist/output-3-6/circuit.json",
+          "sourcePath": "dist/output-3-6/index.tsx"
         },
         {
           "inputMinVolts": 2.7,
@@ -102,7 +119,8 @@
           "values": {
             "outputVoltage": 5
           },
-          "circuitJsonPath": "dist/output-5/circuit.json"
+          "circuitJsonPath": "dist/output-5/circuit.json",
+          "sourcePath": "dist/output-5/index.tsx"
         }
       ]
     },
@@ -115,9 +133,13 @@
       "outputVolts": 3.3,
       "maxLoadAmps": 0.5,
       "sourceUrl": "https://www.ti.com/lit/ds/symlink/tps63001.pdf",
+      "repository": {
+        "url": "https://github.com/tscircuit/tscircuit.com",
+        "path": "public/power-designer/tps63001-3v3/index.tsx"
+      },
       "name": "power-reference/tps63001",
       "rootUrl": "/power-designer/packages/tps63001-3v3",
-      "releaseId": "9b499ee870837f46ccc84344c050a87eaab5284722d5499ff279f2f45e6bbdbc",
+      "releaseId": "b06e03a104680270820397576c0e9b25b2187c7b86d3d038ffaacb8c3cccaea7",
       "configurations": [
         {
           "inputMinVolts": 2.5,
@@ -125,7 +147,8 @@
           "outputVolts": 3.3,
           "maxLoadAmps": 0.5,
           "values": {},
-          "circuitJsonPath": "dist/default/circuit.json"
+          "circuitJsonPath": "dist/default/circuit.json",
+          "sourcePath": "dist/default/index.tsx"
         }
       ]
     },
@@ -138,9 +161,13 @@
       "outputVolts": 2.8,
       "maxLoadAmps": 0.2,
       "sourceUrl": "https://www.ti.com/lit/ds/symlink/tps7a20.pdf",
+      "repository": {
+        "url": "https://github.com/tscircuit/tscircuit.com",
+        "path": "public/power-designer/tps7a2028-2v8/index.tsx"
+      },
       "name": "power-reference/tps7a20",
       "rootUrl": "/power-designer/packages/tps7a2028-2v8",
-      "releaseId": "5f0f159567db47cdf9085eefc1332a5708d7601cea4708eb66408af7324ec172",
+      "releaseId": "567025fefb137c6ac8cd8c1642e7684b78f82ae1c8f10d69191b18005b315b2e",
       "configurations": [
         {
           "inputMinVolts": 3.1,
@@ -148,7 +175,8 @@
           "outputVolts": 2.8,
           "maxLoadAmps": 0.2,
           "values": {},
-          "circuitJsonPath": "dist/default/circuit.json"
+          "circuitJsonPath": "dist/default/circuit.json",
+          "sourcePath": "dist/default/index.tsx"
         }
       ]
     }

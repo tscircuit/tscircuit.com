@@ -1,5 +1,5 @@
 {
-  "sourceSha256": "bd4180ba7062163b5e88e159d5173549fcce9318a5fa359612fa7d1f51d06625",
+  "sourceSha256": "f25e8b4bedb32631c0ab73c416f4204ecf7384da3aa77854c80542a7914d4897",
   "renderer": {
     "type": "source_project_metadata",
     "source_project_metadata_id": "source_project_metadata_0",
@@ -10,7 +10,7 @@
   "drcIssueCount": 0,
   "modelsChecked": 3,
   "simulation": {
-    "artifactSha256": "3276e6291add420428ce17c53f99603abd598e479e8c71f94d7ce38802b4f493",
+    "artifactSha256": "8d65c5ea6f2e4b90cf6d94722bb1d687fb51bacb2be26eba68c9fecc89085368",
     "modelScope": "family-model"
   }
 }

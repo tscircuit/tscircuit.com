@@ -39,7 +39,8 @@ function TwoPadFootprint({
   )
 }
 
-// Mechanical body envelopes only, authored from datasheet dimensions; no vendor model files.
+// Fallback only for shielded inductors and molded polarized capacitors absent
+// from the installed native model library. Nominal body dimensions, not vendor CAD.
 function getBodyModel({
   width,
   length,
@@ -67,7 +68,7 @@ function getBodyModel({
 export default function PowerSupply() {
   return (
     <board width="26mm" height="24mm" layers={2} defaultTraceWidth="0.25mm">
-      <schematicsheet name="Power" />
+      <schematicsheet name="Power" sheetWidth="165mm" sheetHeight="95mm" />
       <net name="VIN" isPowerNet nominalTraceWidth="0.5mm" />
       <net name="VOUT" isPowerNet nominalTraceWidth="0.5mm" />
       <net name="GND" isGroundNet nominalTraceWidth="0.5mm" />
@@ -112,7 +113,9 @@ export default function PowerSupply() {
         schWidth={2.4}
         schHeight={2}
         name="U1"
-        cadModel={getBodyModel({ width: 3, length: 3, height: 1 })}
+        cadModel={
+          <cadmodel model="vson10_w3_p0.5_grid3x3_pinw0.5_pinh0.25_ep1.7x2.3" />
+        }
         pcbX={0}
         pcbY={0}
         pcbRotation={0}
@@ -255,12 +258,7 @@ export default function PowerSupply() {
       <capacitor
         schSheetName="Power"
         name="C1"
-        cadModel={getBodyModel({
-          width: 2,
-          length: 1.25,
-          height: 1.25,
-          color: [0.55, 0.4, 0.22],
-        })}
+        cadModel={<cadmodel model="cap0805" />}
         pcbX={-1.3}
         pcbY={-3}
         pcbRotation={0}
@@ -284,7 +282,7 @@ export default function PowerSupply() {
       <resistor
         schSheetName="Power"
         name="R3"
-        cadModel={getBodyModel({ width: 1.55, length: 0.85, height: 0.45 })}
+        cadModel={<cadmodel model="res0603" />}
         pcbX={3}
         pcbY={-2.5}
         pcbRotation={90}
@@ -308,12 +306,7 @@ export default function PowerSupply() {
       <capacitor
         schSheetName="Power"
         name="C3"
-        cadModel={getBodyModel({
-          width: 1.6,
-          length: 0.8,
-          height: 0.8,
-          color: [0.55, 0.4, 0.22],
-        })}
+        cadModel={<cadmodel model="cap0603" />}
         pcbX={3}
         pcbY={0.5}
         pcbRotation={90}
@@ -361,12 +354,7 @@ export default function PowerSupply() {
       <capacitor
         schSheetName="Power"
         name="C2"
-        cadModel={getBodyModel({
-          width: 2,
-          length: 1.25,
-          height: 1.25,
-          color: [0.55, 0.4, 0.22],
-        })}
+        cadModel={<cadmodel model="cap0805" />}
         pcbX={-1.3}
         pcbY={3}
         pcbRotation={0}
@@ -390,12 +378,7 @@ export default function PowerSupply() {
       <capacitor
         schSheetName="Power"
         name="C4"
-        cadModel={getBodyModel({
-          width: 2,
-          length: 1.25,
-          height: 1.25,
-          color: [0.55, 0.4, 0.22],
-        })}
+        cadModel={<cadmodel model="cap0805" />}
         pcbX={-1.3}
         pcbY={5.4}
         pcbRotation={0}

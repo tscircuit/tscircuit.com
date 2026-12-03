@@ -124,7 +124,7 @@ export async function buildPowerReferencePackage(design: PowerDesign) {
     bundle[circuitJsonPath] = circuitJson
     sources[circuitJsonPath] = sourcePath
     variants.push({ values: configuration.values, circuitJsonPath, glbPath })
-    electrical.push({ ...configuration, circuitJsonPath })
+    electrical.push({ ...configuration, circuitJsonPath, sourcePath })
     console.log(
       `${design.chip} ${configuration.outputVolts} V: verified configured TSX, ${componentsChecked} components, connectivity, DRC and assembly`,
     )
@@ -183,6 +183,10 @@ export async function buildPowerReferencePackage(design: PowerDesign) {
   )
   return {
     ...design,
+    repository: design.repository ?? {
+      url: "https://github.com/tscircuit/tscircuit.com",
+      path: `public/power-designer/${design.id}/index.tsx`,
+    },
     name,
     rootUrl,
     releaseId,

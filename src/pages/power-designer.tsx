@@ -7,13 +7,10 @@ import {
   matchPowerDesigns,
   validatePowerRequirements,
 } from "@/lib/power-designer/match"
-import {
-  loadPowerReferenceCatalog,
-  getPowerReferenceUrl,
-} from "@/lib/power-designer/reference-catalog"
+import { getPowerReferenceUrl } from "@/lib/power-designer/reference-catalog"
 import { usePackagePreviewSelection } from "@/hooks/use-package-preview-selection"
 import { updatePackagePreviewSelection } from "@/lib/package-preview-selection"
-import { useQuery } from "react-query"
+import { usePowerReferenceCatalog } from "@/hooks/use-power-reference-catalog"
 import { lazy, Suspense, useState, useEffect, useRef, useCallback } from "react"
 import { Helmet } from "react-helmet-async"
 import { Link, useSearch } from "wouter"
@@ -70,11 +67,7 @@ export default function PowerDesignerPage() {
       .getElementById("design-preview-heading")
       ?.focus({ preventScroll: true })
   }, [])
-  const catalog = useQuery(
-    ["powerReferenceCatalog"],
-    ({ signal }) => loadPowerReferenceCatalog(signal),
-    { staleTime: Infinity, retry: false, refetchOnWindowFocus: false },
-  )
+  const catalog = usePowerReferenceCatalog()
   const powerDesigns = catalog.data ?? []
   const selectedId = searchParams.get("design")
   const linkedPackage = powerDesigns.find((design) => design.id === selectedId)
@@ -307,7 +300,7 @@ export default function PowerDesignerPage() {
                   aria-hidden="true"
                   className="grid grid-cols-[1.2fr_1fr_.8fr_.65fr] gap-2 border-b border-slate-200 bg-slate-50/80 px-5 py-2.5 text-xs font-medium text-slate-600"
                 >
-                  <span>Circuit</span>
+                  <span>Chip</span>
                   <span className="text-right">Input (V)</span>
                   <span className="text-right">Output (V)</span>
                   <span className="text-right">Load (A)</span>

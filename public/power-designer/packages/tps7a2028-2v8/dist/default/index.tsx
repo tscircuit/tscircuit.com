@@ -39,35 +39,10 @@ function TwoPadFootprint({
   )
 }
 
-// Mechanical body envelopes only, authored from datasheet dimensions; no vendor model files.
-function getBodyModel({
-  width,
-  length,
-  height,
-  color = [0.12, 0.12, 0.14],
-}: {
-  width: number
-  length: number
-  height: number
-  color?: [number, number, number]
-}) {
-  return {
-    jscad: {
-      type: "colorize",
-      color,
-      shape: {
-        type: "cuboid",
-        size: [width, length, height],
-        center: [0, 0, height / 2],
-      },
-    },
-  }
-}
-
 export function PowerSupply() {
   return (
     <board width="18mm" height="14mm" layers={2} defaultTraceWidth="0.25mm">
-      <schematicsheet name="Power" />
+      <schematicsheet name="Power" sheetWidth="100mm" sheetHeight="55mm" />
       <net name="VIN" isPowerNet nominalTraceWidth="0.5mm" />
       <net name="VOUT" isPowerNet nominalTraceWidth="0.5mm" />
       <net name="GND" isGroundNet nominalTraceWidth="0.5mm" />
@@ -110,7 +85,7 @@ export function PowerSupply() {
         schWidth={2.4}
         schHeight={2}
         name="U1"
-        cadModel={getBodyModel({ width: 1.6, length: 2.9, height: 1.1 })}
+        cadModel={<cadmodel model="sot23_5" />}
         pcbX={0}
         pcbY={0}
         pcbRotation={0}
@@ -184,12 +159,7 @@ export function PowerSupply() {
       <capacitor
         schSheetName="Power"
         name="C1"
-        cadModel={getBodyModel({
-          width: 1.6,
-          length: 0.8,
-          height: 0.8,
-          color: [0.55, 0.4, 0.22],
-        })}
+        cadModel={<cadmodel model="cap0603" />}
         pcbX={-3}
         pcbY={0.95}
         pcbRotation={90}
@@ -213,12 +183,7 @@ export function PowerSupply() {
       <capacitor
         schSheetName="Power"
         name="C2"
-        cadModel={getBodyModel({
-          width: 1.6,
-          length: 0.8,
-          height: 0.8,
-          color: [0.55, 0.4, 0.22],
-        })}
+        cadModel={<cadmodel model="cap0603" />}
         pcbX={3}
         pcbY={0.95}
         pcbRotation={90}

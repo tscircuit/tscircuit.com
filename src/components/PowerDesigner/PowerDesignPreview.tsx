@@ -5,7 +5,8 @@ import { usePackageConfiguration } from "@/hooks/use-package-configuration"
 import { getCircuitPreviewViews } from "@/lib/get-circuit-preview-views"
 import type { PowerReferencePackage } from "@/lib/power-designer/catalog"
 import type { PackagePreviewSelection } from "@/lib/package-preview-selection"
-import { useEffect, useState } from "react"
+import { useEffect } from "react"
+import { getPowerReferenceDetailUrl } from "@/lib/power-designer/links"
 
 export default function PowerDesignPreview({
   design,
@@ -13,7 +14,9 @@ export default function PowerDesignPreview({
   onSelectionChange,
   revealRequest,
   onReady,
+  isReferencePage = false,
 }: {
+  isReferencePage?: boolean
   revealRequest?: number
   onReady?: () => void
   design: PowerReferencePackage
@@ -25,7 +28,6 @@ export default function PowerDesignPreview({
     selection,
     artifactSource: { rootUrl: design.rootUrl, releaseId: design.releaseId },
   })
-  const [copyStatus, setCopyStatus] = useState("")
   const views = getCircuitPreviewViews(configuration.circuitJson ?? [])
   const view = views.some((item) => item.id === configuration.view)
     ? configuration.view
@@ -46,7 +48,6 @@ export default function PowerDesignPreview({
           "This configuration is not available in the selected release.",
         )
       : configuration.error
-  useEffect(() => setCopyStatus(""), [configuration.variant?.circuitJsonPath])
   useEffect(() => {
     if (configuration.ready && !error) onReady?.()
   }, [configuration.ready, revealRequest, onReady, error])
@@ -54,9 +55,9 @@ export default function PowerDesignPreview({
     <section
       id="design-preview"
       aria-labelledby="design-preview-heading"
-      className="min-w-0 bg-white"
+      className="min-w-0 bg-white [container-type:inline-size] [overflow-anchor:none]"
     >
-      <div className="grid min-h-[72px] gap-3 px-5 py-4 sm:flex sm:flex-wrap sm:items-center sm:justify-between">
+      <div className="grid min-h-[72px] gap-3 px-5 py-4 [@container(min-width:760px)]:flex [@container(min-width:760px)]:flex-wrap [@container(min-width:760px)]:items-center [@container(min-width:760px)]:justify-between">
         <h2
           id="design-preview-heading"
           tabIndex={-1}
@@ -64,8 +65,12 @@ export default function PowerDesignPreview({
         >
           {design.chip}
         </h2>
-        <div className="flex flex-wrap items-center justify-end gap-2">
-          <Button variant="outline" className="h-9" asChild>
+        <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:justify-end">
+          <Button
+            variant="outline"
+            className="col-span-2 h-9 sm:col-span-1"
+            asChild
+          >
             <a
               href={design.datasheetUrl}
               download={`${design.chip}-datasheet.pdf`}
@@ -76,29 +81,53 @@ export default function PowerDesignPreview({
             </a>
           </Button>
           <Button
-            disabled={
-              !configuration.circuitReady ||
-              Boolean(error) ||
-              !configuration.source
-            }
-            aria-label="Copy TSX"
-            className="h-9 min-w-24 rounded-md bg-blue-600 px-4 shadow-sm hover:bg-blue-700"
-            onClick={async () => {
-              try {
-                await navigator.clipboard.writeText(configuration.source!)
-                setCopyStatus("TSX copied")
-              } catch {
-                setCopyStatus("Clipboard unavailable.")
-              }
-            }}
+            asChild
+            className={`${isReferencePage ? "col-span-2 sm:col-span-1" : ""} h-9 bg-blue-600 px-3 text-xs shadow-sm hover:bg-blue-700 sm:text-sm`}
           >
-            {copyStatus === "TSX copied" ? "Copied" : "Copy TSX"}
+            <a
+              aria-disabled={
+                !configuration.circuitReady ||
+                Boolean(error) ||
+                !configuration.source ||
+                !configuration.sourcePath
+              }
+              href={
+                configuration.circuitReady &&
+                !error &&
+                configuration.source &&
+                configuration.sourcePath &&
+                configuration.variant
+                  ? `${design.rootUrl}/${configuration.sourcePath}`
+                  : undefined
+              }
+              download={`${design.chip}-${design.configurations.find((item) => item.circuitJsonPath === configuration.variant?.circuitJsonPath)?.outputVolts ?? design.outputVolts}V.tsx`}
+            >
+              Download TSX
+            </a>
           </Button>
+          {!isReferencePage && (
+            <Button
+              variant="outline"
+              className="h-9 px-3 text-xs sm:text-sm"
+              asChild
+            >
+              <a
+                href={getPowerReferenceDetailUrl({
+                  id: design.id,
+                  selection: {
+                    ...selection,
+                    file: configuration.variant?.circuitJsonPath,
+                    release: configuration.releaseId,
+                    view,
+                  },
+                })}
+              >
+                Open reference
+              </a>
+            </Button>
+          )}
         </div>
       </div>
-      <p role="status" aria-label="Copy TSX status" className="sr-only">
-        {copyStatus}
-      </p>
       <div className="min-h-16 border-t border-slate-200 px-5 pt-3">
         {unknownSelection || mismatchedRelease ? (
           <div

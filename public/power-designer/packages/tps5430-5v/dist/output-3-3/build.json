@@ -1,1 +1,1 @@
-{"sourceSha256":"dbbac2bf900c854d674305c30cf7a69ddd951ab314a94b080b3367726c567ddd","parameters":{"outputVoltage":3.3},"limits":{"inputMinVolts":10,"inputMaxVolts":24,"outputVolts":3.3,"maxLoadAmps":2,"values":{"outputVoltage":3.3}},"componentsChecked":9,"modelsChecked":8,"drcIssueCount":0}
+{"sourceSha256":"a5c87b4225e1398093550d97008fa34af29c058ceb343bf4185eb312f29ba73e","parameters":{"outputVoltage":3.3},"limits":{"inputMinVolts":10,"inputMaxVolts":24,"outputVolts":3.3,"maxLoadAmps":2,"values":{"outputVoltage":3.3}},"componentsChecked":9,"modelsChecked":9,"drcIssueCount":0}

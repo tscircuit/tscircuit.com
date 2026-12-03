@@ -66,7 +66,7 @@ bun test bun-tests/power-designer.test.ts bun-tests/power-designer-simulations.t
 The testbench reuses the original TSX and adds the model, source, load, probes and
 `<analogsimulation>`. Without `--write-artifact`, results remain in the ignored
 `scripts/power-designer-simulations/results` directory. Raw files there may
-contain licensed model text and must stay local. Copy TSX continues to export the
+contain licensed model text and must stay local. Download TSX continues to export the
 hardware circuit; the reproduction runner supplies its simulation testbench.
 
 The TPS62160 run uses an initial operating-point solution, Gear integration and

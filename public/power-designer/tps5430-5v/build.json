@@ -1,5 +1,5 @@
 {
-  "sourceSha256": "e645922ff23bbdffc7964807cdcded3d025465a8ca120d202c62f86118cbd381",
+  "sourceSha256": "0657f9aeb827a6f303859610bb7461688941d3dfd8a324e9a6c833a297783e08",
   "renderer": {
     "type": "source_project_metadata",
     "source_project_metadata_id": "source_project_metadata_0",
@@ -8,5 +8,5 @@
   "sourceConnectionsChecked": 22,
   "componentsChecked": 9,
   "drcIssueCount": 0,
-  "modelsChecked": 8
+  "modelsChecked": 9
 }

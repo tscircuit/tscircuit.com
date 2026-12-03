@@ -13,7 +13,6 @@ import { cn } from "@/lib/utils"
 import { type ComponentType, useEffect, useRef } from "react"
 
 const solutionLinks = [
-  { label: "Power Designer", href: "/power-designer" },
   { label: "Professional Support", href: "/professional-support" },
   { label: "Verified Chips Program", href: "/verified-chips" },
 ]
@@ -36,6 +35,7 @@ function NpmIcon({ className }: { className?: string }) {
 }
 
 const productLinks = [
+  { label: "Power Designer", href: "/power-designer" },
   { label: "Online Playground", href: "/playground", Icon: SquarePen },
   {
     label: "NPM Package",
@@ -79,7 +79,11 @@ function HeaderNavigationDropdown({
       <div className="header-nav-panel">
         {links.map(({ label: linkLabel, href, Icon }) => (
           <a key={href} href={href} onClick={onNavigate}>
-            {Icon && <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />}
+            {Icon ? (
+              <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+            ) : links.some((link) => link.Icon) ? (
+              <span className="h-4 w-4 shrink-0" aria-hidden="true" />
+            ) : null}
             {linkLabel}
           </a>
         ))}

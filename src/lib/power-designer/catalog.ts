@@ -10,11 +10,13 @@ export type PowerDesign = PowerRequirements & {
   chip: string
   datasheetUrl: string
   sourceUrl: string
+  repository?: { url: string; path: string }
 }
 
 export type PowerReferenceConfiguration = PowerRequirements & {
   values: Record<string, number | string | boolean>
   circuitJsonPath: string
+  sourcePath?: string
 }
 export type PowerReferencePackage = PowerDesign & {
   name: string

@@ -20,6 +20,9 @@ const catalogSchema = z.object({
         releaseId: z.string().regex(/^[a-f0-9]{64}$/),
         datasheetUrl: z.string().url(),
         sourceUrl: z.string().url(),
+        repository: z
+          .object({ url: z.string().url(), path: z.string() })
+          .optional(),
         inputMinVolts: z.number().positive(),
         inputMaxVolts: z.number().positive(),
         outputVolts: z.number().positive(),
@@ -31,6 +34,10 @@ const catalogSchema = z.object({
                 values: z.record(
                   z.union([z.number().finite(), z.string(), z.boolean()]),
                 ),
+                sourcePath: z
+                  .string()
+                  .regex(/^dist\/[a-z0-9-]+\/index\.tsx$/)
+                  .optional(),
                 circuitJsonPath: z
                   .string()
                   .regex(/^dist\/[a-z0-9-]+\/circuit\.json$/),

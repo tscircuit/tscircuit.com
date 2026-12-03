@@ -4,7 +4,7 @@ The five designs are editable transcriptions of TI reference schematics, with re
 
 ## Component selection
 
-Every populated schematic component now has a manufacturer part number. The native BOM table reads the built Circuit JSON, so the displayed BOM and Copy TSX use the same source. No price, stock or purchasing claims are made.
+Every populated schematic component now has a manufacturer part number. The native BOM table reads the built Circuit JSON, so the displayed BOM and Download TSX use the same source. No price, stock or purchasing claims are made.
 
 | Use | Selected part | Review |
 | --- | --- | --- |
@@ -53,11 +53,11 @@ Input voltage stress is 17/25 V on TPS62160 ceramic input, 17/35 V on its bulk i
 
 The sources specify component positions, courtyards, two ground pours, ground/thermal vias, and nominal power widths of 0.8 mm for TPS5430, 1 mm for TPS61023 and 0.5 mm for the other stages. Fine-pitch escapes can neck down. These are draft two-layer boards; a nominal width does not certify a track's ampacity. A completed high-current board review must specify copper thickness, evaluate neck-downs/vias and hot loops, and verify continuous return paths. TPS5430's EVM uses 2 oz copper and its tested layout/thermal results do not transfer automatically.
 
-3D bodies are original dimensional envelopes generated with the released JSCAD pipeline. They convey component size and height, not vendor-certified lead geometry or mechanical fit. No vendor CAD, PDF, model or measured waveform is redistributed.
+3D uses the released native tscircuit package models for all ICs, resistors, ceramic capacitors and the diode (28 of 34 populated parts across the five defaults). Six shielded inductors and molded polarized capacitors have dimensional-envelope fallbacks because those package families are absent from the installed native library. Native models are generic package geometry, not exact manufacturer mechanical certification. No vendor CAD, PDF, SPICE model or measured waveform is redistributed.
 
 ## Checks and remaining sign-off
 
-`build:power-designer` verifies all 94 pin-to-net contracts, checks every populated part against the independent manufacturer specification table, and runs all released `@tscircuit/checks` checks. `build.json` records source hash, component count and DRC issue count. The current build has zero reported DRC or pin/schematic issues. It also executes all 33 authored body plans with the released JSCAD geometry engine, rejects malformed/empty geometry, and records model counts. This catches invalid 3D operations that a JSON-only render would miss. Browser tests verify that the native BOM contains every populated manufacturer part number for each design.
+`build:power-designer` verifies all 94 pin-to-net contracts, checks every populated part against the independent manufacturer specification table, and runs all released `@tscircuit/checks` checks. `build.json` records source hash, component count and DRC issue count. The current build has zero reported DRC or pin-connectivity errors. Custom schematic sheet dimensions intentionally trigger the core’s non-default-sheet styling advisory; this is retained in the native viewer and is not an electrical error. It also executes the native model generators and six fallback body plans with the released JSCAD geometry engine, rejects missing or empty geometry, and records model counts. This catches invalid 3D operations that a JSON-only render would miss. Browser tests verify that the native BOM contains every populated manufacturer part number for each design.
 
 Electrical sign-off remains open: effective MLCC capacitance over DC bias/temperature/aging, ripple/ESR and inductor losses over temperature, loop stability and load/startup transients, switch-node ringing, actual PCB current/thermal behavior, stencil/mask/via manufacturing review, and prototype measurements. Three recorded operating points for two circuits are now accepted with the limitations in [simulation provenance](./power-designer-simulations.md): exact-part TPS62160 at 1.8 V and 3.3 V with ideal passives, and TPS7A20 family model configured to 2.8 V. They do not close the remaining electrical sign-off items. Existing simulation UI remains conditional on actual results; synthetic regression fixtures are never shipped as circuit results. An independent power-electronics review and bench testing are needed before claiming parity with a completed manufacturer design.
 

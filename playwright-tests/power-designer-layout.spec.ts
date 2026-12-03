@@ -30,12 +30,10 @@ async function getFormGeometry(page: Page) {
 
 async function getPreviewGeometry(page: Page) {
   return page.locator("#design-preview").evaluate((section) =>
-    [section, section.querySelector('[aria-label="Copy TSX"]')!].map(
-      (element) => {
-        const { x, y, width } = element.getBoundingClientRect()
-        return { x, width, offsetTop: y - section.getBoundingClientRect().y }
-      },
-    ),
+    [section, section.querySelector('a[download$=".tsx"]')!].map((element) => {
+      const { x, y, width } = element.getBoundingClientRect()
+      return { x, width, offsetTop: y - section.getBoundingClientRect().y }
+    }),
   )
 }
 
@@ -44,6 +42,7 @@ for (const viewport of [
   { width: 1440, height: 900 },
   { width: 1440, height: 1200 },
   { width: 1023, height: 900 },
+  { width: 1050, height: 900 },
   { width: 768, height: 1024 },
   { width: 390, height: 844 },
   { width: 320, height: 740 },
@@ -86,7 +85,7 @@ for (const viewport of [
     for (const design of powerDesigns) {
       await page.locator(`a[data-reference-id="${design.id}"]`).click()
       await expect(
-        page.getByRole("button", { name: "Copy TSX", exact: true }),
+        page.getByRole("link", { name: "Download TSX", exact: true }),
       ).toBeEnabled()
       expect(await getFormGeometry(page)).toEqual(formGeometry)
       expect(await getPreviewGeometry(page)).toEqual(previewGeometry)

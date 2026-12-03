@@ -11,12 +11,16 @@
     "display_name": "Power",
     "sheet_index": 0,
     "sheet_size": "a4",
-    "sheet_width": 297,
-    "sheet_height": 210,
-    "center": {
-      "x": 1.9500000000000002,
-      "y": 0.4149868227060549
-    }
+    "sheet_width": 145,
+    "sheet_height": 105
+  },
+  {
+    "type": "schematic_sheet_styling_warning",
+    "schematic_sheet_styling_warning_id": "schematic_sheet_styling_warning_0",
+    "warning_type": "schematic_sheet_styling_warning",
+    "styling_issue_type": "non_default_sheet_size",
+    "schematic_sheet_id": "schematic_sheet_0",
+    "message": "Schematic sheet \"Power\" uses a non-default size (145 × 105 mm). Prefer the default A4 sheet size (297 × 210 mm) for consistent schematic styling."
   },
   {
     "type": "source_group",
@@ -1706,6 +1710,51 @@
     "schematic_sheet_id": "schematic_sheet_0"
   },
   {
+    "type": "schematic_element_outside_sheet_warning",
+    "schematic_element_outside_sheet_warning_id": "schematic_element_outside_sheet_warning_0",
+    "warning_type": "schematic_element_outside_sheet_warning",
+    "message": "schematic_component schematic_component_4 extends outside the drawing area of schematic sheet \"Power\"",
+    "schematic_sheet_id": "schematic_sheet_0",
+    "schematic_element_type": "schematic_component",
+    "schematic_element_id": "schematic_component_4"
+  },
+  {
+    "type": "schematic_element_outside_sheet_warning",
+    "schematic_element_outside_sheet_warning_id": "schematic_element_outside_sheet_warning_1",
+    "warning_type": "schematic_element_outside_sheet_warning",
+    "message": "schematic_net_label schematic_net_label_4 extends outside the drawing area of schematic sheet \"Power\"",
+    "schematic_sheet_id": "schematic_sheet_0",
+    "schematic_element_type": "schematic_net_label",
+    "schematic_element_id": "schematic_net_label_4"
+  },
+  {
+    "type": "schematic_element_outside_sheet_warning",
+    "schematic_element_outside_sheet_warning_id": "schematic_element_outside_sheet_warning_2",
+    "warning_type": "schematic_element_outside_sheet_warning",
+    "message": "schematic_net_label schematic_net_label_8 extends outside the drawing area of schematic sheet \"Power\"",
+    "schematic_sheet_id": "schematic_sheet_0",
+    "schematic_element_type": "schematic_net_label",
+    "schematic_element_id": "schematic_net_label_8"
+  },
+  {
+    "type": "schematic_element_outside_sheet_warning",
+    "schematic_element_outside_sheet_warning_id": "schematic_element_outside_sheet_warning_3",
+    "warning_type": "schematic_element_outside_sheet_warning",
+    "message": "schematic_trace schematic_trace_2 extends outside the drawing area of schematic sheet \"Power\"",
+    "schematic_sheet_id": "schematic_sheet_0",
+    "schematic_element_type": "schematic_trace",
+    "schematic_element_id": "schematic_trace_2"
+  },
+  {
+    "type": "schematic_element_outside_sheet_warning",
+    "schematic_element_outside_sheet_warning_id": "schematic_element_outside_sheet_warning_4",
+    "warning_type": "schematic_element_outside_sheet_warning",
+    "message": "schematic_trace schematic_trace_3 extends outside the drawing area of schematic sheet \"Power\"",
+    "schematic_sheet_id": "schematic_sheet_0",
+    "schematic_element_type": "schematic_trace",
+    "schematic_element_id": "schematic_trace_3"
+  },
+  {
     "type": "pcb_component",
     "pcb_component_id": "pcb_component_0",
     "center": {
@@ -2804,18 +2853,10 @@
       "z": 0
     },
     "pcb_component_id": "pcb_component_2",
-    "source_component_id": "source_component_0",
-    "model_jscad": {
-      "type": "colorize",
-      "color": [0.12, 0.12, 0.14],
-      "shape": {
-        "type": "cuboid",
-        "size": [1.2, 1.6, 0.6],
-        "center": [0, 0, 0.3]
-      }
-    },
     "model_origin_alignment": "center_of_component_on_board_surface",
-    "anchor_alignment": "center_of_component_on_board_surface"
+    "anchor_alignment": "center_of_component_on_board_surface",
+    "source_component_id": "source_component_0",
+    "model_glb_url": "https://modelcdn.tscircuit.com/jscad_models/sot563.glb?cachebust_origin="
   },
   {
     "type": "cad_component",
@@ -2831,18 +2872,10 @@
       "z": 90
     },
     "pcb_component_id": "pcb_component_3",
-    "source_component_id": "source_component_1",
-    "model_jscad": {
-      "type": "colorize",
-      "color": [0.55, 0.4, 0.22],
-      "shape": {
-        "type": "cuboid",
-        "size": [2, 1.25, 1.25],
-        "center": [0, 0, 0.625]
-      }
-    },
     "model_origin_alignment": "center_of_component_on_board_surface",
-    "anchor_alignment": "center_of_component_on_board_surface"
+    "anchor_alignment": "center_of_component_on_board_surface",
+    "source_component_id": "source_component_1",
+    "model_glb_url": "https://modelcdn.tscircuit.com/jscad_models/cap0805.glb?cachebust_origin="
   },
   {
     "type": "cad_component",
@@ -2885,18 +2918,10 @@
       "z": 90
     },
     "pcb_component_id": "pcb_component_5",
-    "source_component_id": "source_component_3",
-    "model_jscad": {
-      "type": "colorize",
-      "color": [0.55, 0.4, 0.22],
-      "shape": {
-        "type": "cuboid",
-        "size": [2, 1.25, 1.25],
-        "center": [0, 0, 0.625]
-      }
-    },
     "model_origin_alignment": "center_of_component_on_board_surface",
-    "anchor_alignment": "center_of_component_on_board_surface"
+    "anchor_alignment": "center_of_component_on_board_surface",
+    "source_component_id": "source_component_3",
+    "model_glb_url": "https://modelcdn.tscircuit.com/jscad_models/cap0805.glb?cachebust_origin="
   },
   {
     "type": "cad_component",
@@ -2912,18 +2937,10 @@
       "z": 90
     },
     "pcb_component_id": "pcb_component_6",
-    "source_component_id": "source_component_4",
-    "model_jscad": {
-      "type": "colorize",
-      "color": [0.55, 0.4, 0.22],
-      "shape": {
-        "type": "cuboid",
-        "size": [2, 1.25, 1.25],
-        "center": [0, 0, 0.625]
-      }
-    },
     "model_origin_alignment": "center_of_component_on_board_surface",
-    "anchor_alignment": "center_of_component_on_board_surface"
+    "anchor_alignment": "center_of_component_on_board_surface",
+    "source_component_id": "source_component_4",
+    "model_glb_url": "https://modelcdn.tscircuit.com/jscad_models/cap0805.glb?cachebust_origin="
   },
   {
     "type": "cad_component",
@@ -2939,18 +2956,10 @@
       "z": 90
     },
     "pcb_component_id": "pcb_component_7",
-    "source_component_id": "source_component_5",
-    "model_jscad": {
-      "type": "colorize",
-      "color": [0.12, 0.12, 0.14],
-      "shape": {
-        "type": "cuboid",
-        "size": [1.55, 0.85, 0.45],
-        "center": [0, 0, 0.225]
-      }
-    },
     "model_origin_alignment": "center_of_component_on_board_surface",
-    "anchor_alignment": "center_of_component_on_board_surface"
+    "anchor_alignment": "center_of_component_on_board_surface",
+    "source_component_id": "source_component_5",
+    "model_glb_url": "https://modelcdn.tscircuit.com/jscad_models/res0603.glb?cachebust_origin="
   },
   {
     "type": "cad_component",
@@ -2966,18 +2975,10 @@
       "z": 0
     },
     "pcb_component_id": "pcb_component_8",
-    "source_component_id": "source_component_6",
-    "model_jscad": {
-      "type": "colorize",
-      "color": [0.12, 0.12, 0.14],
-      "shape": {
-        "type": "cuboid",
-        "size": [1.55, 0.85, 0.45],
-        "center": [0, 0, 0.225]
-      }
-    },
     "model_origin_alignment": "center_of_component_on_board_surface",
-    "anchor_alignment": "center_of_component_on_board_surface"
+    "anchor_alignment": "center_of_component_on_board_surface",
+    "source_component_id": "source_component_6",
+    "model_glb_url": "https://modelcdn.tscircuit.com/jscad_models/res0603.glb?cachebust_origin="
   },
   {
     "type": "pcb_trace",

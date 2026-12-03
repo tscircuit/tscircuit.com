@@ -1,7 +1,9 @@
 {
   "designId": "tps62160-3v3",
-  "configurationValues": { "outputVoltage": 3.3 },
-  "sourceSha256": "57ecbf9547a4274cc425d66095db70b00aa365fd3b1ea0a741c106f99ba242c9",
+  "configurationValues": {
+    "outputVoltage": 3.3
+  },
+  "sourceSha256": "e5ffc11cc56655b3547d22e1a2ea0af97790272f6f644f30541efe024f64e426",
   "model": {
     "packageUrl": "https://www.ti.com/lit/zip/SLVM428B",
     "sha256": "1b8d8b1883d445100823e3bbf9373b1f72035bc294cb9f612e7baff1117b4391",

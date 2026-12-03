@@ -1,6 +1,6 @@
 {
   "name": "power-reference/tps62160",
-  "releaseId": "6b456c4e22548f62d99e120f1fd8c15a5026d345c8fed289f895d0b0cce3cf1e",
+  "releaseId": "78310930ef8b82f73f99f0ff6f29b5ab77f728e349d0583a9a33c7fdcf021160",
   "manifest": {
     "version": 2,
     "parameters": [
@@ -101,15 +101,15 @@
     "dist/output-3-3/circuit.json": "dist/output-3-3/index.tsx"
   },
   "artifactSha256": {
-    "dist/output-1-8/index.tsx": "276aea20794f4477afedea0da9f2e57c33ed847037bb0ee559e573e486b0675e",
-    "dist/output-1-8/circuit.json": "a4e444a74032827b4e9f05bc2710e467da4076c3d766fdd9e542cc853ac035ae",
-    "dist/output-1-8/3d.glb": "af47432693c5b8c96682f7abcac670ceafc77db83510a49d281465190ae0945d",
-    "dist/output-1-8/build.json": "ca0d89a1e40b43e312e08ab18101f096a3dc88eee9b074e5b3196f0671f7cf43",
-    "dist/output-3-3/index.tsx": "a7c2d1f343f93ae9152137eb5a0f7537c227485d0adf4de396d83adc612d92df",
-    "dist/output-3-3/circuit.json": "dfb44eb1b52cbcfce7dc9dd25661b77b763917e0f4d9939c6e301303a0fafadf",
-    "dist/output-3-3/3d.glb": "af47432693c5b8c96682f7abcac670ceafc77db83510a49d281465190ae0945d",
-    "dist/output-3-3/build.json": "fa860d75b2cd3299d7804b2988819d7406aacbbd0918b334348f8e768665b168",
-    "dist/preview-circuits.json.gz": "952bf16e8c2a1790d5b7da7277b7a317c4a7d8f11ce112dcba8e2651556feddf",
+    "dist/output-1-8/index.tsx": "3f6180860f63558393c6a77cca4ab85500d7b8fc13cdfc638ff2efd5667eec4e",
+    "dist/output-1-8/circuit.json": "91af2ab57eaa34025af822c7ef023ab2f0fc22255edd595ae588f99d3cdaa9d8",
+    "dist/output-1-8/3d.glb": "3634b11daaea9481648a6cbb55b906090f136cbc2d26b908fc9980236035a75e",
+    "dist/output-1-8/build.json": "6ccd89858ca31fca19be588e30a584cbd337a02f1bdd15ac28dd3de7b1995828",
+    "dist/output-3-3/index.tsx": "4f3c05b72896314b25e26c034b8648d610e5cc656eedbe7bac549719fa935b66",
+    "dist/output-3-3/circuit.json": "a206a38d9aac708dbd8b2a42999c230daaafcdec15eedadbb3f54b3143cfc2a2",
+    "dist/output-3-3/3d.glb": "3634b11daaea9481648a6cbb55b906090f136cbc2d26b908fc9980236035a75e",
+    "dist/output-3-3/build.json": "73b322f219fb72584536bb8a024e7924c27a1ab73f65e13ea8d284367e5f4aa7",
+    "dist/preview-circuits.json.gz": "7b7d1b8861aec7fc11320ea232c65ac8680c329dc2fe0bfcbc0e6ce740c179c5",
     "dist/preview.json": "ebaabf634999c7fee3450bd998efef160d65822778cdf7ab378a3599cb80f5a1"
   }
 }

@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises"
 import { gzipSync, gunzipSync } from "node:zlib"
 import { expect, test } from "./fixtures/power-designer-test"
 import { powerDesigns } from "../scripts/lib/power-reference-designs"
@@ -94,12 +95,12 @@ for (const design of powerDesigns) {
     await expect(
       preview.getByRole("link", { name: "Download SVG", exact: true }),
     ).toHaveCount(0)
-    await context.grantPermissions(["clipboard-read", "clipboard-write"])
-    await preview.getByRole("button", { name: "Copy TSX" }).click()
-    await expect(
-      preview.getByRole("status", { name: "Copy TSX status", exact: true }),
-    ).toHaveText("TSX copied")
-    const copied = await page.evaluate(() => navigator.clipboard.readText())
+    const pendingDownload = page.waitForEvent("download")
+    await preview
+      .getByRole("link", { name: "Download TSX", exact: true })
+      .click()
+    const download = await pendingDownload
+    const copied = await readFile((await download.path())!, "utf8")
     const reference = (
       await (await request.get(`${baseUrl}/power-designer/catalog.json`)).json()
     ).packages.find((pkg: { id: string }) => pkg.id === design.id)
@@ -334,7 +335,7 @@ test("simulation view appears only for supplied result data", async ({
   )
   await page.goto(`${baseUrl}/power-designer?design=tps5430-5v`)
   await expect(
-    page.getByRole("button", { name: "Copy TSX", exact: true }),
+    page.getByRole("link", { name: "Download TSX", exact: true }),
   ).toBeEnabled()
   await expect(
     page.getByRole("button", { name: "Simulation", exact: true }),

@@ -1,6 +1,6 @@
 {
   "name": "power-reference/tps63001",
-  "releaseId": "9b499ee870837f46ccc84344c050a87eaab5284722d5499ff279f2f45e6bbdbc",
+  "releaseId": "b06e03a104680270820397576c0e9b25b2187c7b86d3d038ffaacb8c3cccaea7",
   "manifest": {
     "version": 2,
     "parameters": [],
@@ -51,11 +51,11 @@
     "dist/default/circuit.json": "dist/default/index.tsx"
   },
   "artifactSha256": {
-    "dist/default/index.tsx": "3cb2522d32d8ba3d984a965b72441d0f88afec80e0f35e731bb6acc16977d568",
-    "dist/default/circuit.json": "9bc326e4dca45bc318cb75b6b7f13145c1471f18b1460713ee81d404cf576e9f",
-    "dist/default/3d.glb": "f154ba2d20d965ebc521aca3e741c387103f48c66a51f49f2f7038828e01ba24",
-    "dist/default/build.json": "438a35d3393e5a409da2dae24fbcd17015b495171066faf5be8842a10337a44c",
-    "dist/preview-circuits.json.gz": "157bcbf6a00057cfea80e35c37a1ea25d7b225f4c5402d0d0a1ef6b668c6fedc",
+    "dist/default/index.tsx": "ee3d48e257194e0cada95a4af694f709f778d6b281519253dc48ecd44f106e1d",
+    "dist/default/circuit.json": "6077509520fd06bda4e6a3b07dcb6ac1fd5bd85a78e0556c7cd82ad44b59ca16",
+    "dist/default/3d.glb": "2af74df422a283a86a24f0e34803e00de9002e58b399309ccc3c9d55760722e6",
+    "dist/default/build.json": "60d5bb0ef28546448bf0a90fa5c12882c2b5b9e6c99a95b26a485dff134bfec3",
+    "dist/preview-circuits.json.gz": "f490cecf5682367a1f891a456e477c2505c5756229c659aa9f0203a4f61a2e53",
     "dist/preview.json": "ceeb225de41301998c147255765edc0f3867f1c277d30b43f2d91b08cbd3d3d1"
   }
 }

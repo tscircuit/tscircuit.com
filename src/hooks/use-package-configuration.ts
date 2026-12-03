@@ -206,6 +206,9 @@ export function usePackageConfiguration({
     variant,
     packageInfo: pkg.data,
     source: variant ? sources.data?.[variant.circuitJsonPath] : undefined,
+    sourcePath: variant
+      ? local.data?.sources[variant.circuitJsonPath]
+      : undefined,
     packageRelease: release.data,
     packageError: pkg.error || release.error,
     files,
