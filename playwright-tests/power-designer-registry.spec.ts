@@ -10,11 +10,19 @@ test.beforeEach(async ({ page }) => {
   const proxy = process.env.POWER_DESIGNER_ASSET_PROXY_URL
   if (proxy)
     await page.route(
-      /^https:\/\/(?:jscdn\.tscircuit\.com|cdn\.jsdelivr\.net|fonts\.(?:googleapis|gstatic)\.com)\//,
+      /^https:\/\/(?:api\.tscircuit\.com|registry-api\.tscircuit\.com|jscdn\.tscircuit\.com|cdn\.jsdelivr\.net|fonts\.(?:googleapis|gstatic)\.com)\//,
       async (route) => {
         // Optional Cloud test transport; its upstream requests still validate TLS.
-        const response = await page.request.get(
+        const request = route.request()
+        const response = await page.request.fetch(
           `${proxy}?url=${encodeURIComponent(route.request().url())}`,
+          {
+            method: request.method(),
+            headers: request.headers()["content-type"]
+              ? { "content-type": request.headers()["content-type"] }
+              : {},
+            data: request.postDataBuffer() ?? undefined,
+          },
         )
         await route.fulfill({
           status: response.status(),
