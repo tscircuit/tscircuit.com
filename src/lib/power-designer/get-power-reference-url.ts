@@ -10,6 +10,7 @@ export function getPowerReferencePackageUrl({
   const path = getPackagePreviewUrl({
     author,
     packageName,
+    customize: true,
     selection: { ...selection, release: reference.package_release_id },
   })
   return `https://tscircuit.com${path}`

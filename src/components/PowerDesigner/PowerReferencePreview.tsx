@@ -131,7 +131,6 @@ export default function PowerReferencePreview({
                 ready: configuration.ready && !error,
               }}
               layout="workspace"
-              hideUsage
               hasConfigurableParameters={reference.configurations.length > 1}
               hidePackageLink
               views={
