@@ -18,6 +18,8 @@ import { verifyPowerDesignModels } from "./verify-power-design-models"
 import { loadPowerReferenceSimulations } from "./load-power-reference-simulations"
 
 import type { PowerDesign } from "../../src/lib/power-designer/catalog"
+import { powerReferencePackages } from "../../src/lib/power-designer/references"
+import { powerReferenceMetadataSchema } from "../../src/lib/power-designer/reference-catalog"
 import {
   writePowerReferenceArtifact,
   hashPowerReferenceArtifact,
@@ -175,8 +177,26 @@ export async function buildPowerReferencePackage(design: PowerDesign) {
     artifacts,
   )
   parsePreviewParameterManifest({ manifest, files })
+  const metadata = powerReferenceMetadataSchema.parse({
+    version: 1,
+    ...design,
+    repository: design.repository ?? {
+      url: "https://github.com/tscircuit/tscircuit.com",
+      path: `public/power-designer/${design.id}/index.tsx`,
+    },
+    configurations: electrical,
+  })
+  await writePowerReferenceArtifact(
+    {
+      path: "dist/power-reference.json",
+      contents: `${JSON.stringify(metadata, null, 2)}\n`,
+    },
+    artifacts,
+  )
   const releaseId = hashPowerReferenceArtifact(JSON.stringify(digests))
-  const name = `power-reference/${design.chip.toLowerCase()}`
+  const name = powerReferencePackages.find(
+    (reference) => reference.id === design.id,
+  )!.name
   await Bun.write(
     `${outputRoot}/release.json`,
     `${JSON.stringify({ name, releaseId, manifest, files, sources, artifactSha256: digests }, null, 2)}\n`,

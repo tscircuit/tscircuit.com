@@ -4,7 +4,7 @@ The five designs are editable transcriptions of TI reference schematics, with re
 
 ## Component selection
 
-Every populated schematic component now has a manufacturer part number. The native BOM table reads the built Circuit JSON, so the displayed BOM and Download TSX use the same source. No price, stock or purchasing claims are made.
+Every populated schematic component now has a manufacturer part number. The native BOM table reads the built Circuit JSON, so the displayed BOM and registry package artifacts use the same source. No price, stock or purchasing claims are made.
 
 | Use | Selected part | Review |
 | --- | --- | --- |

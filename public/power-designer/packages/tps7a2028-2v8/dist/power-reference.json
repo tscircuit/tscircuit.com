@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "id": "tps7a2028-2v8",
+  "chip": "TPS7A20",
+  "datasheetUrl": "https://www.ti.com/lit/ds/symlink/tps7a20.pdf",
+  "sourceUrl": "https://www.ti.com/lit/ds/symlink/tps7a20.pdf",
+  "repository": {
+    "url": "https://github.com/tscircuit/tscircuit.com",
+    "path": "public/power-designer/tps7a2028-2v8/index.tsx"
+  },
+  "inputMinVolts": 3.1,
+  "inputMaxVolts": 3.6,
+  "outputVolts": 2.8,
+  "maxLoadAmps": 0.2,
+  "configurations": [
+    {
+      "inputMinVolts": 3.1,
+      "inputMaxVolts": 3.6,
+      "outputVolts": 2.8,
+      "maxLoadAmps": 0.2,
+      "values": {},
+      "sourcePath": "dist/default/index.tsx",
+      "circuitJsonPath": "dist/default/circuit.json"
+    }
+  ]
+}

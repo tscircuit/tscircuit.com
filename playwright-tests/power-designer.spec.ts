@@ -1,6 +1,6 @@
-import { readFile } from "node:fs/promises"
 import { gzipSync, gunzipSync } from "node:zlib"
 import { expect, test } from "./fixtures/power-designer-test"
+import { getPowerReferenceFixtureRoute } from "./fixtures/power-reference-registry"
 import { powerDesigns } from "../scripts/lib/power-reference-designs"
 
 test.use({
@@ -55,7 +55,7 @@ test("requirements entry: matching, no-match, invalid input and inclusive bounda
 })
 
 for (const design of powerDesigns) {
-  test(`${design.chip}: opens from the catalog, renders and hands off exact TSX`, async ({
+  test(`${design.chip}: opens from the catalog and renders the native views`, async ({
     page,
     context,
     request,
@@ -95,29 +95,12 @@ for (const design of powerDesigns) {
     await expect(
       preview.getByRole("link", { name: "Download SVG", exact: true }),
     ).toHaveCount(0)
-    const pendingDownload = page.waitForEvent("download")
-    await preview
-      .getByRole("link", { name: "Download TSX", exact: true })
-      .click()
-    const download = await pendingDownload
-    const copied = await readFile((await download.path())!, "utf8")
-    const reference = (
-      await (await request.get(`${baseUrl}/power-designer/catalog.json`)).json()
-    ).packages.find((pkg: { id: string }) => pkg.id === design.id)
-    const release = await (
-      await request.get(`${baseUrl}${reference.rootUrl}/release.json`)
-    ).json()
-    const variant = release.manifest.variants.find(
-      (variant: { values: Record<string, unknown> }) =>
-        JSON.stringify(variant.values) ===
-        JSON.stringify(release.manifest.defaults),
-    )
-    const expectedSource = await request.get(
-      `${baseUrl}${reference.rootUrl}/${release.sources[variant.circuitJsonPath]}`,
-    )
-    expect(expectedSource.ok()).toBe(true)
-    expect(copied).toBe(await expectedSource.text())
-    expect(copied).toContain("export default function ConfiguredPowerSupply")
+    await expect(
+      preview.getByRole("link", { name: "Download TSX", exact: true }),
+    ).toHaveCount(0)
+    await expect(
+      preview.getByRole("link", { name: "Open reference", exact: true }),
+    ).toHaveAttribute("target", "_blank")
     const circuit = await (
       await request.get(`${baseUrl}/power-designer/${design.id}/circuit.json`)
     ).json()
@@ -175,7 +158,9 @@ for (const design of powerDesigns) {
     await preview
       .getByRole("button", { name: "Schematic", exact: true })
       .click()
-    expect(packageRequests).toEqual([])
+    expect(
+      packageRequests.some((url) => url.includes("package_files/download")),
+    ).toBe(true)
     await page.reload()
     await expect(
       preview.getByRole("button", { name: "Search schematic" }),
@@ -188,15 +173,17 @@ test("preview failure offers recovery and invalid design stays local", async ({
   page,
 }) => {
   test.setTimeout(60000)
-  await page.route(
-    "**/power-designer/packages/tps61023-5v/dist/preview-circuits.json.gz",
-    (route) => route.fulfill({ status: 503, body: "unavailable" }),
+  const artifact = getPowerReferenceFixtureRoute({
+    id: "tps61023-5v",
+    route: "download",
+    filePath: "dist/preview-circuits.json.gz",
+  })
+  await page.route(artifact, (route) =>
+    route.fulfill({ status: 503, body: "unavailable" }),
   )
   await page.goto(`${baseUrl}/power-designer?design=tps61023-5v`)
   await expect(page.getByRole("alert")).toContainText("Unable to load")
-  await page.unroute(
-    "**/power-designer/packages/tps61023-5v/dist/preview-circuits.json.gz",
-  )
+  await page.unroute(artifact)
   await page.getByRole("button", { name: "Retry", exact: true }).click()
   await expect(
     page.getByRole("button", { name: "Search schematic" }),
@@ -320,8 +307,11 @@ test("simulation view appears only for supplied result data", async ({
   )
   const path = "dist/output-5/circuit.json"
   const circuit = bundle[path]
-  const artifact =
-    "**/power-designer/packages/tps5430-5v/dist/preview-circuits.json.gz"
+  const artifact = getPowerReferenceFixtureRoute({
+    id: "tps5430-5v",
+    route: "download",
+    filePath: "dist/preview-circuits.json.gz",
+  })
   await page.route(artifact, (route) =>
     route.fulfill({
       body: gzipSync(
@@ -334,9 +324,10 @@ test("simulation view appears only for supplied result data", async ({
     }),
   )
   await page.goto(`${baseUrl}/power-designer?design=tps5430-5v`)
-  await expect(
-    page.getByRole("link", { name: "Download TSX", exact: true }),
-  ).toBeEnabled()
+  await expect(page.locator("#design-preview")).toHaveAttribute(
+    "aria-busy",
+    "false",
+  )
   await expect(
     page.getByRole("button", { name: "Simulation", exact: true }),
   ).toHaveCount(0)

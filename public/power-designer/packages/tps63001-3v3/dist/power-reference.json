@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "id": "tps63001-3v3",
+  "chip": "TPS63001",
+  "datasheetUrl": "https://www.ti.com/lit/ds/symlink/tps63001.pdf",
+  "sourceUrl": "https://www.ti.com/lit/ds/symlink/tps63001.pdf",
+  "repository": {
+    "url": "https://github.com/tscircuit/tscircuit.com",
+    "path": "public/power-designer/tps63001-3v3/index.tsx"
+  },
+  "inputMinVolts": 2.5,
+  "inputMaxVolts": 4.2,
+  "outputVolts": 3.3,
+  "maxLoadAmps": 0.5,
+  "configurations": [
+    {
+      "inputMinVolts": 2.5,
+      "inputMaxVolts": 4.2,
+      "outputVolts": 3.3,
+      "maxLoadAmps": 0.5,
+      "values": {},
+      "sourcePath": "dist/default/index.tsx",
+      "circuitJsonPath": "dist/default/circuit.json"
+    }
+  ]
+}

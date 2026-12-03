@@ -1,6 +1,6 @@
 {
-  "name": "power-reference/tps63001",
-  "releaseId": "b06e03a104680270820397576c0e9b25b2187c7b86d3d038ffaacb8c3cccaea7",
+  "name": "shibosoftwaredev/power-reference-tps63001",
+  "releaseId": "a991dff4ed98bf306923ce21ac897c11bb50c7603ff281f9a3ad5c08c65e7b0f",
   "manifest": {
     "version": 2,
     "parameters": [],
@@ -45,6 +45,10 @@
     {
       "file_path": "dist/preview.json",
       "package_file_id": "dist/preview.json"
+    },
+    {
+      "file_path": "dist/power-reference.json",
+      "package_file_id": "dist/power-reference.json"
     }
   ],
   "sources": {
@@ -56,6 +60,7 @@
     "dist/default/3d.glb": "2af74df422a283a86a24f0e34803e00de9002e58b399309ccc3c9d55760722e6",
     "dist/default/build.json": "60d5bb0ef28546448bf0a90fa5c12882c2b5b9e6c99a95b26a485dff134bfec3",
     "dist/preview-circuits.json.gz": "f490cecf5682367a1f891a456e477c2505c5756229c659aa9f0203a4f61a2e53",
-    "dist/preview.json": "ceeb225de41301998c147255765edc0f3867f1c277d30b43f2d91b08cbd3d3d1"
+    "dist/preview.json": "ceeb225de41301998c147255765edc0f3867f1c277d30b43f2d91b08cbd3d3d1",
+    "dist/power-reference.json": "62dd8b09c5c6ff1f3bd9244b32c72504939a82f17a8af02786d0ab3d2c88d6fa"
   }
 }

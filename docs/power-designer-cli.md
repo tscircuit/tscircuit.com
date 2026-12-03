@@ -1,22 +1,17 @@
 # Power Designer CLI
 
-Run from this repository with Bun installed. The executable can also be invoked as `bun scripts/power-designer.ts`; `bun run power-designer` is a convenient package alias. Direct invocation keeps stdout and stderr free of package-runner diagnostics. This is a repository CLI, not a published `tsci` subcommand.
+Run from this repository with Bun installed. `bun scripts/power-designer.ts` and `bun run power-designer` also work. This is a repository CLI, not a published `tsci` subcommand.
 
 ```sh
 ./scripts/power-designer.ts --vin-min 10 --vin-max 14 --vout 3.3 --load 0.5 --json
 ```
 
-It uses the exact catalog parser, configuration limits and matcher used by the website. The default is the checked-in built catalog. Each result includes the chip, actual output configuration, input/load limits, datasheet, official design source, reference-detail URL, downloadable configured TSX URL and repository metadata. Repository metadata comes from the catalog; unknown repositories are returned as null. No ranking by guessed performance or availability is performed.
+The command fetches the real registry by default using the same loader and matcher as the website: public datasheet reference lookup, built release UUID, then the release's `dist/power-reference.json`. That published file supplies the actual configuration limits and provenance. There is no checked-in fallback. All four numeric inputs are required, in volts and amperes.
 
-For a deployed catalog and working links on a PR preview:
+Versioned JSON contains `schemaVersion: 1`, `requirements`, and `matches`. Each match includes its chip, configuration, electrical limits, canonical registry package page pinned to the real release, selected TSX source-file page, chip datasheet, official design source and repository URL/path. Unknown repository metadata is null. No guessed performance ranking is performed.
 
-```sh
-./scripts/power-designer.ts --vin-min 10 --vin-max 14 --vout 3.3 --load 0.5 \
-  --base-url https://YOUR-PR-PREVIEW.vercel.app --json
-```
+No-match returns exit 0 with an empty array. Invalid arguments return exit 2; registry/schema failures return exit 1 with empty stdout. JSON errors go to stderr as `{schemaVersion:1,error:{code,message}}`. The command works from any working directory, writes no files, and does not publish or simulate circuits.
 
-Until this PR is merged, use the verified preview origin recorded in PR #6171. The production origin does not yet host this feature. `--catalog /path/to/catalog.json` selects a local catalog while `--base-url` controls link origins. All four numeric inputs are required, in volts and amperes. `--help` documents the command.
+`--api-url` selects another registry API origin for contract tests. `--catalog /absolute/path/to/catalog.json` explicitly selects an offline build fixture for review; it is never an automatic fallback. Offline results have no registry reference URL because their artifact hashes are not registry release IDs. `--base-url` controls relative source links only for those explicit fixtures. `--help` lists options.
 
-JSON output has `schemaVersion: 1`, the submitted `requirements`, and `matches`. A no-match is exit 0 with an empty array. Invalid options/requirements exit 2; catalog loading or validation failures exit 1. In JSON mode errors are written to stderr as `{schemaVersion:1,error:{code,message}}`, leaving stdout empty. The CLI works from any working directory, does not write files, and neither publishes packages nor runs simulation.
-
-The new reference-detail routes reuse the existing package configuration preview and native viewers, with the same selected file, release and view as the designer. These checked-in demo snapshots remain separate from production registry registrations. The repository links identify where the editable source lives; they do not claim the demo is a published registry package.
+The curated discovery scope is the five reviewed power reference packages under `shibosoftwaredev`. Adding a package requires its reviewed metadata and built preview contract; it does not mean every chip's maximum ratings become a valid design envelope.

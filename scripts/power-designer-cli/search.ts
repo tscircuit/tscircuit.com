@@ -1,7 +1,7 @@
 import { matchPowerDesigns } from "../../src/lib/power-designer/match"
 import {
-  getPowerReferenceDetailUrl,
   getPowerReferenceSourceUrl,
+  getPowerReferencePackageUrl,
 } from "../../src/lib/power-designer/links"
 import type {
   PowerReferencePackage,
@@ -42,16 +42,10 @@ export function searchPowerReferences({
             outputVolts: design.outputVolts,
             maxLoadAmps: design.maxLoadAmps,
           },
-          referenceUrl: new URL(
-            getPowerReferenceDetailUrl({
-              id: design.id,
-              selection: {
-                file: design.circuitJsonPath,
-                release: design.releaseId,
-              },
-            }),
-            baseUrl,
-          ).href,
+          referenceUrl: getPowerReferencePackageUrl({
+            design,
+            selection: { file: design.circuitJsonPath },
+          }),
           tsxUrl: source ? new URL(source, baseUrl).href : null,
           datasheetUrl: design.datasheetUrl,
           designSourceUrl: design.sourceUrl,

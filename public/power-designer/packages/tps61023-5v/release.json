@@ -1,6 +1,6 @@
 {
-  "name": "power-reference/tps61023",
-  "releaseId": "0d8d18b60ee1274a8021d9b00b51f46c5f3db28e773837401efb15735e6caaac",
+  "name": "shibosoftwaredev/power-reference-tps61023",
+  "releaseId": "5542d06ed947bce7ca3ebee18951df1d5cfc1cac16520cdb601fe31f49f44bf7",
   "manifest": {
     "version": 2,
     "parameters": [
@@ -92,6 +92,10 @@
     {
       "file_path": "dist/preview.json",
       "package_file_id": "dist/preview.json"
+    },
+    {
+      "file_path": "dist/power-reference.json",
+      "package_file_id": "dist/power-reference.json"
     }
   ],
   "sources": {
@@ -108,6 +112,7 @@
     "dist/output-5/3d.glb": "40edd04724c63d6f8d5ee790ffef5853cb44f29fdf8c073c45ae885ed5cd5672",
     "dist/output-5/build.json": "ea4f074e5a1a8377aff7015430cfff8102d5ef6f2c8dc59ed9be2981c48fd848",
     "dist/preview-circuits.json.gz": "cf6f19286ad34b1c5ebc3b4d5598f50e208eab847cb24180d9a445e84329d09b",
-    "dist/preview.json": "faf71472cbd4052a51d229e6a064e9d27982e2efb1e5d4d526f79586d051b8a7"
+    "dist/preview.json": "faf71472cbd4052a51d229e6a064e9d27982e2efb1e5d4d526f79586d051b8a7",
+    "dist/power-reference.json": "a033ae80e4fb4dccb19a52c99dbc94517abc2edf551ddd3da43df3e08d391ccf"
   }
 }

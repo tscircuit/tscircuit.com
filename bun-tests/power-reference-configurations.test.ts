@@ -5,7 +5,7 @@ import {
   parsePreviewParameterManifest,
   parameterStateKey,
 } from "../src/lib/package-preview-parameters"
-import { packageConfigurationSnapshotSchema } from "../src/lib/package-configuration-artifacts"
+import { powerReferenceBuildSnapshotSchema } from "../scripts/lib/power-reference-build-snapshot"
 import { matchPowerDesigns } from "../src/lib/power-designer/match"
 import type { AnyCircuitElement } from "circuit-json"
 
@@ -65,7 +65,7 @@ for (const pkg of packages)
     test("uses the shared manifest contract and keeps source, BOM and simulation bound to each variant", async () => {
       const root = `public${pkg.rootUrl}`
       const release = await Bun.file(`${root}/release.json`).json()
-      const snapshot = packageConfigurationSnapshotSchema.parse(release)
+      const snapshot = powerReferenceBuildSnapshotSchema.parse(release)
       expect(
         new Bun.CryptoHasher("sha256")
           .update(JSON.stringify(release.artifactSha256))

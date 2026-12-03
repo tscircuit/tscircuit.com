@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "id": "tps5430-5v",
+  "chip": "TPS5430",
+  "datasheetUrl": "https://www.ti.com/lit/ds/symlink/tps5430.pdf",
+  "sourceUrl": "https://www.ti.com/lit/pdf/slvu157",
+  "repository": {
+    "url": "https://github.com/tscircuit/tscircuit.com",
+    "path": "public/power-designer/tps5430-5v/index.tsx"
+  },
+  "inputMinVolts": 10,
+  "inputMaxVolts": 35,
+  "outputVolts": 5,
+  "maxLoadAmps": 3,
+  "configurations": [
+    {
+      "inputMinVolts": 10,
+      "inputMaxVolts": 24,
+      "outputVolts": 3.3,
+      "maxLoadAmps": 2,
+      "values": {
+        "outputVoltage": 3.3
+      },
+      "sourcePath": "dist/output-3-3/index.tsx",
+      "circuitJsonPath": "dist/output-3-3/circuit.json"
+    },
+    {
+      "inputMinVolts": 10,
+      "inputMaxVolts": 35,
+      "outputVolts": 5,
+      "maxLoadAmps": 3,
+      "values": {
+        "outputVoltage": 5
+      },
+      "sourcePath": "dist/output-5/index.tsx",
+      "circuitJsonPath": "dist/output-5/circuit.json"
+    }
+  ]
+}

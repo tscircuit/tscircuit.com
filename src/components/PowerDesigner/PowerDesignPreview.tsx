@@ -6,8 +6,7 @@ import { getCircuitPreviewViews } from "@/lib/get-circuit-preview-views"
 import type { PowerReferencePackage } from "@/lib/power-designer/catalog"
 import type { PackagePreviewSelection } from "@/lib/package-preview-selection"
 import { useEffect } from "react"
-import { saveAs } from "file-saver"
-import { getPowerReferenceDetailUrl } from "@/lib/power-designer/links"
+import { getPowerReferencePackageUrl } from "@/lib/power-designer/links"
 
 export default function PowerDesignPreview({
   design,
@@ -15,9 +14,7 @@ export default function PowerDesignPreview({
   onSelectionChange,
   revealRequest,
   onReady,
-  isReferencePage = false,
 }: {
-  isReferencePage?: boolean
   revealRequest?: number
   onReady?: () => void
   design: PowerReferencePackage
@@ -26,8 +23,7 @@ export default function PowerDesignPreview({
 }) {
   const configuration = usePackageConfiguration({
     name: design.name,
-    selection,
-    artifactSource: { rootUrl: design.rootUrl, releaseId: design.releaseId },
+    selection: { ...selection, release: selection.release || design.releaseId },
   })
   const views = getCircuitPreviewViews(configuration.circuitJson ?? [])
   const view = views.some((item) => item.id === configuration.view)
@@ -49,6 +45,10 @@ export default function PowerDesignPreview({
           "This configuration is not available in the selected release.",
         )
       : configuration.error
+  const packageUrl = getPowerReferencePackageUrl({
+    design,
+    selection: { file: configuration.variant?.circuitJsonPath, view },
+  })
   useEffect(() => {
     if (configuration.ready && !error) onReady?.()
   }, [configuration.ready, revealRequest, onReady, error])
@@ -56,6 +56,7 @@ export default function PowerDesignPreview({
     <section
       id="design-preview"
       aria-labelledby="design-preview-heading"
+      aria-busy={!configuration.circuitReady && !error}
       className="min-w-0 bg-white [container-type:inline-size] [overflow-anchor:none]"
     >
       <div className="grid min-h-[72px] gap-3 px-5 py-4 [@container(min-width:760px)]:flex [@container(min-width:760px)]:flex-wrap [@container(min-width:760px)]:items-center [@container(min-width:760px)]:justify-between">
@@ -66,10 +67,10 @@ export default function PowerDesignPreview({
         >
           {design.chip}
         </h2>
-        <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:justify-end">
+        <div className="flex flex-wrap items-center gap-2">
           <Button
             variant="outline"
-            className="col-span-2 h-9 sm:col-span-1"
+            className="h-9 px-2 text-xs sm:px-3 sm:text-sm"
             asChild
           >
             <a
@@ -81,63 +82,13 @@ export default function PowerDesignPreview({
               Download datasheet
             </a>
           </Button>
-          <Button
-            asChild
-            className={`${isReferencePage ? "col-span-2 sm:col-span-1" : ""} h-9 bg-blue-600 px-3 text-xs shadow-sm hover:bg-blue-700 sm:text-sm`}
-          >
-            <a
-              className="aria-disabled:pointer-events-none aria-disabled:opacity-50"
-              aria-disabled={
-                !configuration.circuitReady ||
-                Boolean(error) ||
-                !configuration.source ||
-                !configuration.sourcePath
-              }
-              href={
-                configuration.circuitReady &&
-                !error &&
-                configuration.source &&
-                configuration.sourcePath &&
-                configuration.variant
-                  ? `${design.rootUrl}/${configuration.sourcePath}`
-                  : undefined
-              }
-              onClick={(event) => {
-                event.preventDefault()
-                if (
-                  configuration.circuitReady &&
-                  !error &&
-                  configuration.source
-                )
-                  saveAs(
-                    new Blob([configuration.source], {
-                      type: "text/plain;charset=utf-8",
-                    }),
-                    event.currentTarget.download,
-                  )
-              }}
-              download={`${design.chip}-${design.configurations.find((item) => item.circuitJsonPath === configuration.variant?.circuitJsonPath)?.outputVolts ?? design.outputVolts}V.tsx`}
-            >
-              Download TSX
-            </a>
-          </Button>
-          {!isReferencePage && (
+          {packageUrl && (
             <Button
               variant="outline"
-              className="h-9 px-3 text-xs sm:text-sm"
+              className="h-9 px-2 text-xs sm:px-3 sm:text-sm"
               asChild
             >
-              <a
-                href={getPowerReferenceDetailUrl({
-                  id: design.id,
-                  selection: {
-                    ...selection,
-                    file: configuration.variant?.circuitJsonPath,
-                    release: configuration.releaseId,
-                    view,
-                  },
-                })}
-              >
+              <a href={packageUrl} target="_blank" rel="noopener noreferrer">
                 Open reference
               </a>
             </Button>

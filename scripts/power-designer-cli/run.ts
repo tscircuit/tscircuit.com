@@ -1,5 +1,5 @@
-import { resolve } from "node:path"
 import { parsePowerReferenceCatalog } from "../../src/lib/power-designer/reference-catalog"
+import { loadRegistryPowerReferenceCatalog } from "../../src/lib/power-designer/registry-reference-catalog"
 import { help, parseOptions } from "./options"
 import { searchPowerReferences } from "./search"
 
@@ -26,22 +26,14 @@ export async function runPowerDesigner(args: string[]) {
     return 0
   }
   try {
-    let catalog: unknown
-    if (options.remote) {
-      const response = await fetch(
-        `${options.baseUrl}/power-designer/catalog.json`,
-        { signal: AbortSignal.timeout(30000) },
-      )
-      if (!response.ok)
-        throw new Error(`Catalog request failed: HTTP ${response.status}`)
-      catalog = await response.json()
-    } else
-      catalog = await Bun.file(
-        options.catalog ??
-          resolve(import.meta.dir, "../../public/power-designer/catalog.json"),
-      ).json()
+    const packages = options.catalog
+      ? parsePowerReferenceCatalog(await Bun.file(options.catalog).json())
+      : await loadRegistryPowerReferenceCatalog({
+          apiBaseUrl: options.apiUrl,
+          signal: AbortSignal.timeout(30000),
+        })
     const result = searchPowerReferences({
-      packages: parsePowerReferenceCatalog(catalog),
+      packages,
       requirements: options.requirements,
       baseUrl: options.baseUrl,
     })

@@ -1,4 +1,3 @@
-import { readFile } from "node:fs/promises"
 import { expect, test } from "./fixtures/power-designer-test"
 
 const baseUrl = process.env.POWER_DESIGNER_BASE_URL ?? "http://127.0.0.1:5177"
@@ -13,9 +12,8 @@ for (const [id, output, part] of [
   ["tps5430-5v", "3.3", "CRCW06035K90FKEA"],
   ["tps61023-5v", "3.6", "CRCW0603499KFKEA"],
 ])
-  test(`${id}: parameter selection changes the real BOM, TSX, URL and restored configuration`, async ({
+  test(`${id}: parameter selection changes the real BOM, URL and restored configuration`, async ({
     page,
-    context,
   }) => {
     test.setTimeout(60000)
     await page.goto(`${baseUrl}/power-designer?design=${id}`)
@@ -44,11 +42,6 @@ for (const [id, output, part] of [
         .getByRole("row")
         .filter({ hasText: part }),
     ).toHaveCount(1)
-    const pendingDownload = page.waitForEvent("download")
-    await page.getByRole("link", { name: "Download TSX", exact: true }).click()
-    const download = await pendingDownload
-    const source = await readFile((await download.path())!, "utf8")
-    expect(source).toContain(`return <PowerSupply outputVoltage={${output}} />`)
     await page.reload()
     await expect(voltage).toHaveValue("0")
     await expect(
@@ -150,7 +143,7 @@ test("requirements select an actual non-default configuration and survive reload
 test("catalog failure and unavailable configuration offer useful recovery", async ({
   page,
 }) => {
-  await page.route("**/power-designer/catalog.json", (route) =>
+  await page.route("**/datasheets/list_reference_designs?**", (route) =>
     route.fulfill({ status: 503, body: "unavailable" }),
   )
   await page.goto(`${baseUrl}/power-designer`)
@@ -160,11 +153,12 @@ test("catalog failure and unavailable configuration offer useful recovery", asyn
   await expect(
     page.getByRole("heading", { name: "No matching circuit" }),
   ).toHaveCount(0)
-  await page.unroute("**/power-designer/catalog.json")
+  await page.unroute("**/datasheets/list_reference_designs?**")
   await page.getByRole("button", { name: "Retry catalog", exact: true }).click()
-  await expect(
-    page.getByRole("link", { name: "Download TSX", exact: true }),
-  ).toBeEnabled()
+  await expect(page.locator("#design-preview")).toHaveAttribute(
+    "aria-busy",
+    "false",
+  )
   await page.goto(
     `${baseUrl}/power-designer?design=tps62160-3v3&preview_file=dist/missing/circuit.json&matched=1&outputVolts=1.8`,
   )
@@ -182,9 +176,10 @@ test("catalog failure and unavailable configuration offer useful recovery", asyn
       .getByRole("complementary", { name: "Circuit parameters" })
       .getByRole("slider", { name: "Output voltage slider", exact: true }),
   ).toHaveValue("1")
-  await expect(
-    page.getByRole("link", { name: "Download TSX", exact: true }),
-  ).toBeEnabled()
+  await expect(page.locator("#design-preview")).toHaveAttribute(
+    "aria-busy",
+    "false",
+  )
 })
 
 test("existing registry-backed reference pages still load and configure a published manifest", async ({
@@ -316,9 +311,10 @@ test("changing views preserves unapplied requirements and fixed parts do not exp
   page,
 }) => {
   await page.goto(`${baseUrl}/power-designer?design=tps62160-3v3`)
-  await expect(
-    page.getByRole("link", { name: "Download TSX", exact: true }),
-  ).toBeEnabled()
+  await expect(page.locator("#design-preview")).toHaveAttribute(
+    "aria-busy",
+    "false",
+  )
   await page.getByLabel("Output voltage (V)", { exact: true }).fill("2.5")
   await page.getByRole("button", { name: "BOM", exact: true }).click()
   await expect(
@@ -326,9 +322,10 @@ test("changing views preserves unapplied requirements and fixed parts do not exp
   ).toHaveValue("2.5")
   for (const id of ["tps63001-3v3", "tps7a2028-2v8"]) {
     await page.locator(`a[data-reference-id="${id}"]`).click()
-    await expect(
-      page.getByRole("link", { name: "Download TSX", exact: true }),
-    ).toBeEnabled()
+    await expect(page.locator("#design-preview")).toHaveAttribute(
+      "aria-busy",
+      "false",
+    )
     await expect(
       page.getByRole("complementary", { name: "Circuit parameters" }),
     ).toHaveCount(0)
@@ -356,9 +353,10 @@ test("mobile view controls keep their height across simulated configurations", a
 }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto(`${baseUrl}/power-designer?design=tps62160-3v3`)
-  await expect(
-    page.getByRole("link", { name: "Download TSX", exact: true }),
-  ).toBeEnabled()
+  await expect(page.locator("#design-preview")).toHaveAttribute(
+    "aria-busy",
+    "false",
+  )
   await page.evaluate(() => document.fonts.ready)
   const viewerOffset = async () => {
     const preview = await page.locator("#design-preview").boundingBox()
@@ -392,24 +390,26 @@ for (const width of [1440, 390]) {
     if (width < 768)
       await page.getByRole("button", { name: "Open menu", exact: true }).click()
     const nav = page.getByRole("navigation", { name: "Primary navigation" })
-    const solutions = nav
+    const product = nav
       .locator("details")
       .filter({ hasText: "Online Playground" })
-    if (width < 768) await solutions.locator("summary").click()
-    else await solutions.locator("summary").hover()
-    const link = solutions.getByRole("link", {
+    if (width < 768) await product.locator("summary").click()
+    else await product.locator("summary").hover()
+    const link = product.getByRole("link", {
       name: "Power Designer",
       exact: true,
     })
     await expect(link).toHaveAttribute("href", "/power-designer")
+    await expect(link.locator("svg.lucide-circuit-board")).toBeVisible()
     await link.click()
     await expect(page).toHaveURL(`${baseUrl}/power-designer`)
     await expect(
       page.getByRole("heading", { name: "Power Designer", exact: true }),
     ).toBeVisible()
-    await expect(
-      page.getByRole("link", { name: "Download TSX", exact: true }),
-    ).toBeEnabled()
+    await expect(page.locator("#design-preview")).toHaveAttribute(
+      "aria-busy",
+      "false",
+    )
     if (width < 768)
       await expect(
         page.getByRole("button", { name: "Open menu", exact: true }),
@@ -417,52 +417,45 @@ for (const width of [1440, 390]) {
   })
 }
 
-test("reference detail preserves the selected configuration, downloads TSX and handles missing references", async ({
+test("Open reference opens a registered package in a new tab with its real release and selected configuration", async ({
   page,
+  request,
   context,
 }) => {
+  await context.route(
+    "https://tscircuit.com/shibosoftwaredev/power-reference-tps62160?**",
+    (route) =>
+      route.fulfill({
+        contentType: "text/html",
+        body: "<!doctype html><title>Registry navigation fixture</title>",
+      }),
+  )
   await page.goto(`${baseUrl}/power-designer?design=tps62160-3v3`)
   await page
     .getByRole("slider", { name: "Output voltage slider", exact: true })
     .fill("0")
-  await page.getByRole("button", { name: "Simulation", exact: true }).click()
-  await page.getByRole("link", { name: "Open reference", exact: true }).click()
-  await expect(page).toHaveURL(
-    /\/power-designer\/reference\/tps62160-3v3\?.*#simulation$/,
+  await page.getByRole("button", { name: "PCB", exact: true }).click()
+  const link = page.getByRole("link", { name: "Open reference", exact: true })
+  const target = (await link.getAttribute("href"))!
+  const url = new URL(target)
+  expect(url.origin + url.pathname).toBe(
+    "https://tscircuit.com/shibosoftwaredev/power-reference-tps62160",
   )
+  expect(url.searchParams.get("package_release_id")).toMatch(/^[a-f0-9-]{36}$/)
+  expect(url.searchParams.get("preview_file")).toBe(
+    "dist/output-1-8/circuit.json",
+  )
+  expect(url.hash).toBe("#pcb")
   await expect(
-    page.getByRole("slider", { name: "Output voltage slider", exact: true }),
-  ).toHaveValue("0")
-  await expect(
-    page.getByRole("img", { name: "Circuit Simulation", exact: true }),
-  ).toBeVisible()
-  const pending = page.waitForEvent("download")
-  await page.getByRole("link", { name: "Download TSX", exact: true }).click()
-  const download = await pending
-  expect(download.suggestedFilename()).toBe("TPS62160-1.8V.tsx")
-  expect(await readFile((await download.path())!, "utf8")).toContain(
-    "return <PowerSupply outputVoltage={1.8} />",
-  )
-  const datasheetUrl = "https://www.ti.com/lit/ds/symlink/tps62160.pdf"
-  await context.route(datasheetUrl, (route) =>
-    route.fulfill({
-      contentType: "application/pdf",
-      body: "%PDF-1.7\n% Synthetic navigation fixture\n%%EOF",
-    }),
-  )
-  const datasheetRequest = context.waitForEvent("request", {
-    predicate: (request) => request.url() === datasheetUrl,
-  })
-  await page
-    .getByRole("link", { name: "Download datasheet", exact: true })
-    .click()
-  await datasheetRequest
-  await page.reload()
-  await expect(
-    page.getByRole("slider", { name: "Output voltage slider", exact: true }),
-  ).toHaveValue("0")
-  await page.goto(`${baseUrl}/power-designer/reference/missing`)
-  await expect(page.getByRole("alert")).toHaveText(
-    "Reference circuit not found.",
-  )
+    page.getByRole("link", { name: "Download TSX", exact: true }),
+  ).toHaveCount(0)
+  await expect(link).toHaveAttribute("target", "_blank")
+  await expect(link).toHaveAttribute("rel", "noopener noreferrer")
+  const parentUrl = page.url()
+  const pending = page.waitForEvent("popup")
+  await link.click()
+  const popup = await pending
+  await expect(popup).toHaveURL(target)
+  await expect(page).toHaveURL(parentUrl)
+  await popup.close()
 })

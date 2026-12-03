@@ -1188,10 +1188,7 @@ export async function handleAvatarRedirect(req, res) {
 export default async function handler(req, res) {
   const urlPath = req.url.split("?")[0]
   const solutionPath = urlPath.replace(/\/$/, "")
-  if (
-    solutionPath === "/power-designer" ||
-    /^\/power-designer\/reference\/[a-z0-9-]+$/.test(solutionPath)
-  ) {
+  if (solutionPath === "/power-designer") {
     handlePowerDesignerPage(res, solutionPath)
     return
   }

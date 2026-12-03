@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "id": "tps62160-3v3",
+  "chip": "TPS62160",
+  "datasheetUrl": "https://www.ti.com/lit/ds/symlink/tps62160.pdf",
+  "sourceUrl": "https://www.ti.com/lit/pdf/slvu483",
+  "repository": {
+    "url": "https://github.com/tscircuit/tscircuit.com",
+    "path": "public/power-designer/tps62160-3v3/index.tsx"
+  },
+  "inputMinVolts": 3.7,
+  "inputMaxVolts": 17,
+  "outputVolts": 3.3,
+  "maxLoadAmps": 1,
+  "configurations": [
+    {
+      "inputMinVolts": 3.7,
+      "inputMaxVolts": 17,
+      "outputVolts": 1.8,
+      "maxLoadAmps": 1,
+      "values": {
+        "outputVoltage": 1.8
+      },
+      "sourcePath": "dist/output-1-8/index.tsx",
+      "circuitJsonPath": "dist/output-1-8/circuit.json"
+    },
+    {
+      "inputMinVolts": 3.7,
+      "inputMaxVolts": 17,
+      "outputVolts": 3.3,
+      "maxLoadAmps": 1,
+      "values": {
+        "outputVoltage": 3.3
+      },
+      "sourcePath": "dist/output-3-3/index.tsx",
+      "circuitJsonPath": "dist/output-3-3/circuit.json"
+    }
+  ]
+}

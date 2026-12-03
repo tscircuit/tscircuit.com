@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "id": "tps61023-5v",
+  "chip": "TPS61023",
+  "datasheetUrl": "https://www.ti.com/lit/ds/symlink/tps61023.pdf",
+  "sourceUrl": "https://www.ti.com/lit/ds/symlink/tps61023.pdf",
+  "repository": {
+    "url": "https://github.com/tscircuit/tscircuit.com",
+    "path": "public/power-designer/tps61023-5v/index.tsx"
+  },
+  "inputMinVolts": 2.7,
+  "inputMaxVolts": 4.35,
+  "outputVolts": 5,
+  "maxLoadAmps": 1.5,
+  "configurations": [
+    {
+      "inputMinVolts": 2.7,
+      "inputMaxVolts": 3.3,
+      "outputVolts": 3.6,
+      "maxLoadAmps": 1,
+      "values": {
+        "outputVoltage": 3.6
+      },
+      "sourcePath": "dist/output-3-6/index.tsx",
+      "circuitJsonPath": "dist/output-3-6/circuit.json"
+    },
+    {
+      "inputMinVolts": 2.7,
+      "inputMaxVolts": 4.35,
+      "outputVolts": 5,
+      "maxLoadAmps": 1.5,
+      "values": {
+        "outputVoltage": 5
+      },
+      "sourcePath": "dist/output-5/index.tsx",
+      "circuitJsonPath": "dist/output-5/circuit.json"
+    }
+  ]
+}

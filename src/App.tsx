@@ -65,7 +65,6 @@ const OrderCancelPage = lazyImport(() => import("@/pages/order-cancel"))
 const OrderDetailPage = lazyImport(() => import("@/pages/order-detail"))
 const LatestPage = lazyImport(() => import("@/pages/latest"))
 const QuickstartPage = lazyImport(() => import("@/pages/quickstart"))
-const PowerReferencePage = lazyImport(() => import("@/pages/power-reference"))
 const PowerDesignerPage = lazyImport(() => import("@/pages/power-designer"))
 const SearchPage = lazyImport(() => import("@/pages/search"))
 const CreateOrganizationPage = lazyImport(
@@ -329,10 +328,6 @@ function App() {
             />
 
             {/* Profile fallback route - handles both organizations and users */}
-            <Route
-              path="/power-designer/reference/:id"
-              component={PowerReferencePage}
-            />
             <Route path="/power-designer" component={PowerDesignerPage} />
             <Route path="/:username" component={ProfileRouter} />
 

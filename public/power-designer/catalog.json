@@ -14,9 +14,9 @@
         "url": "https://github.com/tscircuit/tscircuit.com",
         "path": "public/power-designer/tps62160-3v3/index.tsx"
       },
-      "name": "power-reference/tps62160",
+      "name": "shibosoftwaredev/power-reference-tps62160",
       "rootUrl": "/power-designer/packages/tps62160-3v3",
-      "releaseId": "78310930ef8b82f73f99f0ff6f29b5ab77f728e349d0583a9a33c7fdcf021160",
+      "releaseId": "30fbc94ec8b41a652d682bfd95249520f8f7c98c4db3e848b3241addb99ed85d",
       "configurations": [
         {
           "inputMinVolts": 3.7,
@@ -55,9 +55,9 @@
         "url": "https://github.com/tscircuit/tscircuit.com",
         "path": "public/power-designer/tps5430-5v/index.tsx"
       },
-      "name": "power-reference/tps5430",
+      "name": "shibosoftwaredev/power-reference-tps5430",
       "rootUrl": "/power-designer/packages/tps5430-5v",
-      "releaseId": "c078d9145df28aa20a7d0a5f7a5bac808c608adcab484691a6e785a4cdd2ca63",
+      "releaseId": "8bcc203f5d2396b08d7f6109cc2ab2dbd4d56dc44b30b07edc81e856d7d3b0b9",
       "configurations": [
         {
           "inputMinVolts": 10,
@@ -96,9 +96,9 @@
         "url": "https://github.com/tscircuit/tscircuit.com",
         "path": "public/power-designer/tps61023-5v/index.tsx"
       },
-      "name": "power-reference/tps61023",
+      "name": "shibosoftwaredev/power-reference-tps61023",
       "rootUrl": "/power-designer/packages/tps61023-5v",
-      "releaseId": "0d8d18b60ee1274a8021d9b00b51f46c5f3db28e773837401efb15735e6caaac",
+      "releaseId": "5542d06ed947bce7ca3ebee18951df1d5cfc1cac16520cdb601fe31f49f44bf7",
       "configurations": [
         {
           "inputMinVolts": 2.7,
@@ -137,9 +137,9 @@
         "url": "https://github.com/tscircuit/tscircuit.com",
         "path": "public/power-designer/tps63001-3v3/index.tsx"
       },
-      "name": "power-reference/tps63001",
+      "name": "shibosoftwaredev/power-reference-tps63001",
       "rootUrl": "/power-designer/packages/tps63001-3v3",
-      "releaseId": "b06e03a104680270820397576c0e9b25b2187c7b86d3d038ffaacb8c3cccaea7",
+      "releaseId": "a991dff4ed98bf306923ce21ac897c11bb50c7603ff281f9a3ad5c08c65e7b0f",
       "configurations": [
         {
           "inputMinVolts": 2.5,
@@ -165,9 +165,9 @@
         "url": "https://github.com/tscircuit/tscircuit.com",
         "path": "public/power-designer/tps7a2028-2v8/index.tsx"
       },
-      "name": "power-reference/tps7a20",
+      "name": "shibosoftwaredev/power-reference-tps7a2028",
       "rootUrl": "/power-designer/packages/tps7a2028-2v8",
-      "releaseId": "567025fefb137c6ac8cd8c1642e7684b78f82ae1c8f10d69191b18005b315b2e",
+      "releaseId": "466c74036bde6c124972370e9707c747d5876bc0eb49a06703ecaea7d6b06c85",
       "configurations": [
         {
           "inputMinVolts": 3.1,

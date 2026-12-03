@@ -1,4 +1,5 @@
 import { test as base, expect } from "@playwright/test"
+import { installPowerReferenceRegistryFixture } from "./power-reference-registry"
 
 export { expect }
 export const test = base.extend({
@@ -23,6 +24,8 @@ export const test = base.extend({
         })
       })
     }
+    if (process.env.POWER_DESIGNER_LIVE_REGISTRY !== "1")
+      await installPowerReferenceRegistryFixture(page)
     await use(page)
     // Navigation may cancel a font/CDN request after the UI assertions finish.
     await page.unrouteAll({ behavior: "ignoreErrors" })

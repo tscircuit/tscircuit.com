@@ -1,5 +1,6 @@
 import type { Page } from "@playwright/test"
 import { expect, test } from "./fixtures/power-designer-test"
+import { getPowerReferenceFixtureRoute } from "./fixtures/power-reference-registry"
 import { powerDesigns } from "../scripts/lib/power-reference-designs"
 
 test.use({
@@ -30,7 +31,7 @@ async function getFormGeometry(page: Page) {
 
 async function getPreviewGeometry(page: Page) {
   return page.locator("#design-preview").evaluate((section) =>
-    [section, section.querySelector('a[download$=".tsx"]')!].map((element) => {
+    [section, section.querySelector('a[download$=".pdf"]')!].map((element) => {
       const { x, y, width } = element.getBoundingClientRect()
       return { x, width, offsetTop: y - section.getBoundingClientRect().y }
     }),
@@ -84,9 +85,10 @@ for (const viewport of [
 
     for (const design of powerDesigns) {
       await page.locator(`a[data-reference-id="${design.id}"]`).click()
-      await expect(
-        page.getByRole("link", { name: "Download TSX", exact: true }),
-      ).toBeEnabled()
+      await expect(page.locator("#design-preview")).toHaveAttribute(
+        "aria-busy",
+        "false",
+      )
       expect(await getFormGeometry(page)).toEqual(formGeometry)
       expect(await getPreviewGeometry(page)).toEqual(previewGeometry)
     }
@@ -167,8 +169,11 @@ test("preview width survives loading, failure and retry with visible scrollbars"
   const pendingRequest = new Promise<void>((resolve) => {
     failRequest = resolve
   })
-  const artifact =
-    "**/power-designer/packages/tps62160-3v3/dist/preview-circuits.json.gz"
+  const artifact = getPowerReferenceFixtureRoute({
+    id: "tps62160-3v3",
+    route: "download",
+    filePath: "dist/preview-circuits.json.gz",
+  })
   await page.route(artifact, async (route) => {
     await pendingRequest
     await route.fulfill({ status: 503, body: "unavailable" })
@@ -200,10 +205,14 @@ for (const width of [1440, 390]) {
       finishMetadata = resolve
     })
     await page.route(
-      "**/power-designer/packages/tps62160-3v3/release.json",
+      getPowerReferenceFixtureRoute({
+        id: "tps62160-3v3",
+        route: "get",
+        filePath: "dist/preview.json",
+      }),
       async (route) => {
         await pending
-        await route.continue()
+        await route.fallback()
       },
     )
     await page.goto(`${baseUrl}/power-designer?design=tps62160-3v3`)
@@ -237,10 +246,15 @@ for (const viewport of [
     const models = new Promise<void>((resolve) => {
       finishModels = resolve
     })
-    await page.route("**/power-designer/packages/**/*.glb", async (route) => {
-      await models
-      await route.continue()
-    })
+    await page.route(
+      (url) =>
+        url.pathname.endsWith("/package_files/download") &&
+        url.searchParams.get("package_file_id")?.endsWith("/3d.glb") === true,
+      async (route) => {
+        await models
+        await route.fallback()
+      },
+    )
     await page.goto(`${baseUrl}/power-designer?design=tps62160-3v3`)
     await expect(
       page.getByRole("button", { name: "Search schematic" }),

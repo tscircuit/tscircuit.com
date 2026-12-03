@@ -8,8 +8,9 @@ bun run power-designer --vin-min 10 --vin-max 14 --vout 3.3 --load 0.5 --json
 Required: --vin-min V --vin-max V --vout V --load A
 Options:
   --json             Machine-readable, versioned JSON output
-  --base-url URL     Website/PR preview origin for catalog and result links
-  --catalog PATH     Read a local catalog (defaults to checked-in built catalog)
+  --api-url URL      Registry API origin (defaults to https://api.tscircuit.com)
+  --catalog PATH     Explicit offline build-fixture catalog; never a fallback
+  --base-url URL     Origin for relative links in an explicit local catalog
   --help             Print this help
 
 Matches contain limits for the actual reference configuration, not chip ratings.
@@ -26,6 +27,7 @@ export function parseOptions(args: string[]) {
       load: { type: "string" },
       json: { type: "boolean" },
       "base-url": { type: "string" },
+      "api-url": { type: "string" },
       catalog: { type: "string" },
       help: { type: "boolean" },
     },
@@ -41,7 +43,26 @@ export function parseOptions(args: string[]) {
   }
   const error = validatePowerRequirements(requirements)
   if (error) throw new Error(error)
-  const baseUrl = new URL(values["base-url"] ?? "https://tscircuit.com")
+  const baseUrl = parseOrigin({
+    option: "--base-url",
+    origin: values["base-url"] ?? "https://tscircuit.com",
+  })
+  const apiUrl = parseOrigin({
+    option: "--api-url",
+    origin: values["api-url"] ?? "https://api.tscircuit.com",
+  })
+  return {
+    help: false as const,
+    requirements,
+    json: values.json ?? false,
+    baseUrl,
+    apiUrl,
+    catalog: values.catalog,
+  }
+}
+
+function parseOrigin({ option, origin }: { option: string; origin: string }) {
+  const baseUrl = new URL(origin)
   if (
     !["http:", "https:"].includes(baseUrl.protocol) ||
     baseUrl.username ||
@@ -51,14 +72,7 @@ export function parseOptions(args: string[]) {
     baseUrl.hash
   )
     throw new Error(
-      "--base-url must be an HTTP(S) origin without credentials, path, query or fragment",
+      `${option} must be an HTTP(S) origin without credentials, path, query or fragment`,
     )
-  return {
-    help: false as const,
-    requirements,
-    json: values.json ?? false,
-    baseUrl: baseUrl.origin,
-    catalog: values.catalog,
-    remote: Boolean(values["base-url"] && !values.catalog),
-  }
+  return baseUrl.origin
 }

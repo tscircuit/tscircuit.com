@@ -1,6 +1,6 @@
 {
-  "name": "power-reference/tps7a20",
-  "releaseId": "567025fefb137c6ac8cd8c1642e7684b78f82ae1c8f10d69191b18005b315b2e",
+  "name": "shibosoftwaredev/power-reference-tps7a2028",
+  "releaseId": "466c74036bde6c124972370e9707c747d5876bc0eb49a06703ecaea7d6b06c85",
   "manifest": {
     "version": 2,
     "parameters": [],
@@ -39,6 +39,10 @@
     {
       "file_path": "dist/preview.json",
       "package_file_id": "dist/preview.json"
+    },
+    {
+      "file_path": "dist/power-reference.json",
+      "package_file_id": "dist/power-reference.json"
     }
   ],
   "sources": {
@@ -50,6 +54,7 @@
     "dist/default/3d.glb": "d3c8ce8fc56642e4a904d29b98ed2feffc10d572033231607bb461984164d76f",
     "dist/default/build.json": "bd188cb117c7e12ac489df29bdbac4dde7a1d2fb93f4d4115c17c4e6872552b9",
     "dist/preview-circuits.json.gz": "4f7dbe9a396f2623fabb94b9ef3921cb541d7398d027e6bccb48b74fa84043e7",
-    "dist/preview.json": "2181da9d776f1c4e40cc97c284f09b97597b50b9a970c5aaac72175e631e9c94"
+    "dist/preview.json": "2181da9d776f1c4e40cc97c284f09b97597b50b9a970c5aaac72175e631e9c94",
+    "dist/power-reference.json": "b98e1f4b191872c7879ccd25ceafa23fbd236ee5a680cc5236d4f265d5a036f3"
   }
 }

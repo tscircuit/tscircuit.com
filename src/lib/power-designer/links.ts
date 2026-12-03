@@ -1,14 +1,19 @@
 import type { PackagePreviewSelection } from "../package-preview-selection"
 import type { PowerReferencePackage } from "./catalog"
+import { getPackagePreviewUrl } from "../package-file-routes"
 
-export function getPowerReferenceDetailUrl({
-  id,
-  selection = {},
-}: { id: string; selection?: PackagePreviewSelection }) {
-  const query = new URLSearchParams()
-  if (selection.file) query.set("preview_file", selection.file)
-  if (selection.release) query.set("package_release_id", selection.release)
-  return `/power-designer/reference/${encodeURIComponent(id)}${query.size ? `?${query}` : ""}${selection.view ? `#${selection.view}` : ""}`
+export function getPowerReferencePackageUrl({
+  design,
+  selection,
+}: { design: PowerReferencePackage; selection: PackagePreviewSelection }) {
+  if (design.rootUrl) return null
+  const [author, packageName] = design.name.split("/")
+  const path = getPackagePreviewUrl({
+    author,
+    packageName,
+    selection: { ...selection, release: design.releaseId },
+  })
+  return `https://tscircuit.com${path}`
 }
 
 export function getPowerReferenceSourceUrl({
@@ -18,5 +23,7 @@ export function getPowerReferenceSourceUrl({
   const path = design.configurations.find(
     (item) => item.circuitJsonPath === file,
   )?.sourcePath
-  return path ? `${design.rootUrl}/${path}` : null
+  if (!path) return null
+  if (design.rootUrl) return `${design.rootUrl}/${path}`
+  return `https://tscircuit.com/${design.name}/blob/${path}?package_release_id=${encodeURIComponent(design.releaseId)}`
 }

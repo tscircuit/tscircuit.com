@@ -1,6 +1,6 @@
 {
-  "name": "power-reference/tps5430",
-  "releaseId": "c078d9145df28aa20a7d0a5f7a5bac808c608adcab484691a6e785a4cdd2ca63",
+  "name": "shibosoftwaredev/power-reference-tps5430",
+  "releaseId": "8bcc203f5d2396b08d7f6109cc2ab2dbd4d56dc44b30b07edc81e856d7d3b0b9",
   "manifest": {
     "version": 2,
     "parameters": [
@@ -94,6 +94,10 @@
     {
       "file_path": "dist/preview.json",
       "package_file_id": "dist/preview.json"
+    },
+    {
+      "file_path": "dist/power-reference.json",
+      "package_file_id": "dist/power-reference.json"
     }
   ],
   "sources": {
@@ -110,6 +114,7 @@
     "dist/output-5/3d.glb": "9b214d3f86449637a72aaece7e6243768f514974e6082a5401a68f871fdad243",
     "dist/output-5/build.json": "eb41d6270fc66c1206c0c1ecd91304d4689e3a1cfbf778819ace42d0d48624ff",
     "dist/preview-circuits.json.gz": "17e40526e8708696fdd797b996fd142c57696b4307a1a2c7aa70427238cc69e7",
-    "dist/preview.json": "1621cf7213a062726a5a66deb344489b7175d58102251a65eb00ac6c42a11b4d"
+    "dist/preview.json": "1621cf7213a062726a5a66deb344489b7175d58102251a65eb00ac6c42a11b4d",
+    "dist/power-reference.json": "8e082a1535a290862e92f0e344642d1fddbcebee5214c87e7f74c50d147c3a34"
   }
 }

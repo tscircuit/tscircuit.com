@@ -20,7 +20,8 @@ export type PowerReferenceConfiguration = PowerRequirements & {
 }
 export type PowerReferencePackage = PowerDesign & {
   name: string
-  rootUrl: string
+  /** Only present on reproducible build fixtures, never on registry results. */
+  rootUrl?: string
   releaseId: string
   configurations: PowerReferenceConfiguration[]
 }
