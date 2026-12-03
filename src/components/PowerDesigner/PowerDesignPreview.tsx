@@ -85,6 +85,7 @@ export default function PowerDesignPreview({
             className={`${isReferencePage ? "col-span-2 sm:col-span-1" : ""} h-9 bg-blue-600 px-3 text-xs shadow-sm hover:bg-blue-700 sm:text-sm`}
           >
             <a
+              className="aria-disabled:pointer-events-none aria-disabled:opacity-50"
               aria-disabled={
                 !configuration.circuitReady ||
                 Boolean(error) ||

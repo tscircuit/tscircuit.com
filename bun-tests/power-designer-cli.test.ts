@@ -4,7 +4,7 @@ import { parseOptions } from "../scripts/power-designer-cli/options"
 
 const command = resolve("scripts/power-designer.ts")
 async function run(args: string[]) {
-  const process = Bun.spawn([Bun.which("bun")!, command, ...args], {
+  const process = Bun.spawn([command, ...args], {
     cwd: "/tmp",
     stdout: "pipe",
     stderr: "pipe",

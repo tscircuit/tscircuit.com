@@ -1,9 +1,9 @@
 # Power Designer CLI
 
-Run from this repository with Bun. This is a repository CLI, not a published `tsci` subcommand.
+Run from this repository with Bun installed. The executable can also be invoked as `bun scripts/power-designer.ts`; `bun run power-designer` is a convenient package alias. Direct invocation keeps stdout and stderr free of package-runner diagnostics. This is a repository CLI, not a published `tsci` subcommand.
 
 ```sh
-bun run power-designer --vin-min 10 --vin-max 14 --vout 3.3 --load 0.5 --json
+./scripts/power-designer.ts --vin-min 10 --vin-max 14 --vout 3.3 --load 0.5 --json
 ```
 
 It uses the exact catalog parser, configuration limits and matcher used by the website. The default is the checked-in built catalog. Each result includes the chip, actual output configuration, input/load limits, datasheet, official design source, reference-detail URL, downloadable configured TSX URL and repository metadata. Repository metadata comes from the catalog; unknown repositories are returned as null. No ranking by guessed performance or availability is performed.
@@ -11,7 +11,7 @@ It uses the exact catalog parser, configuration limits and matcher used by the w
 For a deployed catalog and working links on a PR preview:
 
 ```sh
-bun run power-designer --vin-min 10 --vin-max 14 --vout 3.3 --load 0.5 \
+./scripts/power-designer.ts --vin-min 10 --vin-max 14 --vout 3.3 --load 0.5 \
   --base-url https://YOUR-PR-PREVIEW.vercel.app --json
 ```
 
