@@ -3,6 +3,7 @@ import type {
   PreviewParameterValues,
 } from "@/lib/package-preview-parameters"
 import { useId } from "react"
+import { cn } from "@/lib/utils"
 import { Button } from "./ui/button"
 import { Switch } from "./ui/switch"
 
@@ -11,7 +12,11 @@ export function PackageParameterPanel({
   values,
   disabled = false,
   onChange,
+  className,
+  hideReset = false,
 }: {
+  className?: string
+  hideReset?: boolean
   manifest: PreviewParameterManifest
   values: PreviewParameterValues
   disabled?: boolean
@@ -20,20 +25,25 @@ export function PackageParameterPanel({
   const panelId = useId()
   return (
     <aside
-      className="h-[620px] min-w-0 overflow-y-auto rounded-lg border bg-white p-4"
+      className={cn(
+        "h-[620px] min-w-0 overflow-y-auto rounded-lg border bg-white p-4",
+        className,
+      )}
       aria-label="Circuit parameters"
       aria-busy={disabled}
     >
       <div className="mb-3 flex items-center justify-between gap-2">
         <h4 className="font-semibold">Parameters</h4>
-        <Button
-          size="sm"
-          variant="ghost"
-          disabled={disabled}
-          onClick={() => onChange(manifest.defaults)}
-        >
-          Reset to defaults
-        </Button>
+        {!hideReset && (
+          <Button
+            size="sm"
+            variant="ghost"
+            disabled={disabled}
+            onClick={() => onChange(manifest.defaults)}
+          >
+            Reset to defaults
+          </Button>
+        )}
       </div>
       <div className={!disabled ? "space-y-5" : "space-y-5 opacity-50"}>
         {manifest.parameters.map((parameter) => {

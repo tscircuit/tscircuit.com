@@ -123,9 +123,9 @@ export function usePackageConfiguration({
     (mismatchedRelease
       ? new Error("This release does not belong to the selected package.")
       : null)
+  const circuitReady = metadataReady && (!manifest || Boolean(circuits.data))
   const ready =
-    metadataReady &&
-    (!manifest || Boolean(circuits.data && (view !== "3d" || models.data)))
+    circuitReady && (!manifest || view !== "3d" || Boolean(models.data))
   return {
     name,
     selection,
@@ -138,6 +138,8 @@ export function usePackageConfiguration({
     packageError: pkg.error || release.error,
     files: files.data,
     ready,
+    circuitReady,
+    circuitBundle: circuits.data,
     metadataReady,
     error,
     circuitJson: variant ? circuits.data?.[variant.circuitJsonPath] : undefined,
