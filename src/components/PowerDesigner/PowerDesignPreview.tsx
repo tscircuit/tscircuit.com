@@ -6,6 +6,7 @@ import { getCircuitPreviewViews } from "@/lib/get-circuit-preview-views"
 import type { PowerReferencePackage } from "@/lib/power-designer/catalog"
 import type { PackagePreviewSelection } from "@/lib/package-preview-selection"
 import { useEffect } from "react"
+import { saveAs } from "file-saver"
 import { getPowerReferenceDetailUrl } from "@/lib/power-designer/links"
 
 export default function PowerDesignPreview({
@@ -73,6 +74,20 @@ export default function PowerDesignPreview({
           >
             <a
               href={design.datasheetUrl}
+              onClick={(event) => {
+                event.preventDefault()
+                if (
+                  configuration.circuitReady &&
+                  !error &&
+                  configuration.source
+                )
+                  saveAs(
+                    new Blob([configuration.source], {
+                      type: "text/plain;charset=utf-8",
+                    }),
+                    event.currentTarget.download,
+                  )
+              }}
               download={`${design.chip}-datasheet.pdf`}
               target="_blank"
               rel="noreferrer"
@@ -101,6 +116,20 @@ export default function PowerDesignPreview({
                   ? `${design.rootUrl}/${configuration.sourcePath}`
                   : undefined
               }
+              onClick={(event) => {
+                event.preventDefault()
+                if (
+                  configuration.circuitReady &&
+                  !error &&
+                  configuration.source
+                )
+                  saveAs(
+                    new Blob([configuration.source], {
+                      type: "text/plain;charset=utf-8",
+                    }),
+                    event.currentTarget.download,
+                  )
+              }}
               download={`${design.chip}-${design.configurations.find((item) => item.circuitJsonPath === configuration.variant?.circuitJsonPath)?.outputVolts ?? design.outputVolts}V.tsx`}
             >
               Download TSX
