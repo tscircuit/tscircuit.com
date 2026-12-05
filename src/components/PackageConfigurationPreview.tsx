@@ -17,14 +17,12 @@ export function PackageConfigurationPreview({
   layout = "sidebar",
   hasConfigurableParameters = false,
   views,
-  hideUsage = false,
 }: {
   configuration: ReturnType<typeof usePackageConfiguration>
   onSelectionChange: (selection: PackagePreviewSelection) => void
   layout?: "sidebar" | "workspace"
   hasConfigurableParameters?: boolean
   views?: { id: string; label: string }[]
-  hideUsage?: boolean
   hidePackageLink?: boolean
 }) {
   const {
@@ -156,10 +154,6 @@ export function PackageConfigurationPreview({
               >
                 {layout === "workspace" && "Loading circuit preview…"}
               </div>
-            ) : layout === "sidebar" && hidePackageLink && !hasControls ? (
-              <p className="py-8 text-sm text-gray-500">
-                This release has no published configuration fields.
-              </p>
             ) : (
               <PackageCircuitPreview
                 key={releaseId}
@@ -179,7 +173,7 @@ export function PackageConfigurationPreview({
             )}
           </div>
         </div>
-        {!hideUsage && manifest && variant && (
+        {manifest && variant && (
           <PackageUsage
             packageName={configuration.packageInfo?.name ?? name}
             declarationFileId={

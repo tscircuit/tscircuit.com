@@ -6,15 +6,15 @@ test.skip(
 )
 const baseUrl = process.env.POWER_DESIGNER_BASE_URL ?? "http://127.0.0.1:5177"
 
-test.beforeEach(async ({ page }) => {
+test.beforeEach(async ({ context }) => {
   const proxy = process.env.POWER_DESIGNER_ASSET_PROXY_URL
   if (proxy)
-    await page.route(
+    await context.route(
       /^https:\/\/(?:api\.tscircuit\.com|registry-api\.tscircuit\.com|jscdn\.tscircuit\.com|cdn\.jsdelivr\.net|fonts\.(?:googleapis|gstatic)\.com)\//,
       async (route) => {
         // Optional Cloud test transport; its upstream requests still validate TLS.
         const request = route.request()
-        const response = await page.request.fetch(
+        const response = await context.request.fetch(
           `${proxy}?url=${encodeURIComponent(route.request().url())}`,
           {
             method: request.method(),
@@ -33,8 +33,8 @@ test.beforeEach(async ({ page }) => {
     )
 })
 
-test.afterEach(async ({ page }) => {
-  await page.unrouteAll({ behavior: "ignoreErrors" })
+test.afterEach(async ({ context }) => {
+  await context.unrouteAll({ behavior: "ignoreErrors" })
 })
 
 async function expectDrawingInsideFrame(page: Page) {
@@ -66,6 +66,58 @@ async function expectDrawingInsideFrame(page: Page) {
   expect(overflow).toEqual([])
 }
 
+async function expectCustomizeHandoff(page: Page) {
+  const open = page.getByRole("link", { name: "Open reference", exact: true })
+  const destination = new URL((await open.getAttribute("href"))!)
+  const snippet = await page.getByTestId("package-usage-code").textContent()
+  // Exercise the production link against the current app under test.
+  await page.context().route(
+    destination.href.split("#")[0],
+    (route) =>
+      route.fulfill({
+        status: 302,
+        headers: {
+          location: `${baseUrl}${destination.pathname}${destination.search}${destination.hash}`,
+        },
+      }),
+    { times: 1 },
+  )
+  const [customize] = await Promise.all([
+    page.waitForEvent("popup"),
+    open.click(),
+  ])
+  await expect(
+    customize.getByRole("heading", { name: "Customize", exact: true }),
+  ).toBeVisible({ timeout: 45000 })
+  await expect(customize.getByTestId("package-usage-code")).toHaveText(
+    snippet!,
+    {
+      timeout: 45000,
+    },
+  )
+  await expect(
+    customize.locator('[data-schematic-rect-id$="_inner"]').first(),
+  ).toBeVisible({ timeout: 45000 })
+  const slider = page.getByRole("slider", {
+    name: "Output voltage slider",
+    exact: true,
+  })
+  const customizeSlider = customize.getByRole("slider", {
+    name: "Output voltage slider",
+    exact: true,
+  })
+  if (await slider.count())
+    await expect(customizeSlider).toHaveAttribute(
+      "aria-valuetext",
+      (await slider.getAttribute("aria-valuetext"))!,
+    )
+  else
+    await expect(
+      customize.getByRole("complementary", { name: "Circuit parameters" }),
+    ).toHaveCount(0)
+  await customize.close()
+}
+
 for (const width of [1440, 390]) {
   test(`registry-discovered references and configurations work at ${width}px`, async ({
     page,
@@ -87,6 +139,23 @@ for (const width of [1440, 390]) {
       await expect(
         page.locator('#design-preview[aria-busy="false"]'),
       ).toBeVisible({ timeout: 45000 })
+      const usage = page.getByTestId("package-usage-code")
+      await expect(usage).toContainText(`@tsci/${name.replace("/", ".")}`, {
+        timeout: 45000,
+      })
+      await expect(
+        page.getByRole("button", { name: "Copy TSX", exact: true }),
+      ).toBeEnabled()
+      const stage = await page.locator("[data-preview-stage]").boundingBox()
+      const usageSection = await page
+        .getByRole("region", { name: "TSX usage", exact: true })
+        .boundingBox()
+      expect(usageSection!.y).toBeGreaterThanOrEqual(stage!.y + stage!.height)
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= window.innerWidth,
+        ),
+      ).toBe(true)
       await page.getByRole("button", { name: "Schematic", exact: true }).click()
       await expectDrawingInsideFrame(page)
       const slider = page.getByRole("slider", {
@@ -95,11 +164,17 @@ for (const width of [1440, 390]) {
       })
       if (await slider.count()) {
         const maximum = Number(await slider.getAttribute("max"))
+        const snippets = new Set<string>()
         for (let index = 0; index <= maximum; index++) {
+          const previousSnippet = await usage.textContent()
+          const previousIndex = await slider.inputValue()
           await slider.fill(String(index))
           await expect(
             page.locator('#design-preview[aria-busy="false"]'),
           ).toBeVisible()
+          if (previousIndex !== String(index))
+            await expect(usage).not.toHaveText(previousSnippet!)
+          snippets.add((await usage.textContent())!)
           await expectDrawingInsideFrame(page)
           const simulation = page.getByRole("button", {
             name: "Simulation",
@@ -118,6 +193,7 @@ for (const width of [1440, 390]) {
               .click()
           }
         }
+        expect(snippets.size).toBe(maximum + 1)
       } else
         await expect(
           page.getByRole("complementary", { name: "Circuit parameters" }),
@@ -129,7 +205,7 @@ for (const width of [1440, 390]) {
       await expect(open).toHaveAttribute("target", "_blank")
       const destination = new URL((await open.getAttribute("href"))!)
       expect(destination.origin).toBe("https://tscircuit.com")
-      expect(destination.pathname).toBe(`/${name}`)
+      expect(destination.pathname).toBe(`/${name}/customize`)
       expect(destination.searchParams.get("package_release_id")).toMatch(
         /^[0-9a-f-]{36}$/,
       )
@@ -156,6 +232,7 @@ for (const width of [1440, 390]) {
           geometry,
         )
       }
+      await expectCustomizeHandoff(page)
     }
     await page.getByLabel("Input minimum (V)", { exact: true }).fill("6")
     await page.getByLabel("Input maximum (V)", { exact: true }).fill("4")
@@ -190,6 +267,19 @@ for (const width of [1440, 390]) {
     expect(matchedPackage.searchParams.get("preview_file")).toBe(
       new URL(page.url()).searchParams.get("preview_file"),
     )
+    const matchedUsage = page.getByTestId("package-usage-code")
+    await expect(matchedUsage).toContainText("1.8")
+    const snippet = await matchedUsage.textContent()
+    await page
+      .context()
+      .grantPermissions(["clipboard-read", "clipboard-write"], {
+        origin: new URL(baseUrl).origin,
+      })
+    await page.getByRole("button", { name: "Copy TSX", exact: true }).click()
+    await expect
+      .poll(() => page.evaluate(() => navigator.clipboard.readText()))
+      .toBe(snippet)
+    await expectCustomizeHandoff(page)
     await expectDrawingInsideFrame(page)
     await page.getByLabel("Output voltage (V)", { exact: true }).fill("1000000")
     await page
