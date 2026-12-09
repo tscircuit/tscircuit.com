@@ -75,7 +75,7 @@ async function expectDrawingInsideFrame(page: Page) {
 
 async function expectCustomizeHandoff(page: Page) {
   const parameters = page.getByRole("tab", { name: "Parameters", exact: true })
-  if (await parameters.count()) await parameters.click()
+  if (await parameters.isEnabled()) await parameters.click()
   const open = page.getByRole("link", { name: "Open reference", exact: true })
   const destination = new URL((await open.getAttribute("href"))!)
   const snippet = await page.getByTestId("package-usage-code").textContent()
@@ -179,7 +179,7 @@ for (const width of [1440, 390]) {
         name: "Parameters",
         exact: true,
       })
-      if (await parameters.count()) {
+      if (await parameters.isEnabled()) {
         const geometry = await getDocumentBounds(
           page.locator("[data-preview-stage]"),
         )
@@ -399,5 +399,100 @@ test("Power Designer remains unlisted in desktop and mobile navigation", async (
         .getByRole("navigation", { name: "Primary navigation" })
         .locator('a[href="/power-designer"]'),
     ).toHaveCount(0)
+  }
+})
+
+test("sidebar and preview keep their positions while loading and switching references", async ({
+  page,
+}) => {
+  test.setTimeout(180000)
+  for (const width of [1440, 425, 390]) {
+    await page.setViewportSize({ width, height: 1000 })
+    await page.goto(`${baseUrl}/power-designer`)
+    await expect(
+      page.getByRole("tab", { name: "Parameters", exact: true }),
+    ).toBeVisible()
+    const requirementsBounds = await getDocumentBounds(
+      page.getByRole("region", { name: "Power requirements", exact: true }),
+    )
+    const sidebarTabsBounds = await getDocumentBounds(
+      page.getByRole("tablist", { name: "Sidebar mode", exact: true }),
+    )
+    const previewBounds = await getDocumentBounds(
+      page.locator("[data-preview-stage]"),
+    )
+    await expect(
+      page.locator('#design-preview[aria-busy="false"]'),
+    ).toBeVisible({ timeout: 45000 })
+    await expect(page.getByTestId("package-usage-code")).toContainText(
+      "@tsci/",
+      { timeout: 45000 },
+    )
+    expect(
+      await getDocumentBounds(
+        page.getByRole("region", { name: "Power requirements", exact: true }),
+      ),
+    ).toEqual(requirementsBounds)
+    expect(
+      await getDocumentBounds(page.locator("[data-preview-stage]")),
+    ).toEqual(previewBounds)
+    const names = await page
+      .locator("a[data-reference-id]")
+      .evaluateAll((links) =>
+        links.map((link) => link.getAttribute("data-reference-id")!),
+      )
+    for (const name of names) {
+      const previewScroll = page.locator("#design-preview").locator("..")
+      if (width >= 1024)
+        await previewScroll.evaluate((element) => {
+          element.scrollTop = element.scrollHeight
+        })
+      const scrollTop = await previewScroll.evaluate(
+        (element) => element.scrollTop,
+      )
+      await page.evaluate(() => {
+        window.scrollTo(0, 0)
+      })
+      await page.locator(`a[data-reference-id="${name}"]`).click()
+      await expect(
+        page.locator('#design-preview[aria-busy="false"]'),
+      ).toBeVisible({ timeout: 45000 })
+      await expect(page.getByTestId("package-usage-code")).toContainText(
+        name.replace("/", "."),
+        { timeout: 45000 },
+      )
+      expect(
+        await getDocumentBounds(
+          page.getByRole("tablist", { name: "Sidebar mode", exact: true }),
+        ),
+      ).toEqual(sidebarTabsBounds)
+      if (width >= 1024)
+        expect(
+          await previewScroll.evaluate((element) => element.scrollTop),
+        ).toBe(scrollTop)
+      else expect(await page.evaluate(() => window.scrollY)).toBe(0)
+      const parameters = page.getByRole("tab", {
+        name: "Parameters",
+        exact: true,
+      })
+      await expect(parameters).toBeVisible()
+      if (await parameters.isEnabled()) {
+        await parameters.click()
+        await expect(
+          page.getByRole("complementary", {
+            name: "Circuit parameters",
+            exact: true,
+          }),
+        ).toBeVisible()
+        await page
+          .getByRole("tab", { name: "Find circuits", exact: true })
+          .click()
+      } else {
+        await expect(parameters).toBeDisabled()
+        await expect(
+          page.getByRole("tab", { name: "Find circuits", exact: true }),
+        ).toHaveAttribute("aria-selected", "true")
+      }
+    }
   }
 })

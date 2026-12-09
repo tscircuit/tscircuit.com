@@ -1,5 +1,7 @@
 import { PowerReferenceList } from "@/components/PowerDesigner/PowerReferenceList"
 import { PowerDesignerSidebar } from "@/components/PowerDesigner/PowerDesignerSidebar"
+import PowerReferencePreview from "@/components/PowerDesigner/PowerReferencePreview"
+import { PowerReferencePreviewSkeleton } from "@/components/PowerDesigner/PowerReferencePreviewSkeleton"
 import {
   PowerRequirementsForm,
   powerRequirementFields,
@@ -22,13 +24,9 @@ import {
   type PackagePreviewSelection,
 } from "@/lib/package-preview-selection"
 import { usePowerReferences } from "@/hooks/use-power-references"
-import { lazy, Suspense, useState, useEffect, useRef, useCallback } from "react"
+import { useState, useEffect, useRef, useCallback } from "react"
 import { Helmet } from "react-helmet-async"
 import { useSearch } from "wouter"
-
-const PowerReferencePreview = lazy(
-  () => import("@/components/PowerDesigner/PowerReferencePreview"),
-)
 
 export default function PowerDesignerPage() {
   const search = useSearch()
@@ -261,7 +259,6 @@ export default function PowerDesignerPage() {
               isLoading={powerReferences.isLoading}
               isError={powerReferences.isError}
               onRetry={() => void powerReferences.refetch()}
-              onSelect={requestPreview}
               onToggleShowAll={() => {
                 setShowAll(!showAll)
                 updatePackagePreviewSelection(selection, {
@@ -280,31 +277,17 @@ export default function PowerDesignerPage() {
                 </p>
               )}
             {selected && (
-              <Suspense
-                fallback={
-                  <p className="p-6 text-sm text-slate-500">
-                    Loading circuit preview…
-                  </p>
-                }
-              >
-                <PowerReferencePreview
-                  key={selected.name}
-                  reference={selected}
-                  configuration={configuration}
-                  selection={selection}
-                  revealRequest={revealRequest}
-                  onReady={revealSelectedPreview}
-                  onSelectionChange={onSelectionChange}
-                />
-              </Suspense>
-            )}
-            {powerReferences.isLoading && (
-              <div
-                className="h-[760px] animate-pulse bg-slate-50"
-                role="status"
-                aria-label="Loading reference circuit"
+              <PowerReferencePreview
+                key={selected.name}
+                reference={selected}
+                configuration={configuration}
+                selection={selection}
+                revealRequest={revealRequest}
+                onReady={revealSelectedPreview}
+                onSelectionChange={onSelectionChange}
               />
             )}
+            {powerReferences.isLoading && <PowerReferencePreviewSkeleton />}
             {!powerReferences.isLoading &&
               !powerReferences.isError &&
               !selected &&

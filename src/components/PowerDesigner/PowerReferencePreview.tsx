@@ -1,12 +1,18 @@
 import { PackagePreviewProvider } from "@/components/PackagePreviewScope"
-import { PackageConfigurationPreview } from "@/components/PackageConfigurationPreview"
+import { PowerReferencePreviewSkeleton } from "./PowerReferencePreviewSkeleton"
 import { Button } from "@/components/ui/button"
 import type { usePackageConfiguration } from "@/hooks/use-package-configuration"
 import { getCircuitPreviewViews } from "@/lib/get-circuit-preview-views"
 import type { discoverPowerReferences } from "@/lib/power-designer/discover-power-references"
 import type { PackagePreviewSelection } from "@/lib/package-preview-selection"
-import { useEffect } from "react"
+import { lazy, Suspense, useEffect } from "react"
 import { getPowerReferencePackageUrl } from "@/lib/power-designer/get-power-reference-url"
+
+const PackageConfigurationPreview = lazy(() =>
+  import("@/components/PackageConfigurationPreview").then((module) => ({
+    default: module.PackageConfigurationPreview,
+  })),
+)
 
 export default function PowerReferencePreview({
   reference,
@@ -118,21 +124,25 @@ export default function PowerReferencePreview({
           </div>
         ) : (
           <PackagePreviewProvider value={configuration.scope}>
-            <PackageConfigurationPreview
-              configuration={{
-                ...configuration,
-                view,
-                error,
-                ready: configuration.ready && !error,
-              }}
-              layout="workspace"
-              hideParameters
-              hidePackageLink
-              views={
-                views.length ? views : [{ id: "schematic", label: "Schematic" }]
-              }
-              onSelectionChange={onSelectionChange}
-            />
+            <Suspense fallback={<PowerReferencePreviewSkeleton hideHeader />}>
+              <PackageConfigurationPreview
+                configuration={{
+                  ...configuration,
+                  view,
+                  error,
+                  ready: configuration.ready && !error,
+                }}
+                layout="workspace"
+                hideParameters
+                hidePackageLink
+                views={
+                  views.length
+                    ? views
+                    : [{ id: "schematic", label: "Schematic" }]
+                }
+                onSelectionChange={onSelectionChange}
+              />
+            </Suspense>
           </PackagePreviewProvider>
         )}
       </div>
