@@ -31,6 +31,7 @@ import { downloadSchematicSvg } from "@/lib/download-fns/download-schematic-svg"
 import { downloadSimpleRouteJson } from "@/lib/download-fns/download-simple-route-json"
 import { downloadSpiceFile } from "@/lib/download-fns/download-spice-file"
 import { downloadStepFile } from "@/lib/download-fns/download-step"
+import { downloadStackupImages } from "@/lib/download-fns/download-stackup-images"
 import { CubeIcon } from "@radix-ui/react-icons"
 import { ExportAccessoryDialog } from "@tscircuit/runframe"
 import { AnyCircuitElement } from "circuit-json"
@@ -87,6 +88,7 @@ export function DownloadButtonAndMenu({
     AnyCircuitElement[] | null
   >(null)
   const [isDownloadingDrawings, setIsDownloadingDrawings] = useState(false)
+  const [isDownloadingStackups, setIsDownloadingStackups] = useState(false)
 
   const canDownload = Boolean(hasCircuitJson || circuitJson?.length)
   const availableCircuitJson = circuitJson?.length
@@ -94,6 +96,9 @@ export function DownloadButtonAndMenu({
     : fetchedCircuitJson
   const hasDrawingPages = availableCircuitJson?.some(
     (element) => element.type === "drawing_page",
+  )
+  const hasStackups = availableCircuitJson?.some(
+    (element) => element.type === "pcb_stackup",
   )
 
   const formatBadge = (
@@ -321,6 +326,51 @@ export function DownloadButtonAndMenu({
                   <Download className="mr-1 h-3 w-3" />
                   <span className="flex-grow mr-6">
                     Engineering Drawing {format.toUpperCase()}
+                  </span>
+                  {formatBadge(
+                    format,
+                    format === "png" ? "bg-teal-600" : "bg-blue-500",
+                  )}
+                </DropdownMenuItem>
+              ))}
+              {(["png", "svg"] as const).map((format) => (
+                <DropdownMenuItem
+                  key={`stackup-${format}`}
+                  className="text-xs"
+                  disabled={
+                    isFetchingCircuitJson ||
+                    isDownloadingStackups ||
+                    hasStackups === false
+                  }
+                  onSelect={async () => {
+                    setIsDownloadingStackups(true)
+                    try {
+                      const circuitJson = await getCircuitJson().catch(
+                        () => null,
+                      )
+                      if (!circuitJson) return
+                      await downloadStackupImages({
+                        circuitJson,
+                        fileName: unscopedName || "circuit",
+                        format,
+                      })
+                    } catch (error) {
+                      toast({
+                        title: `Error Downloading PCB Stackup ${format.toUpperCase()}`,
+                        description:
+                          error instanceof Error
+                            ? error.message
+                            : String(error),
+                        variant: "destructive",
+                      })
+                    } finally {
+                      setIsDownloadingStackups(false)
+                    }
+                  }}
+                >
+                  <Download className="mr-1 h-3 w-3" />
+                  <span className="flex-grow mr-6">
+                    PCB Stackup {format.toUpperCase()}
                   </span>
                   {formatBadge(
                     format,
