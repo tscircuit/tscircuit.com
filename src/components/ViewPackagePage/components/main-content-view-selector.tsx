@@ -6,6 +6,7 @@ import {
   FileTerminal,
   Ruler,
   Workflow,
+  Layers,
 } from "lucide-react"
 import {
   DropdownMenu,
@@ -64,6 +65,17 @@ export default function MainContentViewSelector({
       icon: <Circuit className="h-4 w-4 mr-1" />,
       requiresCircuitJson: true,
     },
+    ...(circuitJson?.some((element) => element.type === "pcb_stackup") ||
+    (activeView === "stackup" && (isLoading || error))
+      ? [
+          {
+            id: "stackup",
+            label: "Stackup",
+            icon: <Layers className="h-4 w-4 mr-1" />,
+            requiresCircuitJson: true,
+          },
+        ]
+      : []),
     {
       id: "schematic",
       label: "Schematic",
