@@ -1,7 +1,7 @@
 import { PackagePreviewProvider } from "@/components/PackagePreviewScope"
 import { PackageConfigurationPreview } from "@/components/PackageConfigurationPreview"
 import { Button } from "@/components/ui/button"
-import { usePackageConfiguration } from "@/hooks/use-package-configuration"
+import type { usePackageConfiguration } from "@/hooks/use-package-configuration"
 import { getCircuitPreviewViews } from "@/lib/get-circuit-preview-views"
 import type { discoverPowerReferences } from "@/lib/power-designer/discover-power-references"
 import type { PackagePreviewSelection } from "@/lib/package-preview-selection"
@@ -14,20 +14,15 @@ export default function PowerReferencePreview({
   onSelectionChange,
   revealRequest,
   onReady,
+  configuration,
 }: {
   revealRequest?: number
   onReady?: () => void
   reference: Awaited<ReturnType<typeof discoverPowerReferences>>[number]
   selection: PackagePreviewSelection
   onSelectionChange: (selection: PackagePreviewSelection) => void
+  configuration: ReturnType<typeof usePackageConfiguration>
 }) {
-  const configuration = usePackageConfiguration({
-    name: reference.name,
-    selection: {
-      ...selection,
-      release: selection.release || reference.package_release_id,
-    },
-  })
   const views = getCircuitPreviewViews(configuration.circuitJson ?? [])
   const view = views.some((item) => item.id === configuration.view)
     ? configuration.view
@@ -131,22 +126,12 @@ export default function PowerReferencePreview({
                 ready: configuration.ready && !error,
               }}
               layout="workspace"
-              hasConfigurableParameters={reference.configurations.length > 1}
+              hideParameters
               hidePackageLink
               views={
                 views.length ? views : [{ id: "schematic", label: "Schematic" }]
               }
-              onSelectionChange={(next) => {
-                const circuit = configuration.circuitBundle?.[next.file ?? ""]
-                const nextView =
-                  circuit &&
-                  !getCircuitPreviewViews(circuit).some(
-                    (item) => item.id === next.view,
-                  )
-                    ? "schematic"
-                    : next.view
-                onSelectionChange({ ...next, view: nextView })
-              }}
+              onSelectionChange={onSelectionChange}
             />
           </PackagePreviewProvider>
         )}

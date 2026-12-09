@@ -15,15 +15,15 @@ export function PackageConfigurationPreview({
   onSelectionChange,
   hidePackageLink = false,
   layout = "sidebar",
-  hasConfigurableParameters = false,
   views,
+  hideParameters = false,
 }: {
   configuration: ReturnType<typeof usePackageConfiguration>
   onSelectionChange: (selection: PackagePreviewSelection) => void
   layout?: "sidebar" | "workspace"
-  hasConfigurableParameters?: boolean
   views?: { id: string; label: string }[]
   hidePackageLink?: boolean
+  hideParameters?: boolean
 }) {
   const {
     name,
@@ -58,11 +58,9 @@ export function PackageConfigurationPreview({
     focusSchematicComponent(component.schematic_component_id)
     changeView("schematic")
   }
-  const hasControls = Boolean(manifest?.parameters.length)
+  const hasControls = !hideParameters && Boolean(manifest?.parameters.length)
   const showParameters =
-    hasControls ||
-    (!metadataReady &&
-      (layout === "workspace" ? hasConfigurableParameters : !error))
+    !hideParameters && (hasControls || (!metadataReady && !error))
   return (
     <PackagePreviewChangesProvider
       circuitJson={circuitJson ?? null}

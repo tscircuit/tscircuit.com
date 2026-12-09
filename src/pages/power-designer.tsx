@@ -1,4 +1,5 @@
 import { PowerReferenceList } from "@/components/PowerDesigner/PowerReferenceList"
+import { PowerDesignerSidebar } from "@/components/PowerDesigner/PowerDesignerSidebar"
 import {
   PowerRequirementsForm,
   powerRequirementFields,
@@ -14,7 +15,12 @@ import {
   findMatchingPowerConfiguration,
 } from "@/lib/power-designer/match-power-references"
 import { usePackagePreviewSelection } from "@/hooks/use-package-preview-selection"
-import { updatePackagePreviewSelection } from "@/lib/package-preview-selection"
+import { usePackageConfiguration } from "@/hooks/use-package-configuration"
+import { getCircuitPreviewViews } from "@/lib/get-circuit-preview-views"
+import {
+  updatePackagePreviewSelection,
+  type PackagePreviewSelection,
+} from "@/lib/package-preview-selection"
 import { usePowerReferences } from "@/hooks/use-power-references"
 import { lazy, Suspense, useState, useEffect, useRef, useCallback } from "react"
 import { Helmet } from "react-helmet-async"
@@ -114,6 +120,58 @@ export default function PowerDesignerPage() {
   const selected = selectedName
     ? references.find((reference) => reference.name === selectedName)
     : visibleReferences[0]
+  const configuration = usePackageConfiguration({
+    name: selected?.name ?? "",
+    selection: {
+      ...selection,
+      release: selection.release || selected?.package_release_id,
+    },
+  })
+  const onSelectionChange = useCallback(
+    (next: PackagePreviewSelection) => {
+      if (!selected) return
+      const circuit = configuration.circuitBundle?.[next.file ?? ""]
+      const nextSelection = {
+        ...next,
+        view:
+          circuit &&
+          !getCircuitPreviewViews(circuit).some((item) => item.id === next.view)
+            ? "schematic"
+            : next.view,
+      }
+      const nextConfiguration = selected.configurations.find(
+        (circuit) => circuit.circuitJsonPath === nextSelection.file,
+      )
+      const changed =
+        (nextSelection.file !== selection.file &&
+          Boolean(
+            selection.file ||
+              nextConfiguration?.outputVolts !== selected.outputVolts,
+          )) ||
+        Boolean(
+          selection.release && nextSelection.release !== selection.release,
+        )
+      if (changed && nextConfiguration) {
+        setForm((current) => ({
+          ...current,
+          outputVolts: String(nextConfiguration.outputVolts),
+        }))
+        setRequirements(undefined)
+        setShowAll(true)
+      }
+      updatePackagePreviewSelection(nextSelection, {
+        design: selected.name,
+        ...(changed && nextConfiguration
+          ? {
+              outputVolts: String(nextConfiguration.outputVolts),
+              matched: undefined,
+              browse: undefined,
+            }
+          : {}),
+      })
+    },
+    [selected, selection.file, selection.release, configuration.circuitBundle],
+  )
 
   function findReferences(next: PowerRequirements) {
     const validationError = validatePowerRequirements(next)
@@ -165,7 +223,12 @@ export default function PowerDesignerPage() {
           </h1>
         </div>
         <div className="grid overflow-hidden rounded-md border border-slate-200 bg-white lg:h-[calc(100dvh-174px)] lg:grid-cols-[360px_minmax(0,1fr)]">
-          <div className="min-h-0 min-w-0 border-b border-slate-200 bg-[#fafbfc] lg:overflow-y-auto lg:border-b-0 lg:border-r lg:[scrollbar-gutter:stable]">
+          <PowerDesignerSidebar
+            reference={selected}
+            configuration={configuration}
+            form={form}
+            onSelectionChange={onSelectionChange}
+          >
             <section
               aria-label="Power requirements"
               className="border-b border-slate-200 p-5"
@@ -206,7 +269,7 @@ export default function PowerDesignerPage() {
                 })
               }}
             />
-          </div>
+          </PowerDesignerSidebar>
           <div className="min-h-0 min-w-0 bg-white lg:overflow-y-auto lg:[scrollbar-gutter:stable]">
             {!powerReferences.isLoading &&
               !powerReferences.isError &&
@@ -227,42 +290,11 @@ export default function PowerDesignerPage() {
                 <PowerReferencePreview
                   key={selected.name}
                   reference={selected}
+                  configuration={configuration}
                   selection={selection}
                   revealRequest={revealRequest}
                   onReady={revealSelectedPreview}
-                  onSelectionChange={(next) => {
-                    const configuration = selected.configurations.find(
-                      (configuration) =>
-                        configuration.circuitJsonPath === next.file,
-                    )
-                    const changed =
-                      (next.file !== selection.file &&
-                        Boolean(
-                          selection.file ||
-                            configuration?.outputVolts !== selected.outputVolts,
-                        )) ||
-                      Boolean(
-                        selection.release && next.release !== selection.release,
-                      )
-                    if (changed && configuration) {
-                      setForm((current) => ({
-                        ...current,
-                        outputVolts: String(configuration.outputVolts),
-                      }))
-                      setRequirements(undefined)
-                      setShowAll(true)
-                    }
-                    updatePackagePreviewSelection(next, {
-                      design: selected.name,
-                      ...(changed && configuration
-                        ? {
-                            outputVolts: String(configuration.outputVolts),
-                            matched: undefined,
-                            browse: undefined,
-                          }
-                        : {}),
-                    })
-                  }}
+                  onSelectionChange={onSelectionChange}
                 />
               </Suspense>
             )}
