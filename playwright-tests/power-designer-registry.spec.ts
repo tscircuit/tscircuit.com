@@ -76,7 +76,7 @@ async function expectDrawingInsideFrame(page: Page) {
 async function expectCustomizeHandoff(page: Page) {
   const parameters = page.getByRole("tab", { name: "Parameters", exact: true })
   if (await parameters.isEnabled()) await parameters.click()
-  const open = page.getByRole("link", { name: "Open reference", exact: true })
+  const open = page.getByRole("link", { name: "Open Reference", exact: true })
   const destination = new URL((await open.getAttribute("href"))!)
   const snippet = await page.getByTestId("package-usage-code").textContent()
   // Exercise the production link against the current app under test.
@@ -244,7 +244,7 @@ for (const width of [1440, 390]) {
           page.getByRole("complementary", { name: "Circuit parameters" }),
         ).toHaveCount(0)
       const open = page.getByRole("link", {
-        name: "Open reference",
+        name: "Open Reference",
         exact: true,
       })
       await expect(open).toHaveAttribute("target", "_blank")
@@ -311,7 +311,7 @@ for (const width of [1440, 390]) {
     ).toBeVisible({ timeout: 45000 })
     const matchedPackage = new URL(
       (await page
-        .getByRole("link", { name: "Open reference", exact: true })
+        .getByRole("link", { name: "Open Reference", exact: true })
         .getAttribute("href"))!,
     )
     expect(matchedPackage.searchParams.get("preview_file")).toBe(

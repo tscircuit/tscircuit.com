@@ -6,6 +6,7 @@ import { getCircuitPreviewViews } from "@/lib/get-circuit-preview-views"
 import type { discoverPowerReferences } from "@/lib/power-designer/discover-power-references"
 import type { PackagePreviewSelection } from "@/lib/package-preview-selection"
 import { lazy, Suspense, useEffect } from "react"
+import { ExternalLink } from "lucide-react"
 import { getPowerReferencePackageUrl } from "@/lib/power-designer/get-power-reference-url"
 
 const PackageConfigurationPreview = lazy(() =>
@@ -74,16 +75,16 @@ export default function PowerReferencePreview({
         <div className="flex flex-wrap items-center gap-2">
           <Button
             variant="outline"
-            className="h-9 px-2 text-xs sm:px-3 sm:text-sm"
+            className="h-9 gap-1.5 px-2 text-xs sm:px-3 sm:text-sm"
             asChild
           >
             <a
               href={reference.datasheetUrl}
-              download={`${reference.chip}-datasheet.pdf`}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
             >
-              Download datasheet
+              Datasheet
+              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
           </Button>
           {packageUrl && (
@@ -93,7 +94,7 @@ export default function PowerReferencePreview({
               asChild
             >
               <a href={packageUrl} target="_blank" rel="noopener noreferrer">
-                Open reference
+                Open Reference
               </a>
             </Button>
           )}
