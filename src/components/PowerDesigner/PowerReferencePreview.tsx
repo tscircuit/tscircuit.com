@@ -1,12 +1,19 @@
 import { PackagePreviewProvider } from "@/components/PackagePreviewScope"
-import { PackageConfigurationPreview } from "@/components/PackageConfigurationPreview"
+import { PowerReferencePreviewSkeleton } from "./PowerReferencePreviewSkeleton"
 import { Button } from "@/components/ui/button"
-import { usePackageConfiguration } from "@/hooks/use-package-configuration"
+import type { usePackageConfiguration } from "@/hooks/use-package-configuration"
 import { getCircuitPreviewViews } from "@/lib/get-circuit-preview-views"
 import type { discoverPowerReferences } from "@/lib/power-designer/discover-power-references"
 import type { PackagePreviewSelection } from "@/lib/package-preview-selection"
-import { useEffect } from "react"
+import { lazy, Suspense, useEffect } from "react"
+import { ExternalLink } from "lucide-react"
 import { getPowerReferencePackageUrl } from "@/lib/power-designer/get-power-reference-url"
+
+const PackageConfigurationPreview = lazy(() =>
+  import("@/components/PackageConfigurationPreview").then((module) => ({
+    default: module.PackageConfigurationPreview,
+  })),
+)
 
 export default function PowerReferencePreview({
   reference,
@@ -14,20 +21,15 @@ export default function PowerReferencePreview({
   onSelectionChange,
   revealRequest,
   onReady,
+  configuration,
 }: {
   revealRequest?: number
   onReady?: () => void
   reference: Awaited<ReturnType<typeof discoverPowerReferences>>[number]
   selection: PackagePreviewSelection
   onSelectionChange: (selection: PackagePreviewSelection) => void
+  configuration: ReturnType<typeof usePackageConfiguration>
 }) {
-  const configuration = usePackageConfiguration({
-    name: reference.name,
-    selection: {
-      ...selection,
-      release: selection.release || reference.package_release_id,
-    },
-  })
   const views = getCircuitPreviewViews(configuration.circuitJson ?? [])
   const view = views.some((item) => item.id === configuration.view)
     ? configuration.view
@@ -73,16 +75,16 @@ export default function PowerReferencePreview({
         <div className="flex flex-wrap items-center gap-2">
           <Button
             variant="outline"
-            className="h-9 px-2 text-xs sm:px-3 sm:text-sm"
+            className="h-9 gap-1.5 px-2 text-xs sm:px-3 sm:text-sm"
             asChild
           >
             <a
               href={reference.datasheetUrl}
-              download={`${reference.chip}-datasheet.pdf`}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
             >
-              Download datasheet
+              Datasheet
+              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
           </Button>
           {packageUrl && (
@@ -92,7 +94,7 @@ export default function PowerReferencePreview({
               asChild
             >
               <a href={packageUrl} target="_blank" rel="noopener noreferrer">
-                Open reference
+                Open Reference
               </a>
             </Button>
           )}
@@ -118,37 +120,30 @@ export default function PowerReferencePreview({
                 })
               }
             >
-              Open current configuration
+              Open Current Configuration
             </Button>
           </div>
         ) : (
           <PackagePreviewProvider value={configuration.scope}>
-            <PackageConfigurationPreview
-              configuration={{
-                ...configuration,
-                view,
-                error,
-                ready: configuration.ready && !error,
-              }}
-              layout="workspace"
-              hideUsage
-              hasConfigurableParameters={reference.configurations.length > 1}
-              hidePackageLink
-              views={
-                views.length ? views : [{ id: "schematic", label: "Schematic" }]
-              }
-              onSelectionChange={(next) => {
-                const circuit = configuration.circuitBundle?.[next.file ?? ""]
-                const nextView =
-                  circuit &&
-                  !getCircuitPreviewViews(circuit).some(
-                    (item) => item.id === next.view,
-                  )
-                    ? "schematic"
-                    : next.view
-                onSelectionChange({ ...next, view: nextView })
-              }}
-            />
+            <Suspense fallback={<PowerReferencePreviewSkeleton hideHeader />}>
+              <PackageConfigurationPreview
+                configuration={{
+                  ...configuration,
+                  view,
+                  error,
+                  ready: configuration.ready && !error,
+                }}
+                layout="workspace"
+                hasConfigurableParameters={reference.configurations.length > 1}
+                hidePackageLink
+                views={
+                  views.length
+                    ? views
+                    : [{ id: "schematic", label: "Schematic" }]
+                }
+                onSelectionChange={onSelectionChange}
+              />
+            </Suspense>
           </PackagePreviewProvider>
         )}
       </div>

@@ -39,11 +39,11 @@ export function PackageUsage({
     : null
 
   return (
-    <section className="mt-6 min-w-0 rounded-lg border" aria-label="TSX usage">
+    <section className="mt-6 min-w-0 rounded-lg border" aria-label="TSX Usage">
       <div className="flex items-center justify-between gap-3 border-b px-4 py-3">
         <h2 className="flex items-center gap-2 font-semibold">
           <Code2 className="h-4 w-4" aria-hidden="true" />
-          TSX usage
+          TSX Usage
         </h2>
         <Button
           variant="outline"

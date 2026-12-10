@@ -17,7 +17,6 @@ export function PowerReferenceList({
   isLoading,
   isError,
   onRetry,
-  onSelect,
   onToggleShowAll,
 }: {
   references: Awaited<ReturnType<typeof discoverPowerReferences>>
@@ -31,7 +30,6 @@ export function PowerReferenceList({
   isLoading: boolean
   isError: boolean
   onRetry: () => void
-  onSelect: () => void
   onToggleShowAll: () => void
 }) {
   return (
@@ -43,8 +41,8 @@ export function PowerReferenceList({
           className="text-sm font-semibold"
         >
           {requirements && !showAll
-            ? `${matchingCount} matching ${matchingCount === 1 ? "design" : "designs"}`
-            : "Reference circuits"}
+            ? `${matchingCount} Matching ${matchingCount === 1 ? "Circuit" : "Circuits"}`
+            : "Reference Circuits"}
         </h2>
         {requirements && (
           <button
@@ -54,11 +52,11 @@ export function PowerReferenceList({
           >
             {showAll
               ? `Matches (${matchingCount})`
-              : `Browse all ${totalCount}`}
+              : `Browse All ${totalCount}`}
           </button>
         )}
       </div>
-      {references.length > 0 && (
+      {(references.length > 0 || isLoading) && (
         <div
           aria-hidden="true"
           className="grid grid-cols-[1.2fr_1fr_.8fr_.65fr] gap-2 border-b border-slate-200 bg-slate-50/80 px-5 py-2.5 text-xs font-medium text-slate-600"
@@ -86,7 +84,6 @@ export function PowerReferenceList({
             <Link
               key={reference.name}
               data-reference-id={reference.name}
-              onClick={onSelect}
               href={getPowerReferenceUrl({
                 name: reference.name,
                 file: configuration?.circuitJsonPath,
@@ -118,7 +115,7 @@ export function PowerReferenceList({
           <div role="alert" className="space-y-3 px-5 py-6 text-sm">
             <p>Unable to load reference circuits.</p>
             <Button variant="outline" onClick={onRetry}>
-              Retry catalog
+              Retry Catalog
             </Button>
           </div>
         )}

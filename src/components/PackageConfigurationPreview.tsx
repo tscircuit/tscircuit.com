@@ -5,6 +5,7 @@ import { PackageParameterPanel } from "@/components/PackageParameterPanel"
 import { PackagePreviewChangesProvider } from "@/components/PackagePreviewChanges"
 import { PackageCircuitPreview } from "@/components/ViewPackagePage/components/package-circuit-preview"
 import { Button } from "@/components/ui/button"
+import { Skeleton } from "@/components/ui/skeleton"
 import type { usePackageConfiguration } from "@/hooks/use-package-configuration"
 import { getPackagePreviewUrl } from "@/lib/package-file-routes"
 import type { PackagePreviewSelection } from "@/lib/package-preview-selection"
@@ -15,17 +16,15 @@ export function PackageConfigurationPreview({
   onSelectionChange,
   hidePackageLink = false,
   layout = "sidebar",
-  hasConfigurableParameters = false,
   views,
-  hideUsage = false,
+  hasConfigurableParameters = false,
 }: {
   configuration: ReturnType<typeof usePackageConfiguration>
   onSelectionChange: (selection: PackagePreviewSelection) => void
   layout?: "sidebar" | "workspace"
-  hasConfigurableParameters?: boolean
   views?: { id: string; label: string }[]
-  hideUsage?: boolean
   hidePackageLink?: boolean
+  hasConfigurableParameters?: boolean
 }) {
   const {
     name,
@@ -64,7 +63,8 @@ export function PackageConfigurationPreview({
   const showParameters =
     hasControls ||
     (!metadataReady &&
-      (layout === "workspace" ? hasConfigurableParameters : !error))
+      !error &&
+      (layout !== "workspace" || hasConfigurableParameters))
   return (
     <PackagePreviewChangesProvider
       circuitJson={circuitJson ?? null}
@@ -75,23 +75,32 @@ export function PackageConfigurationPreview({
           layout === "workspace" ? "[container-type:inline-size]" : undefined
         }
       >
-        <PackagePreviewToolbar
-          className={
-            layout === "workspace"
-              ? "min-h-20 items-start min-[420px]:min-h-10"
-              : undefined
-          }
-          views={views}
-          view={view}
-          onViewChange={changeView}
-          disabled={!metadataReady}
-          hidePackageLink={hidePackageLink}
-          packageUrl={getPackagePreviewUrl({
-            author,
-            packageName,
-            selection: resolvedSelection,
-          })}
-        />
+        {layout === "workspace" && !circuitReady && !error ? (
+          <div
+            className="mb-4 min-h-20 [@container(min-width:480px)]:min-h-10"
+            aria-hidden="true"
+          >
+            <Skeleton className="h-10 w-64 max-w-full" />
+          </div>
+        ) : (
+          <PackagePreviewToolbar
+            className={
+              layout === "workspace"
+                ? "min-h-20 items-start [@container(min-width:480px)]:min-h-10"
+                : undefined
+            }
+            views={views}
+            view={view}
+            onViewChange={changeView}
+            disabled={!metadataReady}
+            hidePackageLink={hidePackageLink}
+            packageUrl={getPackagePreviewUrl({
+              author,
+              packageName,
+              selection: resolvedSelection,
+            })}
+          />
+        )}
         <div
           className={
             showParameters
@@ -105,7 +114,7 @@ export function PackageConfigurationPreview({
             <PackageParameterPanel
               className={
                 layout === "workspace"
-                  ? "h-auto min-h-40 [@container(min-width:760px)]:h-[620px]"
+                  ? "h-auto min-h-40 [&_label]:capitalize [@container(min-width:760px)]:h-[620px]"
                   : undefined
               }
               hideReset={layout === "workspace"}
@@ -156,10 +165,6 @@ export function PackageConfigurationPreview({
               >
                 {layout === "workspace" && "Loading circuit preview…"}
               </div>
-            ) : layout === "sidebar" && hidePackageLink && !hasControls ? (
-              <p className="py-8 text-sm text-gray-500">
-                This release has no published configuration fields.
-              </p>
             ) : (
               <PackageCircuitPreview
                 key={releaseId}
@@ -179,17 +184,23 @@ export function PackageConfigurationPreview({
             )}
           </div>
         </div>
-        {!hideUsage && manifest && variant && (
-          <PackageUsage
-            packageName={configuration.packageInfo?.name ?? name}
-            declarationFileId={
-              configuration.files?.find(
-                (file) => file.file_path === "dist/index.d.ts",
-              )?.package_file_id
-            }
-            values={variant.values}
-          />
-        )}
+        <div
+          className={
+            layout === "workspace" ? "flow-root min-h-[312px]" : undefined
+          }
+        >
+          {manifest && variant && (
+            <PackageUsage
+              packageName={configuration.packageInfo?.name ?? name}
+              declarationFileId={
+                configuration.files?.find(
+                  (file) => file.file_path === "dist/index.d.ts",
+                )?.package_file_id
+              }
+              values={variant.values}
+            />
+          )}
+        </div>
       </div>
     </PackagePreviewChangesProvider>
   )
