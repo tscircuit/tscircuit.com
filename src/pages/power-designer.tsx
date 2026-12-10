@@ -26,6 +26,7 @@ import { usePowerReferences } from "@/hooks/use-power-references"
 import { useState, useEffect, useRef, useCallback } from "react"
 import { Helmet } from "react-helmet-async"
 import { useSearch } from "wouter"
+import { ExternalLink } from "lucide-react"
 
 export default function PowerDesignerPage() {
   const search = useSearch()
@@ -214,10 +215,21 @@ export default function PowerDesignerPage() {
         className="mx-auto w-full max-w-[1600px] px-4 py-6 sm:px-6 lg:px-8"
         style={{ fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif" }}
       >
-        <div className="mb-5 flex h-9 items-center">
+        <div className="mb-5 flex h-9 items-center justify-between gap-4">
           <h1 className="text-2xl font-semibold tracking-[-0.025em] text-slate-950">
             Power Designer
           </h1>
+          <Button variant="outline" size="sm" asChild>
+            <a
+              href="https://docs.tscircuit.com/guides/importing-modules-and-chips/using-power-designer"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="gap-1.5"
+            >
+              Docs
+              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          </Button>
         </div>
         <div className="grid overflow-hidden rounded-md border border-slate-200 bg-white lg:h-[calc(100dvh-174px)] lg:grid-cols-[360px_minmax(0,1fr)]">
           <div className="min-h-0 min-w-0 border-b border-slate-200 bg-[#fafbfc] lg:overflow-y-auto lg:border-b-0 lg:border-r lg:[scrollbar-gutter:stable]">
