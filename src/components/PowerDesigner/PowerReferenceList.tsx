@@ -41,8 +41,8 @@ export function PowerReferenceList({
           className="text-sm font-semibold"
         >
           {requirements && !showAll
-            ? `${matchingCount} matching ${matchingCount === 1 ? "design" : "designs"}`
-            : "Reference circuits"}
+            ? `${matchingCount} Matching ${matchingCount === 1 ? "Circuit" : "Circuits"}`
+            : "Reference Circuits"}
         </h2>
         {requirements && (
           <button
@@ -52,7 +52,7 @@ export function PowerReferenceList({
           >
             {showAll
               ? `Matches (${matchingCount})`
-              : `Browse all ${totalCount}`}
+              : `Browse All ${totalCount}`}
           </button>
         )}
       </div>
@@ -115,7 +115,7 @@ export function PowerReferenceList({
           <div role="alert" className="space-y-3 px-5 py-6 text-sm">
             <p>Unable to load reference circuits.</p>
             <Button variant="outline" onClick={onRetry}>
-              Retry catalog
+              Retry Catalog
             </Button>
           </div>
         )}

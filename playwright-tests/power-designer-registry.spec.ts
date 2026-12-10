@@ -74,8 +74,6 @@ async function expectDrawingInsideFrame(page: Page) {
 }
 
 async function expectCustomizeHandoff(page: Page) {
-  const parameters = page.getByRole("tab", { name: "Parameters", exact: true })
-  if (await parameters.isEnabled()) await parameters.click()
   const open = page.getByRole("link", { name: "Open Reference", exact: true })
   const destination = new URL((await open.getAttribute("href"))!)
   const snippet = await page.getByTestId("package-usage-code").textContent()
@@ -144,11 +142,6 @@ for (const width of [1440, 390]) {
       )
     expect(names.length).toBeGreaterThan(0)
     for (const name of names) {
-      const findCircuits = page.getByRole("tab", {
-        name: "Find circuits",
-        exact: true,
-      })
-      if (await findCircuits.count()) await findCircuits.click()
       await page.locator(`a[data-reference-id="${name}"]`).click()
       await expect(
         page.locator('#design-preview[aria-busy="false"]'),
@@ -162,7 +155,7 @@ for (const width of [1440, 390]) {
       ).toBeEnabled()
       const stage = await page.locator("[data-preview-stage]").boundingBox()
       const usageSection = await page
-        .getByRole("region", { name: "TSX usage", exact: true })
+        .getByRole("region", { name: "TSX Usage", exact: true })
         .boundingBox()
       expect(usageSection!.y).toBeGreaterThanOrEqual(stage!.y + stage!.height)
       expect(
@@ -173,25 +166,8 @@ for (const width of [1440, 390]) {
       await page.getByRole("button", { name: "Schematic", exact: true }).click()
       await expectDrawingInsideFrame(page)
       await expect(
-        page.locator('#design-preview [aria-label="Circuit parameters"]'),
+        page.getByRole("button", { name: "Reset to defaults", exact: true }),
       ).toHaveCount(0)
-      const parameters = page.getByRole("tab", {
-        name: "Parameters",
-        exact: true,
-      })
-      if (await parameters.isEnabled()) {
-        const geometry = await getDocumentBounds(
-          page.locator("[data-preview-stage]"),
-        )
-        await parameters.click()
-        await expect(parameters).toHaveAttribute("aria-selected", "true")
-        expect(
-          await getDocumentBounds(page.locator("[data-preview-stage]")),
-        ).toEqual(geometry)
-        await expect(
-          page.getByRole("button", { name: "Reset to defaults", exact: true }),
-        ).toHaveCount(0)
-      }
       const slider = page.getByRole("slider", {
         name: "Output voltage slider",
         exact: true,
@@ -228,16 +204,6 @@ for (const width of [1440, 390]) {
           }
         }
         expect(snippets.size).toBe(maximum + 1)
-        const configuredFile = new URL(page.url()).searchParams.get(
-          "preview_file",
-        )
-        await page
-          .getByRole("tab", { name: "Find circuits", exact: true })
-          .click()
-        expect(new URL(page.url()).searchParams.get("preview_file")).toBe(
-          configuredFile,
-        )
-        await parameters.click()
         await expect(slider).toHaveValue(String(maximum))
       } else
         await expect(
@@ -279,15 +245,10 @@ for (const width of [1440, 390]) {
       }
       await expectCustomizeHandoff(page)
     }
-    const findCircuits = page.getByRole("tab", {
-      name: "Find circuits",
-      exact: true,
-    })
-    if (await findCircuits.count()) await findCircuits.click()
-    await page.getByLabel("Input minimum (V)", { exact: true }).fill("6")
-    await page.getByLabel("Input maximum (V)", { exact: true }).fill("4")
+    await page.getByLabel("Input Minimum (V)", { exact: true }).fill("6")
+    await page.getByLabel("Input Maximum (V)", { exact: true }).fill("4")
     await page
-      .getByRole("button", { name: "Find circuits", exact: true })
+      .getByRole("button", { name: "Find Circuits", exact: true })
       .click()
     await expect(
       page.getByText(
@@ -295,12 +256,12 @@ for (const width of [1440, 390]) {
         { exact: true },
       ),
     ).toBeVisible()
-    await page.getByLabel("Input minimum (V)", { exact: true }).fill("4")
-    await page.getByLabel("Input maximum (V)", { exact: true }).fill("5")
-    await page.getByLabel("Output voltage (V)", { exact: true }).fill("1.8")
-    await page.getByLabel("Maximum load (A)", { exact: true }).fill("0.5")
+    await page.getByLabel("Input Minimum (V)", { exact: true }).fill("4")
+    await page.getByLabel("Input Maximum (V)", { exact: true }).fill("5")
+    await page.getByLabel("Output Voltage (V)", { exact: true }).fill("1.8")
+    await page.getByLabel("Maximum Load (A)", { exact: true }).fill("0.5")
     await page
-      .getByRole("button", { name: "Find circuits", exact: true })
+      .getByRole("button", { name: "Find Circuits", exact: true })
       .click()
     const selectedReference = page.locator(
       'a[data-reference-id][aria-current="true"]',
@@ -331,13 +292,12 @@ for (const width of [1440, 390]) {
       .toBe(snippet)
     await expectCustomizeHandoff(page)
     await expectDrawingInsideFrame(page)
-    await page.getByRole("tab", { name: "Find circuits", exact: true }).click()
-    await page.getByLabel("Output voltage (V)", { exact: true }).fill("1000000")
+    await page.getByLabel("Output Voltage (V)", { exact: true }).fill("1000000")
     await page
-      .getByRole("button", { name: "Find circuits", exact: true })
+      .getByRole("button", { name: "Find Circuits", exact: true })
       .click()
     await expect(
-      page.getByRole("heading", { name: "No matching circuit", exact: true }),
+      page.getByRole("heading", { name: "No Matching Circuit", exact: true }),
     ).toBeVisible()
     expect(
       await page.evaluate(
@@ -357,10 +317,10 @@ test("registry failures and an empty registry have distinct recovery states", as
   )
   await page.goto(`${baseUrl}/power-designer`)
   await expect(
-    page.getByRole("button", { name: "Retry catalog" }),
+    page.getByRole("button", { name: "Retry Catalog" }),
   ).toBeVisible()
   await expect(
-    page.getByRole("heading", { name: "No matching circuit", exact: true }),
+    page.getByRole("heading", { name: "No Matching Circuit", exact: true }),
   ).toHaveCount(0)
   await page.unroute("**/packages/search")
   await page.route("**/packages/search", (route) =>
@@ -368,10 +328,10 @@ test("registry failures and an empty registry have distinct recovery states", as
   )
   await page.reload()
   await expect(
-    page.getByRole("heading", { name: "No published references", exact: true }),
+    page.getByRole("heading", { name: "No Published References", exact: true }),
   ).toBeVisible()
   await expect(
-    page.getByRole("button", { name: "Find circuits", exact: true }),
+    page.getByRole("button", { name: "Find Circuits", exact: true }),
   ).toBeDisabled()
 })
 
@@ -402,40 +362,30 @@ test("Power Designer remains unlisted in desktop and mobile navigation", async (
   }
 })
 
-test("sidebar and preview keep their positions while loading and switching references", async ({
+test("requirements and preview stay stable while references switch", async ({
   page,
 }) => {
   test.setTimeout(180000)
   for (const width of [1440, 425, 390]) {
     await page.setViewportSize({ width, height: 1000 })
     await page.goto(`${baseUrl}/power-designer`)
-    await expect(
-      page.getByRole("tab", { name: "Parameters", exact: true }),
-    ).toBeVisible()
-    const requirementsBounds = await getDocumentBounds(
-      page.getByRole("region", { name: "Power requirements", exact: true }),
-    )
-    const sidebarTabsBounds = await getDocumentBounds(
-      page.getByRole("tablist", { name: "Sidebar mode", exact: true }),
-    )
-    const previewBounds = await getDocumentBounds(
-      page.locator("[data-preview-stage]"),
-    )
+    const requirements = page.getByRole("region", {
+      name: "Power Requirements",
+      exact: true,
+    })
+    await expect(requirements).toBeVisible()
+    const requirementsBounds = await getDocumentBounds(requirements)
     await expect(
       page.locator('#design-preview[aria-busy="false"]'),
     ).toBeVisible({ timeout: 45000 })
+    expect(await getDocumentBounds(requirements)).toEqual(requirementsBounds)
     await expect(page.getByTestId("package-usage-code")).toContainText(
       "@tsci/",
       { timeout: 45000 },
     )
-    expect(
-      await getDocumentBounds(
-        page.getByRole("region", { name: "Power requirements", exact: true }),
-      ),
-    ).toEqual(requirementsBounds)
-    expect(
-      await getDocumentBounds(page.locator("[data-preview-stage]")),
-    ).toEqual(previewBounds)
+    await expect(
+      page.getByRole("tab", { name: "Parameters", exact: true }),
+    ).toHaveCount(0)
     const names = await page
       .locator("a[data-reference-id]")
       .evaluateAll((links) =>
@@ -450,9 +400,7 @@ test("sidebar and preview keep their positions while loading and switching refer
       const scrollTop = await previewScroll.evaluate(
         (element) => element.scrollTop,
       )
-      await page.evaluate(() => {
-        window.scrollTo(0, 0)
-      })
+      await page.evaluate(() => window.scrollTo(0, 0))
       await page.locator(`a[data-reference-id="${name}"]`).click()
       await expect(
         page.locator('#design-preview[aria-busy="false"]'),
@@ -461,37 +409,31 @@ test("sidebar and preview keep their positions while loading and switching refer
         name.replace("/", "."),
         { timeout: 45000 },
       )
-      expect(
-        await getDocumentBounds(
-          page.getByRole("tablist", { name: "Sidebar mode", exact: true }),
-        ),
-      ).toEqual(sidebarTabsBounds)
+      expect(await getDocumentBounds(requirements)).toEqual(requirementsBounds)
+      const stageBounds = await getDocumentBounds(
+        page.locator("[data-preview-stage]"),
+      )
+      expect(stageBounds.height).toBe(620)
       if (width >= 1024)
         expect(
           await previewScroll.evaluate((element) => element.scrollTop),
         ).toBe(scrollTop)
       else expect(await page.evaluate(() => window.scrollY)).toBe(0)
-      const parameters = page.getByRole("tab", {
-        name: "Parameters",
+      const parameters = page.getByRole("complementary", {
+        name: "Circuit parameters",
         exact: true,
       })
-      await expect(parameters).toBeVisible()
-      if (await parameters.isEnabled()) {
-        await parameters.click()
-        await expect(
-          page.getByRole("complementary", {
-            name: "Circuit parameters",
-            exact: true,
-          }),
-        ).toBeVisible()
-        await page
-          .getByRole("tab", { name: "Find circuits", exact: true })
-          .click()
-      } else {
-        await expect(parameters).toBeDisabled()
-        await expect(
-          page.getByRole("tab", { name: "Find circuits", exact: true }),
-        ).toHaveAttribute("aria-selected", "true")
+      if (await parameters.count()) {
+        await expect(parameters).toBeVisible()
+        const parameterBounds = await getDocumentBounds(parameters)
+        if (width >= 1024)
+          expect(parameterBounds.x + parameterBounds.width).toBeLessThanOrEqual(
+            stageBounds.x,
+          )
+        else
+          expect(
+            parameterBounds.y + parameterBounds.height,
+          ).toBeLessThanOrEqual(stageBounds.y)
       }
     }
   }

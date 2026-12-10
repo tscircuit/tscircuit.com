@@ -6,26 +6,26 @@ import type { PowerRequirements } from "@/lib/power-designer/power-requirements"
 export const powerRequirementFields = [
   {
     id: "inputMinVolts",
-    label: "Input minimum (V)",
-    shortLabel: "Input min",
+    label: "Input Minimum (V)",
+    shortLabel: "Input Min",
     unit: "V",
   },
   {
     id: "inputMaxVolts",
-    label: "Input maximum (V)",
-    shortLabel: "Input max",
+    label: "Input Maximum (V)",
+    shortLabel: "Input Max",
     unit: "V",
   },
   {
     id: "outputVolts",
-    label: "Output voltage (V)",
+    label: "Output Voltage (V)",
     shortLabel: "Output",
     unit: "V",
   },
   {
     id: "maxLoadAmps",
-    label: "Maximum load (A)",
-    shortLabel: "Max load",
+    label: "Maximum Load (A)",
+    shortLabel: "Max Load",
     unit: "A",
   },
 ] as const
@@ -93,7 +93,7 @@ export function PowerRequirementsForm({
           type="submit"
           className="col-span-2 mt-1 h-10 rounded-md bg-blue-600 px-5 shadow-none hover:bg-blue-700"
         >
-          Find circuits
+          Find Circuits
         </Button>
       </div>
       {error && (

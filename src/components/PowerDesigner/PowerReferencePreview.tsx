@@ -120,7 +120,7 @@ export default function PowerReferencePreview({
                 })
               }
             >
-              Open current configuration
+              Open Current Configuration
             </Button>
           </div>
         ) : (
@@ -134,7 +134,7 @@ export default function PowerReferencePreview({
                   ready: configuration.ready && !error,
                 }}
                 layout="workspace"
-                hideParameters
+                hasConfigurableParameters={reference.configurations.length > 1}
                 hidePackageLink
                 views={
                   views.length

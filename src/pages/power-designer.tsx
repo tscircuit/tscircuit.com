@@ -1,5 +1,4 @@
 import { PowerReferenceList } from "@/components/PowerDesigner/PowerReferenceList"
-import { PowerDesignerSidebar } from "@/components/PowerDesigner/PowerDesignerSidebar"
 import PowerReferencePreview from "@/components/PowerDesigner/PowerReferencePreview"
 import { PowerReferencePreviewSkeleton } from "@/components/PowerDesigner/PowerReferencePreviewSkeleton"
 import {
@@ -221,14 +220,9 @@ export default function PowerDesignerPage() {
           </h1>
         </div>
         <div className="grid overflow-hidden rounded-md border border-slate-200 bg-white lg:h-[calc(100dvh-174px)] lg:grid-cols-[360px_minmax(0,1fr)]">
-          <PowerDesignerSidebar
-            reference={selected}
-            configuration={configuration}
-            form={form}
-            onSelectionChange={onSelectionChange}
-          >
+          <div className="min-h-0 min-w-0 border-b border-slate-200 bg-[#fafbfc] lg:overflow-y-auto lg:border-b-0 lg:border-r lg:[scrollbar-gutter:stable]">
             <section
-              aria-label="Power requirements"
+              aria-label="Power Requirements"
               className="border-b border-slate-200 p-5"
             >
               <h2 className="mb-4 text-sm font-semibold text-slate-900">
@@ -266,7 +260,7 @@ export default function PowerDesignerPage() {
                 })
               }}
             />
-          </PowerDesignerSidebar>
+          </div>
           <div className="min-h-0 min-w-0 bg-white lg:overflow-y-auto lg:[scrollbar-gutter:stable]">
             {!powerReferences.isLoading &&
               !powerReferences.isError &&
@@ -295,8 +289,8 @@ export default function PowerDesignerPage() {
                 <div className="flex min-h-[560px] flex-col items-center justify-center gap-5 p-8">
                   <h2 className="text-lg font-medium text-slate-800">
                     {references.length
-                      ? "No matching circuit"
-                      : "No published references"}
+                      ? "No Matching Circuit"
+                      : "No Published References"}
                   </h2>
                   {references.length > 0 && (
                     <Button
@@ -308,7 +302,7 @@ export default function PowerDesignerPage() {
                         })
                       }}
                     >
-                      Browse catalog
+                      Browse Catalog
                     </Button>
                   )}
                 </div>
