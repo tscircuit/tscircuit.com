@@ -1,5 +1,5 @@
 import { getCircuitPreviewViews } from "@/lib/get-circuit-preview-views"
-import { AnalogSimulationViewer } from "@tscircuit/schematic-viewer"
+import { SimulationChartsViewer } from "@tscircuit/simulation-charts-viewer"
 import type { AnyCircuitElement } from "circuit-json"
 import { lazy, Suspense } from "react"
 import type { SchematicViewerController } from "@tscircuit/schematic-viewer"
@@ -40,11 +40,7 @@ export function PackageCircuitPreview({
           (view) => view.id === "simulation",
         ) && (
           <KeepMountedView active={view === "simulation"}>
-            <AnalogSimulationViewer
-              circuitJson={circuitJson}
-              hideSchematic
-              containerStyle={{ height: 620 }}
-            />
+            <SimulationChartsViewer circuitJson={circuitJson} height={620} />
           </KeepMountedView>
         )}
       <KeepMountedView active={view === "3d"}>

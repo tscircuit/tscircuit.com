@@ -193,8 +193,7 @@ for (const width of [1440, 390]) {
           if (await simulation.count()) {
             await simulation.click()
             await expect(
-              page.getByRole("img", {
-                name: "Circuit Simulation",
+              page.getByLabel("Simulation charts viewer", {
                 exact: true,
               }),
             ).toBeVisible()
@@ -229,7 +228,7 @@ for (const width of [1440, 390]) {
           await expect(page.locator("#design-preview table")).toBeVisible()
         if (view === "Simulation")
           await expect(
-            page.getByRole("img", { name: "Circuit Simulation", exact: true }),
+            page.getByLabel("Simulation charts viewer", { exact: true }),
           ).toBeVisible()
         if (view === "3D") {
           await expect(

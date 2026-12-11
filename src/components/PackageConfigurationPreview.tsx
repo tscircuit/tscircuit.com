@@ -1,4 +1,5 @@
 import { findParameterVariant } from "@/lib/package-preview-parameters"
+import { getCircuitPreviewViews } from "@/lib/get-circuit-preview-views"
 import { PackagePreviewToolbar } from "@/components/PackagePreviewToolbar"
 import { PackageUsage } from "@/components/PackageUsage"
 import { PackageParameterPanel } from "@/components/PackageParameterPanel"
@@ -89,7 +90,10 @@ export function PackageConfigurationPreview({
                 ? "min-h-20 items-start [@container(min-width:480px)]:min-h-10"
                 : undefined
             }
-            views={views}
+            views={
+              views ??
+              (circuitJson ? getCircuitPreviewViews(circuitJson) : undefined)
+            }
             view={view}
             onViewChange={changeView}
             disabled={!metadataReady}
