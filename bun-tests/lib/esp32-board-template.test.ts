@@ -3,9 +3,9 @@ import { runAllChecks } from "@tscircuit/checks"
 import { createCircuitWebWorker } from "@tscircuit/eval/worker"
 import { getSnippetTemplate } from "@/lib/get-snippet-template"
 
-test("the default and New Board templates render a USB-programmable ESP32 Wi-Fi sounder", async () => {
+test("the default and esp32-wifi-sounder templates render a USB-programmable ESP32 Wi-Fi sounder", async () => {
   const template = getSnippetTemplate(undefined)
-  expect(getSnippetTemplate("blank-circuit-board")).toEqual(template)
+  expect(getSnippetTemplate("esp32-wifi-sounder")).toEqual(template)
 
   const worker = await createCircuitWebWorker({
     webWorkerBlobUrl: new URL(
