@@ -9,7 +9,6 @@ test("the editor Runframe entry resolves its browser dependencies", async () => 
       ),
     ],
     target: "browser",
-    write: false,
     external: ["@resvg/resvg-js", "@resvg/resvg-js-darwin-arm64"],
   })
 
