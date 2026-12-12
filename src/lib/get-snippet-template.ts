@@ -1,3 +1,4 @@
+import { blankCircuitBoardTemplate } from "@/lib/templates/blank-circuit-board-template"
 import { blankPackageTemplate } from "@/lib/templates/blank-package-template"
 import { esp32BoardTemplate } from "@/lib/templates/esp32-board-template"
 import { analogSimulationTemplate } from "@/lib/templates/analog-simulation-template"
@@ -29,7 +30,8 @@ export const templateCatalogue = [
 type SnippetTemplate = { fsMap: Record<string, string>; type: string }
 
 const templateMap: Record<string, SnippetTemplate> = {
-  "blank-circuit-board": esp32BoardTemplate,
+  "blank-circuit-board": blankCircuitBoardTemplate,
+  "esp32-wifi-sounder": esp32BoardTemplate,
   "blank-chip-component": blankPackageTemplate,
   "analog-simulation": analogSimulationTemplate,
   "blinking-led-board": blinkingLedBoardTemplate,

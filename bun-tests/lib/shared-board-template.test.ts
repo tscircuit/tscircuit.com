@@ -5,7 +5,7 @@ import { decodeUrlHashToFsMap } from "@/lib/decodeUrlHashToFsMap"
 import { getSnippetTemplate } from "@/lib/get-snippet-template"
 
 test("the starter and legacy single-file boards survive shared editor links", () => {
-  const { fsMap } = getSnippetTemplate("blank-circuit-board")
+  const { fsMap } = getSnippetTemplate("esp32-wifi-sounder")
   const imports = Array.from(
     fsMap["index.tsx"].matchAll(/from "\.\/(imports\/[^"]+)"/g),
     ([, modulePath]) => modulePath + ".tsx",
