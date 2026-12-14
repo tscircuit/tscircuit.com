@@ -34,6 +34,7 @@ export const sixLayerStackup: CircuitJson = [
     height: 42,
     center: { x: 0, y: 0 },
     num_layers: 6,
+    material: "fr4",
     thickness: 1.6,
   },
   {
@@ -72,6 +73,7 @@ export const twoLayerStackup: CircuitJson = [
     height: 10,
     center: { x: 0, y: 0 },
     num_layers: 2,
+    material: "fr4",
     thickness: 0.8,
   },
   {

@@ -30,6 +30,7 @@ import { downloadReadableNetlist } from "@/lib/download-fns/download-readable-ne
 import { downloadSchematicSvg } from "@/lib/download-fns/download-schematic-svg"
 import { downloadSimpleRouteJson } from "@/lib/download-fns/download-simple-route-json"
 import { downloadSpiceFile } from "@/lib/download-fns/download-spice-file"
+import { downloadStackupImages } from "@/lib/download-fns/download-stackup-images"
 import { downloadStepFile } from "@/lib/download-fns/download-step"
 import { CubeIcon } from "@radix-ui/react-icons"
 import { ExportAccessoryDialog } from "@tscircuit/runframe"
@@ -87,6 +88,7 @@ export function DownloadButtonAndMenu({
     AnyCircuitElement[] | null
   >(null)
   const [isDownloadingDrawings, setIsDownloadingDrawings] = useState(false)
+  const [isDownloadingStackup, setIsDownloadingStackup] = useState(false)
 
   const canDownload = Boolean(hasCircuitJson || circuitJson?.length)
   const availableCircuitJson = circuitJson?.length
@@ -94,6 +96,15 @@ export function DownloadButtonAndMenu({
     : fetchedCircuitJson
   const hasDrawingPages = availableCircuitJson?.some(
     (element) => element.type === "drawing_page",
+  )
+  const hasStackup = availableCircuitJson?.some(
+    (element) =>
+      element.type === "pcb_stackup" &&
+      availableCircuitJson.some(
+        (board) =>
+          board.type === "pcb_board" &&
+          board.pcb_board_id === element.pcb_board_id,
+      ),
   )
 
   const formatBadge = (
@@ -165,6 +176,27 @@ export function DownloadButtonAndMenu({
       author,
       format,
     })
+  }
+
+  const downloadStackup = async (format: "svg" | "png") => {
+    setIsDownloadingStackup(true)
+    try {
+      const circuitJson = await getCircuitJson().catch(() => null)
+      if (!circuitJson) return
+      await downloadStackupImages({
+        circuitJson,
+        fileName: unscopedName || "circuit",
+        format,
+      })
+    } catch (error) {
+      toast({
+        title: `Error Downloading Stackup ${format.toUpperCase()}`,
+        description: error instanceof Error ? error.message : String(error),
+        variant: "destructive",
+      })
+    } finally {
+      setIsDownloadingStackup(false)
+    }
   }
 
   const downloadDefaultImage = async () => {
@@ -283,6 +315,27 @@ export function DownloadButtonAndMenu({
                   </DropdownMenuItem>
                 </>
               )}
+              {(["png", "svg"] as const).map((format) => (
+                <DropdownMenuItem
+                  key={`stackup-${format}`}
+                  className="text-xs"
+                  disabled={
+                    isFetchingCircuitJson ||
+                    isDownloadingStackup ||
+                    hasStackup === false
+                  }
+                  onSelect={() => downloadStackup(format)}
+                >
+                  <Download className="mr-1 h-3 w-3" />
+                  <span className="flex-grow mr-6">
+                    Stackup {format.toUpperCase()}
+                  </span>
+                  {formatBadge(
+                    format,
+                    format === "png" ? "bg-teal-600" : "bg-blue-500",
+                  )}
+                </DropdownMenuItem>
+              ))}
               {(["png", "svg"] as const).map((format) => (
                 <DropdownMenuItem
                   key={format}

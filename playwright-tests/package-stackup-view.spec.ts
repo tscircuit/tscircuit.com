@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test"
 import type { CircuitJson } from "circuit-json"
 import { gzipSync, strToU8 } from "fflate"
+import { readFile } from "node:fs/promises"
 import { sixLayerStackup, twoLayerStackup } from "./fixtures/pcb-stackup"
 
 test("the editor opens a configured Circuit JSON entrypoint in RunFrame's Stackup tab", async ({
@@ -94,6 +95,14 @@ test("Stackup is absent without physical construction and #stackup falls back to
   await expect(
     page.getByRole("region", { name: "PCB stackup viewport" }),
   ).toHaveCount(0)
+  await page.getByRole("button", { name: "Download", exact: true }).click()
+  await page.getByRole("menuitem", { name: "Images", exact: true }).hover()
+  await expect(
+    page.getByRole("menuitem", { name: /^Stackup SVG\b/ }),
+  ).toBeDisabled()
+  await expect(
+    page.getByRole("menuitem", { name: /^Stackup PNG\b/ }),
+  ).toBeDisabled()
 })
 
 test("the preview file selector updates the stackup without showing the previous board", async ({
@@ -147,4 +156,47 @@ test("the preview file selector updates the stackup without showing the previous
     0,
   )
   await expect(page).toHaveURL(/#stackup$/)
+  await page.getByRole("button", { name: "Download", exact: true }).click()
+  await page.getByRole("menuitem", { name: "Images", exact: true }).hover()
+  const [download] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByRole("menuitem", { name: /^Stackup SVG\b/ }).click(),
+  ])
+  const svg = await readFile((await download.path())!, "utf8")
+  expect(svg).toContain('data-pcb-board-id="sensor"')
+  expect(svg).not.toContain('data-pcb-board-id="controller"')
 })
+
+for (const menuItem of ["Stackup SVG", "Stackup PNG"]) {
+  test(`downloads ${menuItem} from the physical Stackup view`, async ({
+    page,
+  }) => {
+    await mockStackup(page, sixLayerStackup)
+    await page.goto("http://127.0.0.1:5177/testuser/my-test-board#stackup")
+    await expect(
+      page.getByRole("region", { name: "PCB stackup viewport" }),
+    ).toBeVisible({ timeout: 20_000 })
+    await page.getByRole("button", { name: "Download", exact: true }).click()
+    await page.getByRole("menuitem", { name: "Images", exact: true }).hover()
+    const [download] = await Promise.all([
+      page.waitForEvent("download"),
+      page
+        .getByRole("menuitem", { name: new RegExp(`^${menuItem}\\b`) })
+        .click(),
+    ])
+    const bytes = await readFile((await download.path())!)
+    if (menuItem === "Stackup SVG") {
+      expect(download.suggestedFilename()).toBe("my-test-board-stackup.svg")
+      expect(bytes.toString()).toContain('data-pcb-board-id="controller"')
+      expect(bytes.toString().match(/data-stackup-layer-index=/g)).toHaveLength(
+        13,
+      )
+    } else {
+      expect(download.suggestedFilename()).toBe("my-test-board-stackup.png")
+      expect([...bytes.subarray(0, 8)]).toEqual([
+        137, 80, 78, 71, 13, 10, 26, 10,
+      ])
+      expect(bytes.length).toBeGreaterThan(1000)
+    }
+  })
+}

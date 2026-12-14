@@ -1,11 +1,6 @@
-import { lazy, Suspense } from "react"
+import { PcbStackupViewer } from "@tscircuit/pcb-stackup-viewer"
 import { ErrorBoundary } from "react-error-boundary"
 import { useCurrentPackageCircuitJson } from "../../hooks/use-current-package-circuit-json"
-
-const PcbStackupViewer = lazy(async () => {
-  const { PcbStackupViewer } = await import("@tscircuit/pcb-stackup-viewer")
-  return { default: PcbStackupViewer }
-})
 
 const LoadingStackup = () => (
   <div className="h-[620px] flex items-center justify-center" role="status">
@@ -29,9 +24,7 @@ export default function StackupView() {
         resetKeys={[circuitJson]}
         fallback={<div role="alert">Error loading PCB stackup</div>}
       >
-        <Suspense fallback={<LoadingStackup />}>
-          <PcbStackupViewer circuitJson={circuitJson} />
-        </Suspense>
+        <PcbStackupViewer circuitJson={circuitJson} />
       </ErrorBoundary>
     </div>
   )
