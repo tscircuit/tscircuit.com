@@ -2,6 +2,7 @@ import { expect, test, type Page } from "@playwright/test"
 import type { CircuitJson } from "circuit-json"
 import { gzipSync, strToU8 } from "fflate"
 import { readFile } from "node:fs/promises"
+import JSZip from "jszip"
 import { sixLayerStackup, twoLayerStackup } from "./fixtures/pcb-stackup"
 
 test("the editor opens a configured Circuit JSON entrypoint in RunFrame's Stackup tab", async ({
@@ -76,6 +77,57 @@ for (const mobile of [false, true]) {
     await expect(
       page.getByRole("tab", { name: "Stackup", exact: true }),
     ).toHaveCount(0)
+  })
+}
+
+for (const format of ["svg", "png"] as const) {
+  test(`downloads a ZIP of ${format.toUpperCase()} stackups for multiple boards`, async ({
+    page,
+  }, testInfo) => {
+    await mockStackup(page, [...sixLayerStackup, ...twoLayerStackup])
+    await page.goto("http://127.0.0.1:5177/testuser/my-test-board#stackup")
+    await expect(
+      page.getByRole("region", { name: "PCB stackup viewport" }),
+    ).toBeVisible({ timeout: 20_000 })
+    await page.getByRole("button", { name: "Download", exact: true }).click()
+    await page.getByRole("menuitem", { name: "Images", exact: true }).hover()
+    const [download] = await Promise.all([
+      page.waitForEvent("download"),
+      page
+        .getByRole("menuitem", {
+          name: new RegExp(`^Stackup ${format.toUpperCase()}\\b`),
+        })
+        .click(),
+    ])
+    expect(download.suggestedFilename()).toBe(
+      `my-test-board-stackups-${format}.zip`,
+    )
+    const output = testInfo.outputPath(download.suggestedFilename())
+    await download.saveAs(output)
+    const zip = await JSZip.loadAsync(await readFile(output))
+    expect(Object.keys(zip.files).sort()).toEqual([
+      `my-test-board-stackup-controller.${format}`,
+      `my-test-board-stackup-sensor.${format}`,
+    ])
+    for (const [board, layers] of [
+      ["controller", 13],
+      ["sensor", 3],
+    ] as const) {
+      const bytes = await zip
+        .file(`my-test-board-stackup-${board}.${format}`)!
+        .async("nodebuffer")
+      if (format === "svg") {
+        expect(bytes.toString()).toContain(`data-pcb-board-id="${board}"`)
+        expect(
+          bytes.toString().match(/data-stackup-layer-index=/g),
+        ).toHaveLength(layers)
+      } else {
+        expect([...bytes.subarray(0, 8)]).toEqual([
+          137, 80, 78, 71, 13, 10, 26, 10,
+        ])
+        expect(bytes.length).toBeGreaterThan(1000)
+      }
+    }
   })
 }
 

@@ -101,7 +101,7 @@
     "@tscircuit/monaco-code-editor": "git+https://github.com/tscircuit/monaco-code-editor.git#67127aaf731b6e06f42ec7afceb1759adbe0ebc0",
     "@tscircuit/order-dialog": "git+https://github.com/tscircuit/order-dialog.git#55a2839",
     "@tscircuit/pcb-viewer": "^1.11.455",
-    "@tscircuit/pcb-stackup-viewer": "github:tscircuit/pcb-stackup-viewer#a36ea245c600d274c0269b3bef41b90d46311bac",
+    "@tscircuit/pcb-stackup-viewer": "https://jscdn.tscircuit.com/@tscircuit/pcb-stackup-viewer/0.0.2.tgz",
     "@tscircuit/props": "^0.0.719",
     "@tscircuit/runframe": "^0.0.3394",
     "@tscircuit/schematic-viewer": "^2.0.114",

@@ -8,7 +8,6 @@ const SYNC_PACKAGES = [
   "@tscircuit/3d-viewer",
   "@tscircuit/schematic-viewer",
   "@tscircuit/simulation-charts-viewer",
-  "@tscircuit/pcb-stackup-viewer",
 ]
 
 const runframePackageJsonAny = runframePackageJson as Record<string, unknown>
