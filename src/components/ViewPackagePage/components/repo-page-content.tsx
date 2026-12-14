@@ -14,6 +14,7 @@ import { KeepMountedView } from "./keep-mounted-view"
 import SchematicView from "./tab-views/schematic-view"
 import SystemView from "./tab-views/system-view"
 import DrawingView from "./tab-views/drawing-view"
+import StackupView from "./tab-views/stackup-view"
 import BOMView from "./tab-views/bom-view"
 import PackageFileView from "./tab-views/package-file-view"
 import {
@@ -69,9 +70,16 @@ const normalizeView = (view: string | null | undefined): string | null => {
   if (normalized === "bill of materials") return "bom"
 
   if (
-    ["files", "3d", "pcb", "schematic", "system", "drawing", "bom"].includes(
-      normalized,
-    )
+    [
+      "files",
+      "3d",
+      "pcb",
+      "schematic",
+      "system",
+      "drawing",
+      "stackup",
+      "bom",
+    ].includes(normalized)
   ) {
     return normalized
   }
@@ -123,6 +131,10 @@ export default function RepoPageContent({
     circuitJson?.some((element) => element.type === "drawing_page") ||
     (activeView === "drawing" &&
       (isCircuitJsonLoading || Boolean(circuitJsonError)))
+  const hasStackup =
+    circuitJson?.some((element) => element.type === "pcb_stackup") ||
+    (activeView === "stackup" &&
+      (isCircuitJsonLoading || Boolean(circuitJsonError)))
   const circuitJsonExists = circuitJsonFound && !isCircuitJsonLoading
   const { controller: schematicController, focusSchematicComponent } =
     useSchematicViewerController()
@@ -152,6 +164,7 @@ export default function RepoPageContent({
       "schematic",
       "system",
       "drawing",
+      "stackup",
       "bom",
     ])
     const validViews = [
@@ -162,6 +175,7 @@ export default function RepoPageContent({
       "bom",
       ...(hasSystemPage ? ["system"] : []),
       ...(hasDrawingPage ? ["drawing"] : []),
+      ...(hasStackup ? ["stackup"] : []),
     ]
     const availableViews =
       circuitJsonExists || hasPreviewFiles
@@ -204,6 +218,7 @@ export default function RepoPageContent({
     hasPreviewFiles,
     hasSystemPage,
     hasDrawingPage,
+    hasStackup,
     isCircuitJsonLoading,
     fileBrowserMode,
   ])
@@ -264,6 +279,7 @@ export default function RepoPageContent({
         return null
       case "pcb":
       case "drawing":
+      case "stackup":
         return null
       case "schematic":
         return <SchematicView controller={schematicController} />
@@ -371,6 +387,12 @@ export default function RepoPageContent({
               active={activeView === "drawing"}
             >
               <DrawingView />
+            </KeepMountedView>
+            <KeepMountedView
+              key={`stackup:${packageRelease?.package_release_id ?? packageInfo?.package_id}:${previewFilePath ?? "default"}`}
+              active={activeView === "stackup"}
+            >
+              <StackupView />
             </KeepMountedView>
             {renderContent()}
             {fileBrowserMode !== "file" && (

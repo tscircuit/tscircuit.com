@@ -140,7 +140,7 @@ export default function MainContentHeader({
           )}
         </div>
         <div className="flex items-center gap-2">
-          {["3d", "pcb", "schematic", "system", "drawing"].includes(
+          {["3d", "pcb", "schematic", "system", "drawing", "stackup"].includes(
             activeView,
           ) && <PreviewFileSelector />}
           <DownloadButtonAndMenu
