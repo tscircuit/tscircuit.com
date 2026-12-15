@@ -1,3 +1,4 @@
+import { usePackagePreviewUrl } from "@/hooks/use-package-preview-url"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { Link } from "wouter"
 import { Button } from "@/components/ui/button"
@@ -278,6 +279,11 @@ export default function PackageHeader({
     packageInfo?.latest_cad_preview_image_url ??
     undefined
 
+  const orderPreview = usePackagePreviewUrl(
+    isOrderDialogOpen ? cadPreviewImageUrl : undefined,
+    packageInfo,
+  )
+
   const { isStarred, starCount, toggleStar } = usePackageStarringByName(
     packageInfo?.name ?? null,
   )
@@ -532,8 +538,8 @@ export default function PackageHeader({
         <OrderDialog
           checkout={orderDialogCheckout}
           boardImage={
-            cadPreviewImageUrl
-              ? { src: cadPreviewImageUrl, alt: "3D PCB preview" }
+            orderPreview
+              ? { src: orderPreview, alt: "3D PCB preview" }
               : undefined
           }
           project={{

@@ -1,3 +1,4 @@
+import { PackagePreviewImage } from "@/components/PackagePreviewImage"
 import { useState, useEffect, useMemo } from "react"
 import { useUsercodeApiStatus } from "@/hooks/use-usercode-api-status"
 import { usePackageFileByRelease } from "@/hooks/use-package-files"
@@ -226,7 +227,8 @@ export function ReleaseDeploymentDetails({
                     onClick={() => handleImageClick(img.tab)}
                   >
                     <div className="w-full h-full flex items-center justify-center">
-                      <img
+                      <PackagePreviewImage
+                        pkg={pkg}
                         src={img.url!}
                         alt={`${img.label} Preview`}
                         className={`max-w-full max-h-full w-auto h-auto object-contain ${primaryWebsiteUrl ? "group-hover:scale-[1.02] transition-transform" : ""}`}

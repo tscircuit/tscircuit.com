@@ -345,6 +345,7 @@ export default function ImportantFilesView({
     if (isMarkdownFile(String(activeTab?.filePath))) {
       return (
         <MarkdownViewer
+          pkg={pkg}
           markdownContent={activeFileContent}
           packageReleaseId={activeFileFull?.package_release_id}
           filePath={activeFileFull?.file_path}
@@ -367,6 +368,7 @@ export default function ImportantFilesView({
   }, [
     activeTab,
     activeFileContent,
+    pkg,
     activeFileFull?.package_release_id,
     activeFileFull?.file_path,
     isActiveFileFetched,

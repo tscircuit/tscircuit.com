@@ -1,3 +1,4 @@
+import { PackagePreviewImage } from "@/components/PackagePreviewImage"
 import React from "react"
 import { Link } from "wouter"
 import { Package } from "fake-snippets-api/lib/db/schema"
@@ -94,7 +95,8 @@ export const PackageCard: React.FC<PackageCardProps> = ({
           className={`${compact ? imageSize : `${imageSize} md:size-32`} mr-1 flex-shrink-0 rounded-md overflow-hidden bg-gray-50 border flex items-center justify-center`}
         >
           {previewImageUrl ? (
-            <img
+            <PackagePreviewImage
+              pkg={pkg}
               src={previewImageUrl}
               alt={`${pkg.unscoped_name} ${availableImages.includes(pkg.default_view || "") ? pkg.default_view : "3D"} view`}
               className={`object-cover h-full w-full ${imageTransform}`}

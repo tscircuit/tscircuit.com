@@ -5,10 +5,12 @@ export function resolveMarkdownImageUrl(
     packageReleaseId,
     filePath = "README.md",
     apiBaseUrl,
+    isPrivate,
   }: {
     packageReleaseId?: string
     filePath?: string
     apiBaseUrl: string
+    isPrivate?: boolean | null
   },
 ): string | undefined {
   if (!src || !packageReleaseId || /^(?:[a-z][a-z\d+.-]*:|\/\/|#)/i.test(src)) {
@@ -22,7 +24,8 @@ export function resolveMarkdownImageUrl(
       package_release_id: packageReleaseId,
       file_path: decodeURIComponent(image.pathname.slice(1)),
     })
-    return `${apiBaseUrl.replace(/\/$/, "")}/package_files/download?${params}${image.hash}`
+    const endpoint = isPrivate ? "view" : "download"
+    return `${apiBaseUrl.replace(/\/$/, "")}/package_files/${endpoint}?${params}${image.hash}`
   } catch {
     return src
   }

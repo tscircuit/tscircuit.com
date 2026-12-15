@@ -1,3 +1,4 @@
+import { PackagePreviewImage } from "@/components/PackagePreviewImage"
 import { Input } from "@/components/ui/input"
 import { useAxios } from "@/hooks/use-axios"
 import { useLocation } from "wouter"
@@ -236,7 +237,8 @@ const SearchComponent: React.FC<SearchComponentProps> = ({
                     >
                       <div className="w-12 h-12 overflow-hidden mr-2 flex-shrink-0 rounded-sm bg-gray-50 border flex items-center justify-center">
                         {hasPreviewImage ? (
-                          <img
+                          <PackagePreviewImage
+                            pkg={pkg}
                             src={previewImageUrl}
                             alt={`PCB preview for ${pkg.name}`}
                             draggable={false}

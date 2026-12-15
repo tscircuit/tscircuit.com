@@ -1,3 +1,5 @@
+import type { PreviewVisibility } from "@/lib/private-preview-url"
+import { PackagePreviewImage } from "@/components/PackagePreviewImage"
 import React, { useEffect, useState } from "react"
 import Markdown from "react-markdown"
 import remarkGfm from "remark-gfm"
@@ -10,10 +12,12 @@ import { resolveMarkdownImageUrl } from "@/lib/resolve-markdown-image-url"
 
 export default function MarkdownViewer({
   markdownContent,
+  pkg,
   packageReleaseId,
   filePath,
 }: {
   markdownContent: string
+  pkg?: PreviewVisibility
   packageReleaseId?: string
   filePath?: string
 }) {
@@ -46,12 +50,14 @@ export default function MarkdownViewer({
           components={{
             img({ node, src, ...props }) {
               return (
-                <img
+                <PackagePreviewImage
+                  pkg={pkg}
                   {...props}
                   src={resolveMarkdownImageUrl(src, {
                     packageReleaseId,
                     filePath,
                     apiBaseUrl,
+                    isPrivate: pkg?.is_private,
                   })}
                 />
               )
