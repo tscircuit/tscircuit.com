@@ -1,5 +1,5 @@
 import { ComponentType, Suspense, lazy } from "react"
-import { Route, Switch } from "wouter"
+import { Redirect, Route, Switch } from "wouter"
 import "./components/CmdKMenu"
 import { ContextProviders } from "./ContextProviders"
 import React from "react"
@@ -66,7 +66,7 @@ const OrderDetailPage = lazyImport(() => import("@/pages/order-detail"))
 const LatestPage = lazyImport(() => import("@/pages/latest"))
 const QuickstartPage = lazyImport(() => import("@/pages/quickstart"))
 const SearchPage = lazyImport(() => import("@/pages/search"))
-const PowerDesignerPage = lazyImport(() => import("@/pages/power-designer"))
+const PowerDesignPage = lazyImport(() => import("@/pages/power-design"))
 const CreateOrganizationPage = lazyImport(
   () => import("@/pages/create-organization"),
 )
@@ -327,8 +327,15 @@ function App() {
               component={OrganizationSettingsPage}
             />
 
+            <Route path="/power-design" component={PowerDesignPage} />
+            <Route path="/power-designer">
+              <Redirect
+                to={`/power-design${window.location.search}${window.location.hash}`}
+                replace
+              />
+            </Route>
+
             {/* Profile fallback route - handles both organizations and users */}
-            <Route path="/power-designer" component={PowerDesignerPage} />
             <Route path="/:username" component={ProfileRouter} />
 
             {/* Package-related routes - must come after profile fallback */}

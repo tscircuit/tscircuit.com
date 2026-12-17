@@ -1,3 +1,4 @@
+import { PowerExamplePreview } from "@/components/PowerDesigner/PowerExamplePreview"
 import { PowerReferenceList } from "@/components/PowerDesigner/PowerReferenceList"
 import PowerReferencePreview from "@/components/PowerDesigner/PowerReferencePreview"
 import { PowerReferencePreviewSkeleton } from "@/components/PowerDesigner/PowerReferencePreviewSkeleton"
@@ -22,12 +23,16 @@ import {
   updatePackagePreviewSelection,
   type PackagePreviewSelection,
 } from "@/lib/package-preview-selection"
+import {
+  powerExamples,
+  type PowerReference,
+} from "@/lib/power-designer/power-examples"
 import { usePowerReferences } from "@/hooks/use-power-references"
 import { useState, useEffect, useRef, useCallback } from "react"
 import { Helmet } from "react-helmet-async"
 import { useSearch } from "wouter"
 
-export default function PowerDesignerPage() {
+export default function PowerDesignPage() {
   const search = useSearch()
   const searchParams = new URLSearchParams(search)
   const selection = usePackagePreviewSelection()
@@ -50,13 +55,16 @@ export default function PowerDesignerPage() {
       ?.focus({ preventScroll: true })
   }, [])
   const powerReferences = usePowerReferences()
-  const references = powerReferences.data ?? []
+  const references: PowerReference[] = powerReferences.isLoading
+    ? []
+    : [...(powerReferences.data ?? []), ...powerExamples]
   const selectedName = searchParams.get("design")
   const linkedPackage = references.find(
     (reference) => reference.name === selectedName,
   )
   const linkedConfiguration = linkedPackage?.configurations.find(
-    (configuration) => configuration.circuitJsonPath === selection.file,
+    (configuration) =>
+      selection.file && configuration.circuitJsonPath === selection.file,
   )
   const urlForm = {
     inputMinVolts: searchParams.get("inputMinVolts") ?? "10",
@@ -117,16 +125,20 @@ export default function PowerDesignerPage() {
   const selected = selectedName
     ? references.find((reference) => reference.name === selectedName)
     : visibleReferences[0]
+  const published =
+    selected && "package_release_id" in selected ? selected : undefined
   const configuration = usePackageConfiguration({
-    name: selected?.name ?? "",
-    selection: {
-      ...selection,
-      release: selection.release || selected?.package_release_id,
-    },
+    name: published?.name ?? "",
+    selection: published
+      ? {
+          ...selection,
+          release: selection.release || published.package_release_id,
+        }
+      : {},
   })
   const onSelectionChange = useCallback(
     (next: PackagePreviewSelection) => {
-      if (!selected) return
+      if (!published) return
       const circuit = configuration.circuitBundle?.[next.file ?? ""]
       const nextSelection = {
         ...next,
@@ -136,14 +148,14 @@ export default function PowerDesignerPage() {
             ? "schematic"
             : next.view,
       }
-      const nextConfiguration = selected.configurations.find(
+      const nextConfiguration = published.configurations.find(
         (circuit) => circuit.circuitJsonPath === nextSelection.file,
       )
       const changed =
         (nextSelection.file !== selection.file &&
           Boolean(
             selection.file ||
-              nextConfiguration?.outputVolts !== selected.outputVolts,
+              nextConfiguration?.outputVolts !== published.outputVolts,
           )) ||
         Boolean(
           selection.release && nextSelection.release !== selection.release,
@@ -157,7 +169,7 @@ export default function PowerDesignerPage() {
         setShowAll(true)
       }
       updatePackagePreviewSelection(nextSelection, {
-        design: selected.name,
+        design: published.name,
         ...(changed && nextConfiguration
           ? {
               outputVolts: String(nextConfiguration.outputVolts),
@@ -167,7 +179,7 @@ export default function PowerDesignerPage() {
           : {}),
       })
     },
-    [selected, selection.file, selection.release, configuration.circuitBundle],
+    [published, selection.file, selection.release, configuration.circuitBundle],
   )
 
   function findReferences(next: PowerRequirements) {
@@ -203,11 +215,11 @@ export default function PowerDesignerPage() {
 
   return (
     <div
-      data-power-designer-page
+      data-power-design-page
       className="min-h-screen bg-[#f5f6f8] text-slate-900"
     >
       <Helmet>
-        <title>Power Designer - tscircuit</title>
+        <title>Power Design - tscircuit</title>
       </Helmet>
       <Header />
       <main
@@ -216,7 +228,7 @@ export default function PowerDesignerPage() {
       >
         <div className="mb-5 flex h-9 items-center">
           <h1 className="text-2xl font-semibold tracking-[-0.025em] text-slate-950">
-            Power Designer
+            Power Design
           </h1>
         </div>
         <div className="grid overflow-hidden rounded-md border border-slate-200 bg-white lg:h-[calc(100dvh-174px)] lg:grid-cols-[360px_minmax(0,1fr)]">
@@ -267,13 +279,13 @@ export default function PowerDesignerPage() {
               selectedName &&
               !selected && (
                 <p role="alert" className="p-6 text-sm">
-                  That reference package is not in these registry results.
+                  That reference is unavailable in this catalog.
                 </p>
               )}
-            {selected && (
+            {published && (
               <PowerReferencePreview
-                key={selected.name}
-                reference={selected}
+                key={published.name}
+                reference={published}
                 configuration={configuration}
                 selection={selection}
                 revealRequest={revealRequest}
@@ -281,32 +293,40 @@ export default function PowerDesignerPage() {
                 onSelectionChange={onSelectionChange}
               />
             )}
+            {selected && "source" in selected && (
+              <PowerExamplePreview
+                key={selected.name}
+                reference={selected}
+                view={selection.view}
+                onViewChange={(view) =>
+                  updatePackagePreviewSelection(
+                    { view },
+                    { design: selected.name },
+                  )
+                }
+                onReady={revealSelectedPreview}
+                revealRequest={revealRequest}
+              />
+            )}
             {powerReferences.isLoading && <PowerReferencePreviewSkeleton />}
-            {!powerReferences.isLoading &&
-              !powerReferences.isError &&
-              !selected &&
-              !selectedName && (
-                <div className="flex min-h-[560px] flex-col items-center justify-center gap-5 p-8">
-                  <h2 className="text-lg font-medium text-slate-800">
-                    {references.length
-                      ? "No Matching Circuit"
-                      : "No Published References"}
-                  </h2>
-                  {references.length > 0 && (
-                    <Button
-                      variant="outline"
-                      onClick={() => {
-                        setShowAll(true)
-                        updatePackagePreviewSelection(selection, {
-                          browse: "all",
-                        })
-                      }}
-                    >
-                      Browse Catalog
-                    </Button>
-                  )}
-                </div>
-              )}
+            {!powerReferences.isLoading && !selected && !selectedName && (
+              <div className="flex min-h-[560px] flex-col items-center justify-center gap-5 p-8">
+                <h2 className="text-lg font-medium text-slate-800">
+                  No Matching Circuit
+                </h2>
+                <Button
+                  variant="outline"
+                  onClick={() => {
+                    setShowAll(true)
+                    updatePackagePreviewSelection(selection, {
+                      browse: "all",
+                    })
+                  }}
+                >
+                  Browse Catalog
+                </Button>
+              </div>
+            )}
           </div>
         </div>
       </main>

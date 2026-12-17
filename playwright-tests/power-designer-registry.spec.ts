@@ -131,12 +131,12 @@ for (const width of [1440, 390]) {
   }) => {
     test.setTimeout(180000)
     await page.setViewportSize({ width, height: 1000 })
-    await page.goto(`${baseUrl}/power-designer`)
+    await page.goto(`${baseUrl}/power-design`)
     await expect(
       page.locator('#design-preview[aria-busy="false"]'),
     ).toBeVisible({ timeout: 45000 })
     const names = await page
-      .locator("a[data-reference-id]")
+      .locator('a[data-reference-id]:not([data-reference-id^="example:"])')
       .evaluateAll((links) =>
         links.map((link) => link.getAttribute("data-reference-id")!),
       )
@@ -308,33 +308,33 @@ for (const width of [1440, 390]) {
   })
 }
 
-test("registry failures and an empty registry have distinct recovery states", async ({
+test("built-in references are available when the registry is empty or fails", async ({
   page,
 }) => {
   await page.route("**/packages/search", (route) =>
     route.fulfill({ status: 503, json: { error: { message: "Unavailable" } } }),
   )
-  await page.goto(`${baseUrl}/power-designer`)
+  await page.goto(`${baseUrl}/power-design`)
   await expect(
     page.getByRole("button", { name: "Retry Catalog" }),
   ).toBeVisible()
-  await expect(
-    page.getByRole("heading", { name: "No Matching Circuit", exact: true }),
-  ).toHaveCount(0)
+  const builtIns = page.locator('a[data-reference-id^="example:"]')
+  await expect(builtIns).toHaveCount(4)
   await page.unroute("**/packages/search")
   await page.route("**/packages/search", (route) =>
     route.fulfill({ json: { packages: [] } }),
   )
   await page.reload()
-  await expect(
-    page.getByRole("heading", { name: "No Published References", exact: true }),
-  ).toBeVisible()
+  await expect(builtIns).toHaveCount(4)
+  await expect(page.getByRole("button", { name: "Retry Catalog" })).toHaveCount(
+    0,
+  )
   await expect(
     page.getByRole("button", { name: "Find Circuits", exact: true }),
-  ).toBeDisabled()
+  ).toBeEnabled()
 })
 
-test("Power Designer remains unlisted in desktop and mobile navigation", async ({
+test("Power Design remains unlisted in desktop and mobile navigation", async ({
   page,
 }) => {
   for (const width of [1440, 390]) {
@@ -350,13 +350,13 @@ test("Power Designer remains unlisted in desktop and mobile navigation", async (
     else await product.locator("summary").hover()
     const labels = await product.locator("a").allTextContents()
     const normalized = labels.map((label) => label.trim())
-    expect(normalized).not.toContain("Power Designer")
+    expect(normalized).not.toContain("Power Design")
     expect(normalized).toContain("Datasheets")
     expect(normalized[0]).toBe("Online Playground")
     await expect(
       page
         .getByRole("navigation", { name: "Primary navigation" })
-        .locator('a[href="/power-designer"]'),
+        .locator('a[href="/power-design"]'),
     ).toHaveCount(0)
   }
 })
@@ -367,7 +367,7 @@ test("requirements and preview stay stable while references switch", async ({
   test.setTimeout(180000)
   for (const width of [1440, 425, 390]) {
     await page.setViewportSize({ width, height: 1000 })
-    await page.goto(`${baseUrl}/power-designer`)
+    await page.goto(`${baseUrl}/power-design`)
     const requirements = page.getByRole("region", {
       name: "Power Requirements",
       exact: true,
@@ -386,7 +386,7 @@ test("requirements and preview stay stable while references switch", async ({
       page.getByRole("tab", { name: "Parameters", exact: true }),
     ).toHaveCount(0)
     const names = await page
-      .locator("a[data-reference-id]")
+      .locator('a[data-reference-id]:not([data-reference-id^="example:"])')
       .evaluateAll((links) =>
         links.map((link) => link.getAttribute("data-reference-id")!),
       )

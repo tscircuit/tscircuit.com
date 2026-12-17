@@ -6,7 +6,7 @@ import { getCircuitPreviewViews } from "@/lib/get-circuit-preview-views"
 import type { discoverPowerReferences } from "@/lib/power-designer/discover-power-references"
 import type { PackagePreviewSelection } from "@/lib/package-preview-selection"
 import { lazy, Suspense, useEffect } from "react"
-import { ExternalLink } from "lucide-react"
+import { PowerReferencePreviewHeader } from "./PowerReferencePreviewHeader"
 import { getPowerReferencePackageUrl } from "@/lib/power-designer/get-power-reference-url"
 
 const PackageConfigurationPreview = lazy(() =>
@@ -64,30 +64,11 @@ export default function PowerReferencePreview({
       aria-busy={!configuration.circuitReady && !error}
       className="min-w-0 bg-white [container-type:inline-size] [overflow-anchor:none]"
     >
-      <div className="grid min-h-[72px] gap-3 px-5 py-4 [@container(min-width:760px)]:flex [@container(min-width:760px)]:flex-wrap [@container(min-width:760px)]:items-center [@container(min-width:760px)]:justify-between">
-        <h2
-          id="design-preview-heading"
-          tabIndex={-1}
-          className="text-xl font-semibold tracking-tight"
-        >
-          {reference.chip}
-        </h2>
-        <div className="flex flex-wrap items-center gap-2">
-          <Button
-            variant="outline"
-            className="h-9 gap-1.5 px-2 text-xs sm:px-3 sm:text-sm"
-            asChild
-          >
-            <a
-              href={reference.datasheetUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Datasheet
-              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
-          </Button>
-          {packageUrl && (
+      <PowerReferencePreviewHeader
+        chip={reference.chip}
+        datasheetUrl={reference.datasheetUrl}
+        action={
+          packageUrl && (
             <Button
               variant="outline"
               className="h-9 px-2 text-xs sm:px-3 sm:text-sm"
@@ -97,9 +78,9 @@ export default function PowerReferencePreview({
                 Open Reference
               </a>
             </Button>
-          )}
-        </div>
-      </div>
+          )
+        }
+      />
       <div className="min-h-16 border-t border-slate-200 px-5 pt-3">
         {unknownSelection || mismatchedRelease ? (
           <div

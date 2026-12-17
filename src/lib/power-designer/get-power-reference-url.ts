@@ -26,5 +26,5 @@ export function getPowerReferenceUrl({
   params.delete("package_release_id")
   if (file) params.set("preview_file", file)
   else params.delete("preview_file")
-  return `/power-designer?${params}`
+  return `/power-design?${params}`
 }

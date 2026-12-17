@@ -1,7 +1,7 @@
 import { Link } from "wouter"
 import { Button } from "@/components/ui/button"
 import type { PowerRequirements } from "@/lib/power-designer/power-requirements"
-import type { discoverPowerReferences } from "@/lib/power-designer/discover-power-references"
+import type { PowerReference } from "@/lib/power-designer/power-examples"
 import { findMatchingPowerConfiguration } from "@/lib/power-designer/match-power-references"
 import { getPowerReferenceUrl } from "@/lib/power-designer/get-power-reference-url"
 
@@ -19,7 +19,7 @@ export function PowerReferenceList({
   onRetry,
   onToggleShowAll,
 }: {
-  references: Awaited<ReturnType<typeof discoverPowerReferences>>
+  references: PowerReference[]
   requirements?: PowerRequirements
   matchingCount: number
   totalCount: number
@@ -113,7 +113,7 @@ export function PowerReferenceList({
         )}
         {isError && (
           <div role="alert" className="space-y-3 px-5 py-6 text-sm">
-            <p>Unable to load reference circuits.</p>
+            <p>Unable to load published references.</p>
             <Button variant="outline" onClick={onRetry}>
               Retry Catalog
             </Button>
