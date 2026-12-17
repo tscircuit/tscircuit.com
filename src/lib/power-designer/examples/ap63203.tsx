@@ -2,13 +2,25 @@
 // https://www.diodes.com/assets/Datasheets/AP63200-AP63201-AP63203-AP63205.pdf
 export default function Ap63203Buck() {
   return (
-    <board width="25mm" height="18mm" routingDisabled>
+    <board
+      width="32mm"
+      height="16mm"
+      layers={2}
+      autorouter={{ local: true, allowViaInPad: false }}
+      defaultTraceWidth="0.25mm"
+      minTraceToPadEdgeClearance="0.15mm"
+      minBoardEdgeClearance="0.4mm"
+    >
       <schematicsheet name="Power" />
-      <net name="VIN" isPowerNet />
-      <net name="VOUT" isPowerNet />
-      <net name="GND" isGroundNet />
+      <net name="VIN" isPowerNet nominalTraceWidth={0.45} />
+      <net name="VOUT" isPowerNet nominalTraceWidth={0.5} />
+      <net name="SW" nominalTraceWidth={0.45} />
+      <net name="GND" isGroundNet nominalTraceWidth={0.5} />
       <chip
         name="U1"
+        pcbX={0}
+        pcbY={0}
+        pcbRotation={0}
         manufacturerPartNumber="AP63203WU-7"
         footprint="sot23_6"
         schSheetName="Power"
@@ -36,6 +48,9 @@ export default function Ap63203Buck() {
       />
       <resistor
         name="R1"
+        pcbX={-3.6}
+        pcbY={-0.8}
+        pcbRotation={90}
         resistance="100k"
         footprint="0603"
         schSheetName="Power"
@@ -45,6 +60,9 @@ export default function Ap63203Buck() {
       />
       <capacitor
         name="C1"
+        pcbX={0}
+        pcbY={-2.9}
+        pcbRotation={0}
         capacitance="10uF"
         maxVoltageRating="50V"
         footprint="1206"
@@ -56,6 +74,9 @@ export default function Ap63203Buck() {
       />
       <capacitor
         name="C2"
+        pcbX={3.2}
+        pcbY={0.82}
+        pcbRotation={270}
         capacitance="100nF"
         maxVoltageRating="25V"
         footprint="0603"
@@ -67,6 +88,9 @@ export default function Ap63203Buck() {
       />
       <inductor
         name="L1"
+        pcbX={7.0}
+        pcbY={0.15}
+        pcbRotation={0}
         inductance="4.7uH"
         maxCurrentRating="3A"
         footprint="1812"
@@ -77,6 +101,9 @@ export default function Ap63203Buck() {
       />
       <capacitor
         name="C3"
+        pcbX={11.3}
+        pcbY={-3.4}
+        pcbRotation={270}
         capacitance="22uF"
         maxVoltageRating="10V"
         footprint="0805"
@@ -88,6 +115,9 @@ export default function Ap63203Buck() {
       />
       <capacitor
         name="C4"
+        pcbX={13.65}
+        pcbY={-2.35}
+        pcbRotation={270}
         capacitance="22uF"
         maxVoltageRating="10V"
         footprint="0805"
@@ -96,6 +126,44 @@ export default function Ap63203Buck() {
         schY={-0.8}
         schRotation={270}
         connections={{ pin1: "net.VOUT", pin2: "net.GND" }}
+      />
+
+      <pinheader
+        name="J1"
+        pinCount={2}
+        pitch="2.54mm"
+        pcbX={-12.8}
+        pcbY={-0.4}
+        pcbRotation={270}
+        schSheetName="Power"
+        schX={-8.4}
+        schY={2.8}
+        pinLabels={{ pin1: "VIN", pin2: "GND" }}
+        connections={{ pin1: "net.VIN", pin2: "net.GND" }}
+      />
+      <silkscreentext text="VIN" pcbX={-12.8} pcbY={2.6} fontSize={0.8} />
+      <silkscreentext text="GND" pcbX={-12.8} pcbY={-3.4} fontSize={0.8} />
+      <pinheader
+        name="J2"
+        pinCount={2}
+        pitch="2.54mm"
+        pcbX={13.9}
+        pcbY={3.7}
+        pcbRotation={270}
+        schSheetName="Power"
+        schX={11.5}
+        schY={2.8}
+        pinLabels={{ pin1: "VOUT", pin2: "GND" }}
+        connections={{ pin1: "net.VOUT", pin2: "net.GND" }}
+      />
+      <silkscreentext text="VOUT" pcbX={13.9} pcbY={6.7} fontSize={0.8} />
+      <silkscreentext text="GND" pcbX={13.9} pcbY={0.7} fontSize={0.8} />
+      <copperpour
+        layer="bottom"
+        connectsTo="net.GND"
+        clearance="0.2mm"
+        boardEdgeMargin="0.4mm"
+        coveredWithSolderMask
       />
     </board>
   )

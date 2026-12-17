@@ -61,9 +61,6 @@ export function PowerExamplePreview({
         }
       />
       <div className="border-t border-slate-200 px-5 pt-3">
-        <p className="mb-3 text-sm text-slate-600">
-          Reference schematic with an unrouted PCB layout.
-        </p>
         <div data-preview-stage className="h-[620px] min-w-0 overflow-hidden">
           <SuspenseRunFrame
             fsMap={fsMap}

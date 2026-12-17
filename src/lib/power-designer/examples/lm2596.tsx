@@ -2,13 +2,25 @@
 // https://www.ti.com/lit/ds/symlink/lm2596.pdf
 export default function Lm2596Buck() {
   return (
-    <board width="50mm" height="30mm" routingDisabled>
+    <board
+      width="48mm"
+      height="36mm"
+      layers={2}
+      autorouter={{ local: true, allowViaInPad: false }}
+      defaultTraceWidth="0.25mm"
+      minTraceToPadEdgeClearance="0.15mm"
+      minBoardEdgeClearance="0.4mm"
+    >
       <schematicsheet name="Power" />
-      <net name="VIN" isPowerNet />
-      <net name="VOUT" isPowerNet />
-      <net name="GND" isGroundNet />
+      <net name="VIN" isPowerNet nominalTraceWidth={0.7} />
+      <net name="VOUT" isPowerNet nominalTraceWidth={0.75} />
+      <net name="SW" nominalTraceWidth={0.55} />
+      <net name="GND" isGroundNet nominalTraceWidth={0.75} />
       <chip
         name="U1"
+        pcbX={12}
+        pcbY={0}
+        pcbRotation={0}
         manufacturerPartNumber="LM2596S-5.0/NOPB"
         footprint="to263_5_p1.7"
         schSheetName="Power"
@@ -36,6 +48,9 @@ export default function Lm2596Buck() {
       />
       <capacitor
         name="C1"
+        pcbX={-1.5}
+        pcbY={5.8}
+        pcbRotation={180}
         capacitance="470uF"
         manufacturerPartNumber="EEU-FR1V471"
         maxVoltageRating="35V"
@@ -49,6 +64,9 @@ export default function Lm2596Buck() {
       />
       <inductor
         name="L1"
+        pcbX={-13.8}
+        pcbY={-1.55}
+        pcbRotation={180}
         inductance="33uH"
         maxCurrentRating="3A"
         manufacturerPartNumber="MSS1260-333MLD"
@@ -78,6 +96,9 @@ export default function Lm2596Buck() {
       />
       <diode
         name="D1"
+        pcbX={-0.4}
+        pcbY={-2.2}
+        pcbRotation={180}
         manufacturerPartNumber="SS34"
         footprint="smb"
         schSheetName="Power"
@@ -88,6 +109,9 @@ export default function Lm2596Buck() {
       />
       <capacitor
         name="C2"
+        pcbX={-13.8}
+        pcbY={-13}
+        pcbRotation={0}
         capacitance="220uF"
         manufacturerPartNumber="EEU-FR1E221"
         maxVoltageRating="25V"
@@ -98,6 +122,72 @@ export default function Lm2596Buck() {
         schY={-1.75}
         schRotation={270}
         connections={{ pin1: "net.VOUT", pin2: "net.GND" }}
+      />
+
+      <pinheader
+        name="J1"
+        pinCount={2}
+        pitch="2.54mm"
+        pcbX={-10}
+        pcbY={12}
+        pcbRotation={270}
+        schSheetName="Power"
+        schX={-7.2}
+        schY={2.8}
+        pinLabels={{ pin1: "VIN", pin2: "GND" }}
+        connections={{ pin1: "net.VIN", pin2: "net.GND" }}
+      />
+      <silkscreentext text="VIN" pcbX={-10} pcbY={15} fontSize={0.8} />
+      <silkscreentext text="GND" pcbX={-10} pcbY={9} fontSize={0.8} />
+      <pinheader
+        name="J2"
+        pinCount={2}
+        pitch="2.54mm"
+        pcbX={-20}
+        pcbY={-12.5}
+        pcbRotation={270}
+        schSheetName="Power"
+        schX={9.6}
+        schY={2.8}
+        pinLabels={{ pin1: "VOUT", pin2: "GND" }}
+        connections={{ pin1: "net.VOUT", pin2: "net.GND" }}
+      />
+      <silkscreentext text="VOUT" pcbX={-20} pcbY={-9.5} fontSize={0.8} />
+      <silkscreentext text="GND" pcbX={-20} pcbY={-15.5} fontSize={0.8} />
+      <copperpour
+        layer="bottom"
+        connectsTo="net.GND"
+        clearance="0.2mm"
+        boardEdgeMargin="0.4mm"
+        coveredWithSolderMask
+      />
+      <copperpour
+        layer="top"
+        connectsTo="net.GND"
+        clearance="0.25mm"
+        boardEdgeMargin="0.4mm"
+        useThermalReliefs={false}
+        coveredWithSolderMask
+      />
+      <via
+        name="GND1"
+        pcbX={22}
+        pcbY={2.3}
+        holeDiameter="0.3mm"
+        outerDiameter="0.65mm"
+        fromLayer="top"
+        toLayer="bottom"
+        connectsTo="net.GND"
+      />
+      <via
+        name="GND2"
+        pcbX={22}
+        pcbY={-2.3}
+        holeDiameter="0.3mm"
+        outerDiameter="0.65mm"
+        fromLayer="top"
+        toLayer="bottom"
+        connectsTo="net.GND"
       />
     </board>
   )
