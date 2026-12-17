@@ -167,7 +167,7 @@ body {
 
 /* Keep page navigation stable when previews or results need scrolling. */
 html:has([data-reference-design-page]),
-html:has([data-power-designer-page]) {
+html:has([data-power-design-page]) {
   scrollbar-gutter: stable;
 }
 

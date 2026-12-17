@@ -1,14 +1,19 @@
-import type { discoverPowerReferences } from "./discover-power-references"
 import {
   validatePowerRequirements,
   type PowerRequirements,
 } from "./power-requirements"
 
-export function matchPowerReferences({
+export type PowerConfiguration = PowerRequirements & {
+  circuitJsonPath?: string
+}
+
+export function matchPowerReferences<
+  T extends { configurations: PowerConfiguration[] },
+>({
   references,
   requirements,
 }: {
-  references: Awaited<ReturnType<typeof discoverPowerReferences>>
+  references: T[]
   requirements: PowerRequirements
 }) {
   if (validatePowerRequirements(requirements)) return []
@@ -21,7 +26,7 @@ export function findMatchingPowerConfiguration({
   reference,
   requirements,
 }: {
-  reference: Awaited<ReturnType<typeof discoverPowerReferences>>[number]
+  reference: { configurations: PowerConfiguration[] }
   requirements: PowerRequirements
 }) {
   return reference.configurations.find(
