@@ -4,7 +4,7 @@ import {
   convertCircuitJsonToSchematicSvg,
 } from "circuit-to-svg"
 
-const RESERVED_TOP_LEVEL_ROUTES = new Set([
+export const RESERVED_TOP_LEVEL_ROUTES = new Set([
   "api",
   "authorize",
   "cli-login",
@@ -23,10 +23,14 @@ const RESERVED_TOP_LEVEL_ROUTES = new Set([
   "org-login",
   "orgs",
   "playground",
+  "power-design",
+  "power-designer",
+  "professional-support",
   "quickstart",
   "search",
   "settings",
   "trending",
+  "verified-chips",
 ])
 
 const decodePathPart = (part) => {

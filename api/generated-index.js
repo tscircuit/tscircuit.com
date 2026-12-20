@@ -7,6 +7,7 @@ import ky from "ky"
 import { getPackageFileArtifactPaths } from "../server/package-file-artifacts.js"
 import { getPackagePageImageUrl } from "../server/package-page-seo.js"
 import {
+  RESERVED_TOP_LEVEL_ROUTES,
   injectPackagePageContent,
   parsePackagePageRoute,
   renderPackagePageContent,
@@ -182,12 +183,25 @@ function getHtmlWithModifiedSeoTags({
 }
 
 export async function handleUserProfile(req, res) {
-  const username = req.url.split("/")[req.url.split("/").length - 1]
+  const urlPath = req.url.split("?")[0].split("#")[0]
+  const parts = urlPath.split("/").filter(Boolean)
 
-  if (!username) {
+  if (parts.length !== 1) {
+    throw new Error("Not a user profile route")
+  }
+
+  let username = parts[0]
+  try {
+    username = decodeURIComponent(username)
+  } catch {
+    // Keep the raw segment when percent-encoding is malformed.
+  }
+
+  if (!username || RESERVED_TOP_LEVEL_ROUTES.has(username)) {
     throw new Error("Username not provided")
   }
 
+  const encodedUsername = encodeURIComponent(username)
   const description = he.encode(`Circuits created by ${username} on tscircuit`)
 
   const title = he.encode(`${username} - tscircuit`)
@@ -195,8 +209,23 @@ export async function handleUserProfile(req, res) {
   const html = getHtmlWithModifiedSeoTags({
     title,
     description,
-    canonicalUrl: `${BASE_URL}/${he.encode(username)}`,
-    imageUrl: `https://github.com/${username}.png`,
+    canonicalUrl: `${BASE_URL}/${encodedUsername}`,
+    imageUrl: `https://github.com/${encodedUsername}.png`,
+  })
+
+  res.setHeader("Content-Type", "text/html; charset=utf-8")
+  res.setHeader("Cache-Control", cacheControlHeader)
+  res.setHeader("Vary", "Accept-Encoding")
+  res.status(200).send(html)
+}
+
+function handlePowerDesignPage(req, res) {
+  const html = getHtmlWithModifiedSeoTags({
+    title: "Power Design - tscircuit",
+    description:
+      "Design power supply circuits on tscircuit. Match input voltage, output voltage, and load current requirements against voltage regulator reference circuits with schematic, PCB, and 3D previews.",
+    canonicalUrl: `${BASE_URL}/power-design`,
+    imageUrl: `${BASE_URL}/tscircuit-logo.png`,
   })
 
   res.setHeader("Content-Type", "text/html; charset=utf-8")
@@ -712,8 +741,8 @@ async function handleCustomPackageHtml(req, res) {
   if (!author || !unscopedPackageName) {
     throw new Error("Invalid author/package URL")
   }
-  if (author === "datasheets") {
-    throw new Error("Datasheet route")
+  if (RESERVED_TOP_LEVEL_ROUTES.has(author)) {
+    throw new Error("Reserved route")
   }
   if (parts.length > 3) {
     throw new Error("Not a package route")
@@ -1176,6 +1205,15 @@ export default async function handler(req, res) {
   const solutionPath = urlPath.replace(/\/$/, "")
   if (Object.hasOwn(solutionPages, solutionPath)) {
     handleSolutionPage(solutionPath, res)
+    return
+  }
+  if (
+    urlPath === "/power-design" ||
+    urlPath === "/power-design/" ||
+    urlPath === "/power-designer" ||
+    urlPath === "/power-designer/"
+  ) {
+    handlePowerDesignPage(req, res)
     return
   }
   if (urlPath === "/enterprise" || urlPath === "/enterprise/") {

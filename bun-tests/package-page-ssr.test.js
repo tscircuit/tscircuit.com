@@ -40,6 +40,10 @@ describe("parsePackagePageRoute", () => {
     expect(parsePackagePageRoute("/datasheets/LM555")).toBeNull()
     expect(parsePackagePageRoute("/orgs/invite")).toBeNull()
     expect(parsePackagePageRoute("/alice/settings")).toBeNull()
+    expect(parsePackagePageRoute("/power-design/example")).toBeNull()
+    expect(parsePackagePageRoute("/power-designer/example")).toBeNull()
+    expect(parsePackagePageRoute("/professional-support/pricing")).toBeNull()
+    expect(parsePackagePageRoute("/verified-chips/apply")).toBeNull()
   })
 })
 
