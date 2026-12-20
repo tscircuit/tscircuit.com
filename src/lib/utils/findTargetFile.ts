@@ -2,6 +2,9 @@ import { isHiddenFile } from "@/components/ViewPackagePage/utils/is-hidden-file"
 import { PackageFile } from "@/types/package"
 import { isComponentExported } from "./isComponentExported"
 
+const normalizeConfigPath = (filePath: string): string =>
+  filePath.replace(/\\/g, "/").replace(/^(?:\.\/|\/)+/, "")
+
 export const findMainEntrypointFileFromTscircuitConfig = (
   files: PackageFile[],
 ): PackageFile | null => {
@@ -12,11 +15,7 @@ export const findMainEntrypointFileFromTscircuitConfig = (
       const config = JSON.parse(configFile.content)
 
       if (config && typeof config.mainEntrypoint === "string") {
-        const mainComponentPath = config.mainEntrypoint
-
-        const normalizedPath = mainComponentPath.startsWith("./")
-          ? mainComponentPath.substring(2)
-          : mainComponentPath
+        const normalizedPath = normalizeConfigPath(config.mainEntrypoint)
 
         return files.find((file) => file.path === normalizedPath) ?? null
       }
@@ -36,11 +35,7 @@ export const findPreviewComponentFileFromTscircuitConfig = (
       const config = JSON.parse(configFile.content)
 
       if (config && typeof config.previewComponentPath === "string") {
-        const previewComponentPath = config.previewComponentPath
-
-        const normalizedPath = previewComponentPath.startsWith("./")
-          ? previewComponentPath.substring(2)
-          : previewComponentPath
+        const normalizedPath = normalizeConfigPath(config.previewComponentPath)
 
         return files.find((file) => file.path === normalizedPath) ?? null
       }

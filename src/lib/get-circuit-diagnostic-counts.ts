@@ -6,8 +6,16 @@ export function getCircuitDiagnosticCounts(circuitJson: unknown[] | null) {
     if (!element || typeof element !== "object") continue
     const type =
       "type" in element && typeof element.type === "string" ? element.type : ""
-    if ("warning_type" in element || type.includes("warning")) warnings++
-    if ("error_type" in element || type.includes("error")) errors++
+    const warningType =
+      "warning_type" in element && typeof element.warning_type === "string"
+        ? element.warning_type
+        : ""
+    const errorType =
+      "error_type" in element && typeof element.error_type === "string"
+        ? element.error_type
+        : ""
+    if (warningType.length > 0 || type.includes("warning")) warnings++
+    if (errorType.length > 0 || type.includes("error")) errors++
   }
   return { warnings, errors }
 }
