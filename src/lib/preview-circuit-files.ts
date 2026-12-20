@@ -1,7 +1,11 @@
 import { getPackageFileArtifactPaths } from "./package-file-artifacts"
 
 export const normalizePreviewPath = (path: string) =>
-  path.replace(/\\/g, "/").replace(/^(?:\.\/|\/)+/, "")
+  path
+    .trim()
+    .replace(/\\/g, "/")
+    .replace(/^(?:\.\/|\/)+/, "")
+    .replace(/\/{2,}/g, "/")
 
 export function getPreviewCircuitFiles<T extends { file_path: string }>(
   files: T[] = [],
@@ -11,7 +15,10 @@ export function getPreviewCircuitFiles<T extends { file_path: string }>(
       const path = normalizePreviewPath(file.file_path)
       return (
         !path.startsWith("node_modules/") &&
-        /(?:^|\/)circuit\.json(?:\.gz)?$|\.circuit\.json(?:\.gz)?$/i.test(path)
+        !path.includes("/node_modules/") &&
+        /(?:^|\/)circuit\.json(?:\.gz)?$|(?:^|\/)[^/]+\.circuit\.json(?:\.gz)?$/i.test(
+          path,
+        )
       )
     })
     .sort((a, b) =>

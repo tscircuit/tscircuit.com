@@ -1,7 +1,11 @@
 type PreviewFile = { file_path: string; package_file_id: string }
 
 const normalizePath = (path: string) =>
-  path.replace(/\\/g, "/").replace(/^(?:\.\/|\/)+/, "")
+  path
+    .trim()
+    .replace(/\\/g, "/")
+    .replace(/^(?:\.\/|\/)+/, "")
+    .replace(/\/{2,}/g, "/")
 
 /** Select the assembly output for the preview entrypoint, never a part model or archive. */
 export function findPackagePreviewGlb<T extends PreviewFile>(
@@ -9,8 +13,8 @@ export function findPackagePreviewGlb<T extends PreviewFile>(
   componentPath?: string,
 ): T | undefined {
   const candidates: string[] = []
-  if (componentPath) {
-    const path = normalizePath(componentPath)
+  const path = componentPath ? normalizePath(componentPath) : ""
+  if (path) {
     if (
       path === "circuit.json" ||
       path.endsWith("/circuit.json") ||

@@ -14,7 +14,7 @@ const licenseKeyPhrases = {
     "apache license",
     "version 2.0",
     "licensed under the apache license",
-    "http://www.apache.org/licenses/",
+    "www.apache.org/licenses/",
     "subject to the following conditions",
     "unless required by applicable law",
   ],
