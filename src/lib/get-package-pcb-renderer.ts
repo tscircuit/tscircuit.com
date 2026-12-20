@@ -8,7 +8,8 @@ export function getPackagePcbRenderer(
     (element) =>
       element.type === "pcb_trace" &&
       (element.route_thickness_mode === "interpolated" ||
-        element.route.some((point) => point.route_type === "through_pad")),
+        (Array.isArray(element.route) &&
+          element.route.some((point) => point.route_type === "through_pad"))),
   )
     ? "canvas"
     : "webgpu"

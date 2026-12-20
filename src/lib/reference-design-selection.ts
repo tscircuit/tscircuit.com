@@ -4,5 +4,15 @@ export const getReferenceDesignsUrl = (chipName: string) =>
 export const getReferenceDesignUrl = ({
   chipName,
   name,
-}: { chipName: string; name: string }) =>
-  `${getReferenceDesignsUrl(chipName)}/${name.split("/").map(encodeURIComponent).join("/")}`
+}: { chipName: string; name: string }) => {
+  const encodedPath = name
+    .trim()
+    .replaceAll("\\", "/")
+    .split("/")
+    .filter(Boolean)
+    .map(encodeURIComponent)
+    .join("/")
+  return encodedPath
+    ? `${getReferenceDesignsUrl(chipName)}/${encodedPath}`
+    : getReferenceDesignsUrl(chipName)
+}

@@ -2,7 +2,11 @@ const NODE_MODULES_TSCI_PACKAGE_ASSET_REGEX =
   /^\.?\/?node_modules\/@tsci\/([^/.]+)\.([^/]+)\/(.+)$/
 
 export const normalizeAssetPath = (assetPath: string) =>
-  assetPath.startsWith("./") ? assetPath.slice(2) : assetPath
+  assetPath
+    .trim()
+    .replaceAll("\\", "/")
+    .replace(/^(?:\.\/|\/)+/, "")
+    .replace(/\/{2,}/g, "/")
 
 export const getPackageFileLookupParams = ({
   assetUrl,
@@ -17,10 +21,14 @@ export const getPackageFileLookupParams = ({
   packageName?: string
   version?: string
 }): Record<string, string> | null => {
-  // Absolute URLs are already resolvable by the CAD viewer.
-  if (/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(assetUrl)) return null
+  const trimmedAssetUrl = assetUrl.trim()
+  if (!trimmedAssetUrl) return null
 
-  const normalizedAssetUrl = normalizeAssetPath(assetUrl)
+  // Absolute URLs are already resolvable by the CAD viewer.
+  if (/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(trimmedAssetUrl)) return null
+
+  const normalizedAssetUrl = normalizeAssetPath(trimmedAssetUrl)
+  if (!normalizedAssetUrl) return null
   const externalPackageMatch = normalizedAssetUrl.match(
     NODE_MODULES_TSCI_PACKAGE_ASSET_REGEX,
   )
@@ -30,7 +38,7 @@ export const getPackageFileLookupParams = ({
       externalPackageMatch
     return {
       package_name_with_version: `${externalAuthor}/${externalPackageName}@latest`,
-      file_path: `dist/${filePath}`,
+      file_path: filePath.startsWith("dist/") ? filePath : `dist/${filePath}`,
     }
   }
 
