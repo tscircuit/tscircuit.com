@@ -29,7 +29,14 @@ export const getPinNames = (pin: DatasheetPin) =>
 export const getPinAttributes = (
   pin: DatasheetPin,
   attributes: DatasheetWithPinAttributes["pin_attributes"],
-) => attributes?.[`pin${pin.pin_number}`] ?? attributes?.[pin.pin_number]
+) => {
+  if (!attributes) return undefined
+  const prefixedKey = `pin${pin.pin_number}`
+  if (Object.hasOwn(attributes, prefixedKey)) return attributes[prefixedKey]
+  if (Object.hasOwn(attributes, pin.pin_number))
+    return attributes[pin.pin_number]
+  return undefined
+}
 
 const capabilityLabels: Record<string, string> = {
   i2c_sda: "I²C SDA",
@@ -43,7 +50,9 @@ const capabilityLabels: Record<string, string> = {
 }
 
 export const formatCapability = (capability: string) =>
-  capabilityLabels[capability] ?? capability.replaceAll("_", " ")
+  Object.hasOwn(capabilityLabels, capability)
+    ? capabilityLabels[capability]
+    : capability.replaceAll("_", " ")
 
 const voltage = (value: string | number) =>
   typeof value === "number" ? `${value} V` : value
@@ -104,7 +113,9 @@ export const formatAttributeName = (name: string) =>
 export const formatAttributeValue = (value: unknown) => {
   if (typeof value === "boolean") return value ? "Yes" : "No"
   if (Array.isArray(value))
-    return value.map(formatCapability).join(", ") || "None"
+    return (
+      value.map((item) => formatCapability(String(item))).join(", ") || "None"
+    )
   return String(value)
 }
 

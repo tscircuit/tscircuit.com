@@ -19,8 +19,17 @@ function formatVersion(version?: string | null): string | null {
 }
 
 function formatTagLabel(tag?: string | null): string {
-  if (!tag) return "Tag"
-  return tag.charAt(0).toUpperCase() + tag.slice(1)
+  const trimmed = tag?.trim()
+  if (!trimmed) return "Tag"
+  return trimmed.charAt(0).toUpperCase() + trimmed.slice(1)
+}
+
+function getOwnValue<T>(
+  record: Record<string, T> | undefined,
+  key: string | null | undefined,
+): T | undefined {
+  if (!record || !key || !Object.hasOwn(record, key)) return undefined
+  return record[key]
 }
 
 export function getPackageDomainTargetInfo(
@@ -37,18 +46,20 @@ export function getPackageDomainTargetInfo(
         description: "Points to the package's latest release.",
       }
 
-    case "package_release_with_tag":
+    case "package_release_with_tag": {
+      const trimmedTag = domain.tag?.trim()
       return {
-        badgeLabel: formatTagLabel(domain.tag),
-        description: domain.tag
-          ? `Points to releases tagged "${domain.tag}".`
+        badgeLabel: formatTagLabel(trimmedTag),
+        description: trimmedTag
+          ? `Points to releases tagged "${trimmedTag}".`
           : "Points to releases selected by tag.",
       }
+    }
 
     case "package_release": {
       const releaseId = domain.package_release_id
       const formattedVersion = formatVersion(
-        releaseId ? context.releaseVersionById?.[releaseId] : null,
+        getOwnValue(context.releaseVersionById, releaseId) ?? null,
       )
 
       return {
@@ -63,11 +74,10 @@ export function getPackageDomainTargetInfo(
 
     case "package_build": {
       const buildId = domain.package_build_id
-      const build = buildId ? context.buildById?.[buildId] : null
+      const build = getOwnValue(context.buildById, buildId) ?? null
       const releaseVersion = formatVersion(
-        build?.package_release_id
-          ? context.releaseVersionById?.[build.package_release_id]
-          : null,
+        getOwnValue(context.releaseVersionById, build?.package_release_id) ??
+          null,
       )
 
       return {

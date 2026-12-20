@@ -29,6 +29,7 @@ export function findMatchingPowerConfiguration({
   reference: { configurations: PowerConfiguration[] }
   requirements: PowerRequirements
 }) {
+  if (validatePowerRequirements(requirements)) return undefined
   return reference.configurations.find(
     (configuration) =>
       requirements.inputMinVolts >= configuration.inputMinVolts &&
