@@ -70,7 +70,12 @@ export function getPackageUsage({
   component: PackageComponentExport
   values: PreviewParameterValues
 }) {
-  const moduleName = `@tsci/${packageName.replace("/", ".")}`
+  const normalizedPackageName = packageName
+    .trim()
+    .replace(/^@tsci\//, "")
+    .replace(/^\/+|\/+$/g, "")
+    .replace(/\//g, ".")
+  const moduleName = `@tsci/${normalizedPackageName}`
   const importClause = component.isDefault
     ? "Component"
     : `{ ${component.name} as Component }`

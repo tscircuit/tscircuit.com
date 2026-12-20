@@ -7,11 +7,20 @@ export type PackagePreviewSelection = {
 export function readPackagePreviewSelection(
   location: string,
 ): PackagePreviewSelection {
-  const [search, hash] = location.split("#")
+  const [withoutHash = "", hash = ""] = location.split("#")
+  const queryIndex = withoutHash.indexOf("?")
+  const search =
+    queryIndex >= 0
+      ? withoutHash.slice(queryIndex + 1)
+      : withoutHash.includes("=") && !withoutHash.startsWith("/")
+        ? withoutHash
+        : ""
   const params = new URLSearchParams(search)
+  const release = params.get("package_release_id") || undefined
+  const file = params.get("preview_file") || undefined
   return {
-    release: params.get("package_release_id") ?? undefined,
-    file: params.get("preview_file") ?? undefined,
+    release,
+    file,
     view: ["schematic", "pcb", "3d", "bom", "simulation"].includes(hash)
       ? hash
       : "schematic",

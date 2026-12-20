@@ -2,6 +2,7 @@ import type { PackagePreviewSelection } from "./package-preview-selection"
 
 const encodePath = (path: string) =>
   path
+    .replaceAll("\\", "/")
     .replace(/^\/+|\/+$/g, "")
     .split("/")
     .filter(Boolean)
@@ -12,6 +13,7 @@ export const decodePackageFilePath = (path?: string) => {
   if (!path) return ""
 
   return path
+    .replaceAll("\\", "/")
     .replace(/^\/+|\/+$/g, "")
     .split("/")
     .filter(Boolean)
@@ -67,7 +69,9 @@ export function getPackagePreviewUrl({
   const params = new URLSearchParams()
   if (selection.release) params.set("package_release_id", selection.release)
   if (selection.file) params.set("preview_file", selection.file)
-  const view = ["schematic", "pcb", "3d"].includes(selection.view ?? "")
+  const view = ["schematic", "pcb", "3d", "bom", "simulation"].includes(
+    selection.view ?? "",
+  )
     ? selection.view
     : "schematic"
   return `${getPackageRootUrl(author, packageName)}${customize ? "/customize" : ""}${params.size ? `?${params}` : ""}#${view}`
