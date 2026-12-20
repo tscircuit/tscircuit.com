@@ -11,13 +11,25 @@ export function resolveMarkdownImageUrl(
     apiBaseUrl: string
   },
 ): string | undefined {
-  if (!src || !packageReleaseId || /^(?:[a-z][a-z\d+.-]*:|\/\/|#)/i.test(src)) {
+  const trimmedSrc = src?.trim()
+  if (
+    !trimmedSrc ||
+    !packageReleaseId ||
+    /^(?:[a-z][a-z\d+.-]*:|\/\/|#)/i.test(trimmedSrc)
+  ) {
     return src
   }
 
   try {
-    const basePath = filePath.split("/").map(encodeURIComponent).join("/")
-    const image = new URL(src, `https://package.invalid/${basePath}`)
+    const normalizedFilePath = filePath.replace(/^\/+/, "")
+    const basePath = normalizedFilePath
+      .split("/")
+      .map(encodeURIComponent)
+      .join("/")
+    const image = new URL(trimmedSrc, `https://package.invalid/${basePath}`)
+    if (image.origin !== "https://package.invalid") {
+      return src
+    }
     const params = new URLSearchParams({
       package_release_id: packageReleaseId,
       file_path: decodeURIComponent(image.pathname.slice(1)),

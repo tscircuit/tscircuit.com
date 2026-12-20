@@ -5,9 +5,9 @@ export function normalizeSvgForSquareTile(svg: string): string {
 
     const openTag = openTagMatch[0]
 
-    const hasViewBox = /viewBox="[^"]+"/i.test(openTag)
-    const widthMatch = openTag.match(/\swidth="([0-9.]+)"/i)
-    const heightMatch = openTag.match(/\sheight="([0-9.]+)"/i)
+    const hasViewBox = /\sviewBox="[^"]+"/i.test(openTag)
+    const widthMatch = openTag.match(/\swidth="([0-9.]+)(?:px)?"/i)
+    const heightMatch = openTag.match(/\sheight="([0-9.]+)(?:px)?"/i)
 
     let newOpenTag = openTag
 
@@ -19,14 +19,33 @@ export function normalizeSvgForSquareTile(svg: string): string {
     if (!hasViewBox && widthMatch && heightMatch) {
       const w = widthMatch[1]
       const h = heightMatch[1]
-      newOpenTag = newOpenTag.replace(/<svg/i, `<svg viewBox="0 0 ${w} ${h}"`)
+      const parsedW = Number(w)
+      const parsedH = Number(h)
+      if (
+        Number.isFinite(parsedW) &&
+        Number.isFinite(parsedH) &&
+        parsedW > 0 &&
+        parsedH > 0
+      ) {
+        if (/\sviewBox="[^"]*"/i.test(newOpenTag)) {
+          newOpenTag = newOpenTag.replace(
+            /\sviewBox="[^"]*"/i,
+            ` viewBox="0 0 ${w} ${h}"`,
+          )
+        } else {
+          newOpenTag = newOpenTag.replace(
+            /<svg/i,
+            `<svg viewBox="0 0 ${w} ${h}"`,
+          )
+        }
+      }
     }
 
     // Force preserveAspectRatio to fit within square without distortion
-    if (/preserveAspectRatio="[^"]+"/i.test(newOpenTag)) {
+    if (/\spreserveAspectRatio="[^"]*"/i.test(newOpenTag)) {
       newOpenTag = newOpenTag.replace(
-        /preserveAspectRatio="[^"]+"/i,
-        'preserveAspectRatio="xMidYMid meet"',
+        /\spreserveAspectRatio="[^"]*"/i,
+        ' preserveAspectRatio="xMidYMid meet"',
       )
     } else {
       newOpenTag = newOpenTag.replace(
@@ -35,7 +54,7 @@ export function normalizeSvgForSquareTile(svg: string): string {
       )
     }
 
-    return svg.replace(openTag, newOpenTag)
+    return svg.replace(openTag, () => newOpenTag)
   } catch {
     return svg
   }
