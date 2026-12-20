@@ -6,10 +6,30 @@ export const getSafeRedirectTarget = (
   }
 
   try {
-    const decodedRedirect = decodeURIComponent(redirect)
+    const decodedRedirect = decodeURIComponent(redirect).trim()
+    if (!decodedRedirect || /[\u0000-\u001f\u007f]/.test(decodedRedirect)) {
+      return null
+    }
 
     if (decodedRedirect.startsWith("/")) {
+      if (
+        decodedRedirect.startsWith("//") ||
+        decodedRedirect.startsWith("/\\")
+      ) {
+        return null
+      }
+      if (typeof window !== "undefined") {
+        const resolvedUrl = new URL(decodedRedirect, window.location.origin)
+        if (resolvedUrl.origin !== window.location.origin) {
+          return null
+        }
+        return `${resolvedUrl.pathname}${resolvedUrl.search}${resolvedUrl.hash}`
+      }
       return decodedRedirect
+    }
+
+    if (typeof window === "undefined") {
+      return null
     }
 
     const redirectUrl = new URL(decodedRedirect)

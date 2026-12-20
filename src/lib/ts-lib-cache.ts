@@ -10,6 +10,24 @@ const TS_LIB_VERSION = "5.6.3"
 const CACHE_PREFIX = `ts-lib-${TS_LIB_VERSION}-`
 const CACHE_TTL = 7 * 24 * 60 * 60 * 1000 // 7 days
 
+async function safeIdbGet(key: string): Promise<unknown> {
+  if (typeof indexedDB === "undefined") return undefined
+  try {
+    return await get(key)
+  } catch {
+    return undefined
+  }
+}
+
+async function safeIdbSet(key: string, value: unknown): Promise<void> {
+  if (typeof indexedDB === "undefined") return
+  try {
+    await set(key, value)
+  } catch {
+    // Ignore storage errors (e.g., private browsing / quota exceeded)
+  }
+}
+
 export async function loadDefaultLibMap(): Promise<Map<string, string>> {
   const fsMap = new Map<string, string>()
   const libs = knownLibFilesForCompilerOptions(
@@ -20,7 +38,7 @@ export async function loadDefaultLibMap(): Promise<Map<string, string>> {
 
   for (const lib of libs) {
     const cacheKey = CACHE_PREFIX + lib
-    const cached = await get(cacheKey)
+    const cached = await safeIdbGet(cacheKey)
     if (
       cached &&
       typeof cached === "object" &&
@@ -32,7 +50,12 @@ export async function loadDefaultLibMap(): Promise<Map<string, string>> {
         timestamp: number
       }
       if (Date.now() - timestamp < CACHE_TTL) {
-        fsMap.set("/" + lib, decompressFromUTF16(compressedFileContent))
+        const decompressed = decompressFromUTF16(compressedFileContent)
+        if (decompressed !== null) {
+          fsMap.set("/" + lib, decompressed)
+        } else {
+          missing.push(lib)
+        }
       } else {
         missing.push(lib)
       }
@@ -53,10 +76,10 @@ export async function loadDefaultLibMap(): Promise<Map<string, string>> {
       fsMap.set(filename, content)
       const cacheKey = CACHE_PREFIX + filename.replace(/^\//, "")
       const compressed = compressToUTF16(content)
-      await set(cacheKey, {
+      await safeIdbSet(cacheKey, {
         compressedFileContent: compressed,
         timestamp: Date.now(),
-      }).catch(() => {})
+      })
     }
   }
 
@@ -67,10 +90,21 @@ export async function fetchWithPackageCaching(
   input: RequestInfo | URL,
   init?: RequestInit,
 ): Promise<Response> {
-  const url = typeof input === "string" ? input : input.toString()
+  const url =
+    typeof input === "string"
+      ? input
+      : input instanceof URL
+        ? input.toString()
+        : input.url
+  const method = (
+    init?.method ??
+    (typeof Request !== "undefined" && input instanceof Request
+      ? input.method
+      : "GET")
+  ).toUpperCase()
 
   // Only cache GET requests for packages
-  if (init?.method && init.method !== "GET") {
+  if (method !== "GET") {
     return fetch(input, init)
   }
 
@@ -88,7 +122,7 @@ export async function fetchWithPackageCaching(
   const cacheKey = `package-cache-${url}`
 
   // Check cache
-  const cached = await get(cacheKey).catch(() => null)
+  const cached = await safeIdbGet(cacheKey)
   if (
     cached &&
     typeof cached === "object" &&
@@ -100,10 +134,13 @@ export async function fetchWithPackageCaching(
       timestamp: number
     }
     if (Date.now() - timestamp < CACHE_TTL) {
-      return new Response(decompressFromUTF16(compressedFileContent), {
-        status: 200,
-        statusText: "OK",
-      })
+      const decompressed = decompressFromUTF16(compressedFileContent)
+      if (decompressed !== null) {
+        return new Response(decompressed, {
+          status: 200,
+          statusText: "OK",
+        })
+      }
     }
   }
 
@@ -114,9 +151,7 @@ export async function fetchWithPackageCaching(
     (url.includes("jsdelivr.net") || url.includes("data.jsdelivr.com"))
   ) {
     let packagePath = ""
-    if (url.includes("jsdelivr.net")) {
-      packagePath = url.replace("https://cdn.jsdelivr.net/npm/@tsci/", "")
-    } else if (url.includes("/v1/package/resolve/npm/@tsci/")) {
+    if (url.includes("/v1/package/resolve/npm/@tsci/")) {
       const resolveIndex = url.indexOf("/v1/package/resolve/npm/@tsci/")
       packagePath = url.substring(
         resolveIndex + "/v1/package/resolve/npm/@tsci/".length,
@@ -124,6 +159,11 @@ export async function fetchWithPackageCaching(
     } else if (url.includes("/v1/package/npm/@tsci/")) {
       const npmIndex = url.indexOf("/v1/package/npm/@tsci/")
       packagePath = url.substring(npmIndex + "/v1/package/npm/@tsci/".length)
+    } else if (url.includes("cdn.jsdelivr.net/npm/@tsci/")) {
+      const cdnIndex = url.indexOf("cdn.jsdelivr.net/npm/@tsci/")
+      packagePath = url.substring(
+        cdnIndex + "cdn.jsdelivr.net/npm/@tsci/".length,
+      )
     }
 
     if (packagePath) {
@@ -147,10 +187,10 @@ export async function fetchWithPackageCaching(
   if (response.ok) {
     const text = await response.text()
     const compressed = compressToUTF16(text)
-    await set(cacheKey, {
+    await safeIdbSet(cacheKey, {
       compressedFileContent: compressed,
       timestamp: Date.now(),
-    }).catch(() => {})
+    })
     return new Response(text, {
       status: response.status,
       statusText: response.statusText,

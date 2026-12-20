@@ -11,29 +11,29 @@ export const resolveRelativePath = (
     ? currentFilePath.substring(0, currentFilePath.lastIndexOf("/"))
     : ""
 
-  if (relativePath.startsWith("./")) {
-    return currentDir
-      ? `${currentDir}/${relativePath.slice(2)}`
-      : relativePath.slice(2)
-  }
-
-  if (relativePath.startsWith("../")) {
-    const parts = currentDir.split("/").filter((p) => p !== "")
+  if (
+    relativePath === "." ||
+    relativePath === ".." ||
+    relativePath.startsWith("./") ||
+    relativePath.startsWith("../")
+  ) {
+    const resolvedParts = currentDir.split("/").filter((p) => p !== "")
     const relativeParts = relativePath.split("/").filter((p) => p !== "")
 
-    let upCount = 0
     for (const part of relativeParts) {
+      if (part === ".") {
+        continue
+      }
       if (part === "..") {
-        upCount++
+        if (resolvedParts.length > 0) {
+          resolvedParts.pop()
+        }
       } else {
-        break
+        resolvedParts.push(part)
       }
     }
 
-    const resultParts = parts.slice(0, Math.max(0, parts.length - upCount))
-    const remainingParts = relativeParts.slice(upCount)
-
-    return [...resultParts, ...remainingParts].join("/")
+    return resolvedParts.join("/")
   }
 
   return relativePath

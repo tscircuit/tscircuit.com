@@ -3,9 +3,12 @@ export const getStepDuration = (
   completed?: string | null,
 ) => {
   if (started && completed) {
-    const duration = Math.floor(
-      (new Date(completed).getTime() - new Date(started).getTime()) / 1000,
-    )
+    const startTime = new Date(started).getTime()
+    const endTime = new Date(completed).getTime()
+    if (!Number.isFinite(startTime) || !Number.isFinite(endTime)) {
+      return null
+    }
+    const duration = Math.max(0, Math.floor((endTime - startTime) / 1000))
     return `${duration}s`
   }
   return null

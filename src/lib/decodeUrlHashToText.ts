@@ -8,8 +8,12 @@ export function decodeUrlHashToText(url: string): string | null {
     return null
   }
 
-  // Decode base64, decompress, and convert to string
-  const compressedData = base64ToBytes(base64Data)
-  const decompressedData = gunzipSync(compressedData)
-  return strFromU8(decompressedData)
+  try {
+    // Decode base64, decompress, and convert to string
+    const compressedData = base64ToBytes(base64Data)
+    const decompressedData = gunzipSync(compressedData)
+    return strFromU8(decompressedData)
+  } catch {
+    return null
+  }
 }
