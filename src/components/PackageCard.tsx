@@ -72,12 +72,18 @@ export const PackageCard: React.FC<PackageCardProps> = ({
     copyToClipboard(shareUrl)
   }
 
-  const availableImages = ["pcb", "schematic", "3d"]
-
+  const [failedUrls, setFailedUrls] = React.useState<string[]>([])
   const previewImageUrl = getPackagePreviewImageUrl(
     pkg,
-    pkg.default_view as "pcb" | "schematic" | "3d",
+    pkg.default_view,
+    failedUrls,
   )
+  const previewLabel =
+    pkg.default_view === "schematic"
+      ? "schematic"
+      : previewImageUrl === pkg.latest_pcb_preview_image_url
+        ? "pcb"
+        : "3D"
   const packageNameWithOwner = pkg?.name
   const packageOwnerName = packageNameWithOwner?.includes("/")
     ? packageNameWithOwner?.split("/")[0]
@@ -95,23 +101,19 @@ export const PackageCard: React.FC<PackageCardProps> = ({
         >
           {previewImageUrl ? (
             <img
+              key={previewImageUrl}
               src={previewImageUrl}
-              alt={`${pkg.unscoped_name} ${availableImages.includes(pkg.default_view || "") ? pkg.default_view : "3D"} view`}
+              alt={`${pkg.unscoped_name} ${previewLabel} view`}
               className={`object-cover h-full w-full ${imageTransform}`}
-              onError={(e) => {
-                e.currentTarget.style.display = "none"
-                e.currentTarget.nextElementSibling?.classList.remove("hidden")
-                e.currentTarget.nextElementSibling?.classList.add("flex")
+              onError={() => {
+                setFailedUrls((urls) => [...urls, previewImageUrl])
               }}
             />
-          ) : null}
-          <div
-            className={`${previewImageUrl ? "hidden" : "flex"} items-center justify-center h-full w-full`}
-          >
+          ) : (
             <CircuitBoard
               className={`${compact ? "size-6" : "size-6 md:size-10"} text-gray-300`}
             />
-          </div>
+          )}
         </div>
 
         <div className="flex-1 min-w-0">
