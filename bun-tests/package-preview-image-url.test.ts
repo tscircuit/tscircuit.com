@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test"
-import { getPackagePreviewImageUrl } from "./getPackagePreviewImageUrl"
+import { getPackagePreviewImageUrl } from "@/lib/utils/getPackagePreviewImageUrl"
 
 const pkg = {
   latest_cad_preview_image_url: "3d.png",
